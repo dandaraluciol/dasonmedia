@@ -72,15 +72,17 @@ details p{margin:10px 0 0}
 .tools{font:400 13px var(--f-mono);color:var(--dim);margin-top:14px}
 .ham{display:none}
 @media (max-width:760px){nav.top a.hide{display:none}header .wrap{height:auto;padding-block:12px;flex-wrap:wrap}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#EDEDEE;color:#09090A;padding:12px 18px;font:600 14px/1.2 Inter,Arial,sans-serif;text-decoration:none}.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:12px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
 <header><div class="wrap" style="max-width:1000px">
 <a class="brand" href="index.html" aria-label="DASON"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="#EDEDEE" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg><span>DASON</span></a>
 <nav class="top" aria-label="Main"><a href="solutions.html" class="hide"><span data-lang="pt">Soluções</span></a><a href="diagnostic.html" class="hide"><span data-lang="pt">Diagnóstico</span></a><a class="btn" href="index.html#contact" style="padding:10px 14px;font-size:13px"><span data-lang="pt">Solicitar orçamento</span></a></nav>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
 </div></header>
-<main><div class="wrap">
+<main id="main"><div class="wrap">
 <p class="eyebrow"><span data-lang="pt">Parece familiar?</span></p>
 <h1><span data-lang="pt">Como fazer meus clientes agendarem sozinhos?</span></h1>
 <p class="lead"><span data-lang="pt">Pare de trocar mensagens para achar um horário livre. Seu cliente escolhe o horário, recebe confirmação e lembrete, e a sua agenda se preenche sem você.</span></p>
@@ -97,7 +99,7 @@ details p{margin:10px 0 0}
 <h2><span data-lang="pt">Outros problemas que resolvemos</span></h2>
 <div class="grid"><a class="card" href="automatic-customer-replies.html"><h3><span data-lang="pt">Responder mensagens sozinho</span></h3><span class="q"><span data-lang="pt">Como responder mensagens de clientes automaticamente?</span></span></a><a class="card" href="order-management-automation.html"><h3><span data-lang="pt">Pedidos organizados</span></h3><span class="q"><span data-lang="pt">Como organizar os pedidos da minha empresa?</span></span></a><a class="card" href="automatic-payment-reminders.html"><h3><span data-lang="pt">Lembretes de pagamento</span></h3><span class="q"><span data-lang="pt">Como enviar lembretes de pagamento automaticamente?</span></span></a><a class="card" href="lead-follow-up-automation.html"><h3><span data-lang="pt">Nunca perder um cliente</span></h3><span class="q"><span data-lang="pt">Como parar de perder clientes e organizar melhor o atendimento?</span></span></a><a class="card" href="save-time-on-admin-work.html"><h3><span data-lang="pt">Menos burocracia, mais negócio</span></h3><span class="q"><span data-lang="pt">Como parar de fazer tudo manualmente e economizar tempo na administração?</span></span></a></div>
 </div></main>
-<footer><div class="wrap" style="max-width:1000px">© <span id="yr">2026</span> DASON · CNPJ 61.076.954/0001-72 · <a href="index.html"><span data-lang="pt">Início</span></a> · <a href="solutions.html"><span data-lang="pt">Soluções</span></a> · <a href="diagnostic.html"><span data-lang="pt">Diagnóstico</span></a> · <a href="privacy.html"><span data-lang="pt">Privacidade</span></a> · <a href="terms.html"><span data-lang="pt">Termos</span></a></div></footer>
+<footer><div class="wrap" style="max-width:1000px">© <span id="yr">2026</span> DASON · CNPJ 61.076.954/0001-72 · <a href="index.html"><span data-lang="pt">Início</span></a> · <a href="solutions.html"><span data-lang="pt">Soluções</span></a> · <a href="diagnostic.html"><span data-lang="pt">Diagnóstico</span></a> · <a href="privacy.html"><span data-lang="pt">Privacidade</span></a> · <a href="terms.html"><span data-lang="pt">Termos</span></a> · <a href="cookies.html"><span data-lang="pt">Cookies</span></a> · <a href="refunds.html"><span data-lang="pt">Reembolso</span></a></div></footer>
 <script>
 (function(){
   var saved=null; try{saved=localStorage.getItem("dason-lang");}catch(e){}

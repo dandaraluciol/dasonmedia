@@ -382,9 +382,11 @@ a.sol.prob:hover{background:var(--panel)}
 .chips button{all:unset;cursor:pointer;border:1px solid var(--line2);padding:8px 12px;font:400 13px/1.3 var(--f-body);color:var(--mid)}
 .chips button:hover,.chips button:focus-visible{color:var(--text);border-color:var(--text)}
 .lang button,.menu-btn{min-height:40px}footer nav a{display:inline-block;padding:10px 6px}footer .brand{min-height:40px}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#EDEDEE;color:#09090A;padding:12px 18px;font:600 14px/1.2 Inter,Arial,sans-serif;text-decoration:none}.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:12px}label.consent{display:flex;align-items:flex-start;gap:12px;margin:22px 0 0;font:400 14px/1.6 var(--f-body);letter-spacing:0;text-transform:none;color:var(--mid)}label.consent input{flex:none;width:22px;height:22px;margin:2px 0 0;padding:0;accent-color:#EDEDEE}label.consent a{color:var(--text)}
 </style>
 </head>
 <body>
+<a class="skip" href="#top" data-i18n="skip">Skip to content</a>
 
 
 
@@ -664,6 +666,8 @@ a.sol.prob:hover{background:var(--panel)}
         <div class="hp" aria-hidden="true"><label for="fWeb">Website<input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="fFail" role="alert" hidden=""></p>
         <p class="err" id="fErr" role="alert" hidden="" data-i18n="f_req">Rellena nombre, email y qué quieres automatizar.</p>
+        <label class="consent"><input type="checkbox" id="fConsent" name="consent" required><span data-i18n="f_consent">I have read the <a href="privacy.html">Privacy Policy</a> and agree that DASON uses these details to answer my request.</span></label>
+        <p class="err" id="fConsentErr" role="alert" hidden data-i18n="f_consent_req">Please tick the box to send your request.</p>
         <button class="btn" type="submit"><span data-i18n="f_send">Enviar solicitud</span> <span aria-hidden="true">→</span></button>
         <p class="fine" data-i18n="f_priv">Usamos tus datos solo para responder a tu solicitud. Lee nuestra <a href="privacy.html">Política de Privacidad</a>.</p>
       </form>
@@ -738,6 +742,8 @@ a.sol.prob:hover{background:var(--panel)}
       <a href="https://www.instagram.com/dasontech/" target="_blank" rel="noopener">Instagram</a>
       <a href="privacy.html" data-i18n="ft_priv">Privacidad</a>
       <a href="terms.html" data-i18n="ft_terms">Términos</a>
+      <a href="cookies.html" data-i18n="ft_cookies">Cookies</a>
+      <a href="refunds.html" data-i18n="ft_refunds">Refunds</a>
     </nav>
     <p class="small"><span id="yr">© 2026</span> DASON · AI automation &amp; agents · CNPJ 61.076.954/0001-72</p>
   </div>
@@ -795,7 +801,7 @@ a.sol.prob:hover{background:var(--panel)}
   p_safe:"Pague apenas para os dados de uma proposta ou fatura oficial da DASON, confirmada por e-mail. Nunca pediremos para mudá-los por mensagem.",
   p_how:"Como contratar",ps1:"Conte o que automatizar",ps2:"Receba uma proposta por escrito",ps3:"Aprove, pague do seu jeito e começamos",
   ct_eyebrow:"Contato",ct_title:"Conte o que se repete na sua semana.",ct_p:"Respondemos a todos os pedidos. Quanto mais detalhes, melhor a primeira resposta.",
-  ft_priv:"Privacidade",ft_terms:"Termos",f_ig:"Instagram do seu negócio (opcional)",
+  ft_priv:"Privacidade",ft_terms:"Termos",ft_cookies:"Cookies",ft_refunds:"Reembolso",skip:"Ir para o conteúdo",f_consent:"Li a <a href=\"privacy.html\">Política de Privacidade</a> e concordo que a DASON use estes dados para responder ao meu pedido.",f_consent_req:"Marque a caixa para enviar o pedido.",f_ig:"Instagram do seu negócio (opcional)",
   f_name:"Nome",f_email:"E-mail",f_company:"Empresa",f_country:"País",f_need:"O que você quer automatizar?",o0:"Escolha uma",o1:"Um agente ou assistente de IA",o2:"Um fluxo entre as minhas ferramentas",o3:"Integrações e dados",o4:"Relatórios automáticos",o5:"Não sei. Preciso de um diagnóstico",
   f_msg:"Descreva a tarefa, a frequência e as ferramentas envolvidas",f_send:"Enviar pedido",f_priv:"Usamos seus dados apenas para responder ao seu pedido. Leia a nossa <a href=\"privacy.html\">Política de Privacidade</a>.",f_req:"Preencha nome, e-mail e o que você quer automatizar.",
   f_ok_t:"Seu pedido está pronto.",f_ok_d:"Copie e envie para nós por mensagem direta no Instagram ou por e-mail.",f_copy:"Copiar pedido",f_dm:"Abrir o Instagram",
@@ -846,7 +852,7 @@ a.sol.prob:hover{background:var(--panel)}
   p_safe:"Paga solo a los datos de una propuesta o factura oficial de DASON, confirmada por email. Nunca te pediremos cambiarlos por mensaje.",
   p_how:"Cómo contratarnos",ps1:"Cuéntanos qué automatizar",ps2:"Recibe una propuesta por escrito",ps3:"Aprueba, paga a tu manera y empezamos",
   ct_eyebrow:"Contacto",ct_title:"Cuéntanos qué se repite en tu semana.",ct_p:"Respondemos a todas las solicitudes. Cuantos más detalles, mejor la primera respuesta.",
-  ft_priv:"Privacidad",ft_terms:"Términos",f_ig:"Instagram de tu negocio (opcional)",
+  ft_priv:"Privacidad",ft_terms:"Términos",ft_cookies:"Cookies",ft_refunds:"Reembolsos",skip:"Saltar al contenido",f_consent:"He leído la <a href=\"privacy.html\">Política de Privacidad</a> y acepto que DASON use estos datos para responder a mi solicitud.",f_consent_req:"Marca la casilla para enviar la solicitud.",f_ig:"Instagram de tu negocio (opcional)",
   f_name:"Nombre",f_email:"Email",f_company:"Empresa",f_country:"País",f_need:"¿Qué quieres automatizar?",o0:"Elige una",o1:"Un agente o asistente de IA",o2:"Un flujo entre mis herramientas",o3:"Integraciones y datos",o4:"Informes automáticos",o5:"No lo sé. Necesito un diagnóstico",
   f_msg:"Describe la tarea, la frecuencia y las herramientas implicadas",f_send:"Enviar solicitud",f_priv:"Usamos tus datos solo para responder a tu solicitud. Lee nuestra <a href=\"privacy.html\">Política de Privacidad</a>.",f_req:"Rellena nombre, email y qué quieres automatizar.",
   f_ok_t:"Tu solicitud está lista.",f_ok_d:"Cópiala y envíanosla por mensaje directo en Instagram o por email.",f_copy:"Copiar solicitud",f_dm:"Abrir Instagram",
@@ -1052,8 +1058,10 @@ a.sol.prob:hover{background:var(--panel)}
     var d = {name:$("fName").value.trim(), email:$("fEmail").value.trim(), company:$("fCompany").value.trim(), country:$("fCountry").value.trim(), instagram:$("fIg").value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,"").replace(/[?#].*$/,"").replace(/\/+$/,"").replace(/^@+/,"").replace(/^(.+)$/,"@$1"), need:sel.value, needText:sel.value?sel.options[sel.selectedIndex].text:"", message:$("fMsg").value.trim(), website:$("fWeb").value, lang:lang};
     var ok = d.name && /^\S+@\S+\.\S+$/.test(d.email) && d.need;
     $("fErr").hidden = !!ok; $("fFail").hidden = true;
-    if(!ok) return;
+    var okC = $("fConsent").checked; $("fConsentErr").hidden = okC;
+    if(!ok || !okC) return;
     if(d.website) return;                     /* honeypot */
+    d.consent = "Privacy Policy read and accepted, " + new Date().toISOString();
     var resBox = $("fResult"); var sb=form.querySelector("button[type=submit]"); if(sb) sb.disabled=true;
     function showFail(){ if(sb) sb.disabled=false; var e=$("fFail"); e.textContent=COPY.fail[lang]; e.hidden=false; e.scrollIntoView({behavior:"smooth",block:"nearest"}); }
     function showCopy(){
