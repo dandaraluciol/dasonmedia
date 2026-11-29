@@ -3,1582 +3,188 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://dasontech.goatcounter.com; connect-src 'self' https://formspree.io https://dasontech.goatcounter.com; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DASON | Soluções digitais: sites, conteúdo, CRM e automação com IA</title>
+<title>DASON | Soluções digitais: sites, marca, vendas e automação</title>
 <meta name="description" content="A DASON entrega soluções digitais para empresas: sites, design, vídeo, CRM, sistemas sob medida e automação com IA. Atendemos todo o mundo, no seu idioma.">
-<meta name="theme-color" content="#09090A">
-
 <link rel="canonical" href="https://dasontech.dev/pt/"><link rel="alternate" hreflang="en" href="https://dasontech.dev/"><link rel="alternate" hreflang="pt" href="https://dasontech.dev/pt/"><link rel="alternate" hreflang="es" href="https://dasontech.dev/es/"><link rel="alternate" hreflang="x-default" href="https://dasontech.dev/">
 <link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DASON">
-<meta property="og:title" content="DASON | Construa. Conecte. Deixe rodando.">
-<meta property="og:description" content="A DASON entrega soluções digitais para empresas: sites, design, vídeo, CRM, sistemas sob medida e automação com IA. Atendemos todo o mundo, no seu idioma.">
-<meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://dasontech.dev/pt/">
-<meta property="og:image" content="https://dasontech.dev/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@500;700;800&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DASON", "description": "DASON delivers digital solutions for businesses: websites, design, video, CRM, custom systems and AI automation. We serve the whole world, in your language.", "areaServed": "Worldwide", "knowsLanguage": ["en", "pt", "es"], "sameAs": ["https://www.instagram.com/dasontech/"], "serviceType": ["Website design", "Social media design and content", "CRM and sales management", "AI sales copilot", "Link-in-bio pages", "Custom software", "Blog and content strategy", "Video editing and production", "AI agents and workflow automation"]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="DASON"><meta property="og:title" content="DASON | Soluções digitais: sites, marca, vendas e automação"><meta property="og:description" content="A DASON entrega soluções digitais para empresas: sites, design, vídeo, CRM, sistemas sob medida e automação com IA. Atendemos todo o mundo, no seu idioma."><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://dasontech.dev/pt/"><meta property="og:image" content="https://dasontech.dev/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+
 <style>
-/* Layout concept: a ledger. Hairline-ruled left-aligned sections, one big thesis headline,
-   a receipt that prints the hidden cost and strikes it out. Black and gray only; the gray
-   cursor block from the logo is the single recurring accent. */
-:root{
-  --bg:#09090A; --bg2:#0E0E10; --panel:#131315; --line:#27272B; --line2:#3A3A40;
-  --text:#EDEDEE; --mid:#A4A4AB; --dim:#8A8A92; --ink:#09090A;
-  --f-display:"Montserrat","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Inter","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  --gutter-l:max(20px,env(safe-area-inset-left,0px));
-  --gutter-r:max(20px,env(safe-area-inset-right,0px));
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}html{zoom:.8}@media (min-width:1100px){html{zoom:.67}}
-body{
-  margin:0; background:var(--bg); color:var(--text);
-  font:400 16px/1.6 var(--f-body); -webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(circle at 2px 2px,#1A1A1D 1.2px,transparent 1.4px);
-  background-size:40px 40px;
-}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
-a{color:inherit}
-img,svg{max-width:100%}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
-.mono{font-family:var(--f-mono)}
-h1,h2,h3{font-family:var(--f-display);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
-p{margin:0}
-:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(9,9,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+html{zoom:.8}@media (min-width:1100px){html{zoom:.67}}
+:root{--bg:#09090A;--panel:#131315;--line:#27272B;--line2:#3A3A40;--text:#EDEDEE;--mid:#A4A4AB;--dim:#8A8A92;--ink:#09090A;
+--f-display:"Montserrat","Helvetica Neue",Arial,sans-serif;--f-body:"Inter","Helvetica Neue",Arial,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+--gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--text)}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;max-width:1240px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 20px var(--f-display);letter-spacing:.22em}
-.brand svg{width:30px;height:30px;flex:none}
-nav.main{margin-left:auto;display:flex;align-items:center;gap:22px}
-nav.main a{white-space:nowrap;font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mid);padding:6px 0}
-nav.main a:hover{color:var(--text)}
-.lang{display:flex;align-items:center;border:1px solid var(--line2)}
-.lang::before{content:"";width:14px;height:14px;margin:0 2px 0 9px;flex:none;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A4A4AB' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'/%3E%3C/svg%3E") center/contain no-repeat}
-.lang-m{display:none}
-.lang button{all:unset;cursor:pointer;font:500 13px var(--f-mono);letter-spacing:.1em;padding:7px 9px;color:var(--mid)}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;border:1px solid var(--line2)}
+.lang button{all:unset;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;font:500 13px var(--f-mono);letter-spacing:.1em;padding:7px 9px;color:var(--mid)}
 .lang button[aria-pressed="true"]{background:var(--text);color:var(--ink)}
-.lang button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;gap:12px;font:700 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--text);padding:15px 22px;background:var(--text);color:var(--ink);transition:background .15s,color .15s}
-.btn:hover{background:transparent;color:var(--text)}
-.btn.ghost{background:transparent;color:var(--text);border-color:var(--line2)}
-.btn.ghost:hover{border-color:var(--text)}
-.btn.small{padding:10px 14px;font-size:13px}
-.menu-btn{all:unset;display:none;cursor:pointer;margin-left:auto;font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);padding:9px 12px}
-.menu-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-nav.main a.btn{color:var(--ink);letter-spacing:.12em}
-nav.main a.btn:hover{color:var(--text)}
+.lang button:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+main{padding-block:clamp(40px,8vw,88px) 96px}
+.back{font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none}
+h1,.h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.05 var(--f-display);letter-spacing:-.04em;margin:22px 0 10px}
+.upd{font:400 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 36px}
+h2{font:700 1.25rem/1.3 var(--f-display);letter-spacing:-.02em;margin:40px 0 10px}
+p{margin:0 0 14px;color:var(--mid)}
+.todo{background:transparent;color:var(--text);outline:1px dashed var(--mid);outline-offset:2px;padding:0 3px}
+.draft{border:1px dashed var(--line2);padding:14px 16px;margin:0 0 32px;color:var(--mid);font:400 13px/1.6 var(--f-mono)}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font:400 13px var(--f-mono);color:var(--dim)}
+footer a{color:var(--mid);display:inline-block;padding:10px 6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
-/* sections */
-section{border-top:1px solid var(--line);padding-block:clamp(64px,10vw,128px)}
-.eyebrow{display:flex;align-items:center;gap:10px;font:500 13px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:26px}
-.eyebrow::before{content:"";width:9px;height:15px;background:var(--dim);flex:none}
-h2{font-size:clamp(2rem,4.6vw,3.7rem);max-width:18ch}
-.lead{color:var(--mid);font-size:1.0625rem;max-width:60ch}
-
-/* hero */
-.hero{border-top:0;padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
-h1{font-size:clamp(2.7rem,7.2vw,6.2rem);letter-spacing:-.045em;line-height:.98}
-h1 .dim{color:var(--dim)}
-.hero .lead{margin-top:28px;font-size:clamp(1.0625rem,1.6vw,1.25rem)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.hero-meta{margin-top:30px;font:400 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.cursor{display:inline-block;width:.42em;height:.78em;background:var(--dim);margin-left:.08em;vertical-align:-.02em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-
-/* receipt */
-.receipt{position:relative;background:var(--panel);border:1px solid var(--line2);padding:24px 22px 34px;font-family:var(--f-mono);font-size:13px;color:var(--mid);
-  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
-  mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x}
-.receipt .tag{display:inline-block;border:1px solid var(--line2);padding:3px 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
-.receipt h3{font:700 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-bottom:18px}
-.rline{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 16px;padding:12px 0;border-top:1px dashed var(--line2)}
-.rline b{color:var(--text);font-weight:500}
-.rline small{grid-column:1;font-size:13px;color:var(--dim)}
-.rline .h{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--text);font-weight:700}
-.rline b,.rline .h{background:linear-gradient(var(--text),var(--text)) no-repeat left 52%/0% 2px;animation:strike .55s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(1.2s + var(--i)*.4s)}
-.rline b{justify-self:start;padding-right:4px}
-@keyframes strike{to{background-size:100% 2px}}
-.rtotal{display:grid;gap:4px;border-top:2px solid var(--text);padding-top:14px;margin-top:2px}
-.rtotal .row{display:flex;justify-content:space-between;gap:12px;color:var(--text);font-weight:700;font-size:15px}
-.rtotal span.s{font-size:13px;color:var(--mid)}
-.stamp{display:inline-block;margin:20px 0 6px;border:2px solid var(--text);padding:8px 12px;font:800 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);transform:rotate(-3deg)}
-.rfoot{display:flex;align-items:center;gap:6px;margin-top:14px;color:var(--text);font-weight:700}
-.rnote{margin-top:10px;font-size:13px;color:var(--dim)}
-
-/* who we are */
-.who-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
-.who-grid h2{max-width:16ch}
-.who-grid .lead+.lead{margin-top:18px}
-
-/* solutions */
-.sol-list{margin-top:56px;border-top:1px solid var(--line)}
-.sol{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.9fr);gap:12px clamp(20px,4vw,56px);padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:background .2s}
-.sol:hover{background:linear-gradient(90deg,#111113,transparent)}
-.sol h3{font-size:clamp(1.3rem,2.2vw,1.75rem);letter-spacing:-.03em}
-.sol p{color:var(--mid)}
-.sol .use{font:400 13px/1.7 var(--f-mono);letter-spacing:.04em;color:var(--dim)}
-
-/* calculator */
-.calc{background:var(--bg2)}
-.calc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,88px);align-items:start}
-.panel{border:1px solid var(--line2);background:var(--panel);padding:clamp(20px,3vw,34px)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label{display:grid;gap:8px;font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
-input,select,textarea{font:400 16px var(--f-body);color:var(--text);background:var(--bg);border:1px solid var(--line2);border-radius:0;padding:13px 14px;width:100%;min-width:0;appearance:none;-webkit-appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--mid) 50%),linear-gradient(135deg,var(--mid) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
-textarea{min-height:130px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--text);outline-offset:0;border-color:var(--text)}
-.out{display:grid;gap:0}
-.out .big{font:800 clamp(3rem,7vw,5.4rem)/1 var(--f-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.out .unit{font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-top:8px}
-.out .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;padding-top:24px;border-top:1px dashed var(--line2)}
-.out .pair .v{font:700 clamp(1.4rem,2.6vw,2rem) var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.fine{font:400 13px/1.6 var(--f-mono);color:var(--dim);margin-top:20px}
-
-/* method */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line2)}
-.step{padding:30px 26px 10px 0;position:relative}
-.step+.step{padding-left:26px;border-left:1px solid var(--line)}
-.step .n{font:500 13px var(--f-mono);letter-spacing:.16em;color:var(--dim)}
-.step h3{font-size:1.9rem;margin:14px 0 12px}
-.step p{color:var(--mid)}
-
-/* audience */
-
-.aud-head{max-width:760px}
-.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
-.tier{background:var(--bg);padding:30px 28px 32px;position:relative}
-.tier h3{font:700 1.2rem var(--f-display);letter-spacing:-.02em;margin-top:14px}
-.tier p{color:var(--mid);margin-top:10px;max-width:46ch}
-.tier-tag{font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips span{font:400 13px var(--f-mono);letter-spacing:.04em;border:1px solid var(--line2);color:var(--mid);padding:6px 10px;transition:border-color .2s,color .2s}
-.chips span:hover{border-color:var(--text);color:var(--text)}
-.tier.t1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;background:var(--bg2);padding:clamp(32px,4vw,52px) clamp(28px,4vw,52px);overflow:hidden}
-.tier.t1::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--text),transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tier.t1.rv-in::before,html:not(.js-rv) .tier.t1::before{transform:scaleX(1)}
-.tier.t1 .tier-tag{color:var(--ink);background:var(--text);padding:4px 9px}
-.tier.t1 h3{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em}
-.tier.t1 p{color:var(--text);opacity:.85;font-size:1.05rem}
-.pts{list-style:none;display:grid;gap:14px}
-.pts li{border-left:2px solid var(--line2);padding:4px 0 4px 16px;color:var(--text);transition:border-color .25s,padding-left .25s}
-.pts li:hover{border-color:var(--text);padding-left:22px}
-.tier.t2,.tier.t3{transition:background .25s}
-.tier.t2:hover,.tier.t3:hover{background:var(--bg2)}
-@media (max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}.tier.t1{grid-template-columns:minmax(0,1fr)}}
-
-.flow-card{margin-top:44px;border:1px solid var(--line2);background:var(--bg2);padding:clamp(20px,3vw,34px)}
-.flow-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.seg{display:flex;border:1px solid var(--line2)}
-.seg button{all:unset;cursor:pointer;font:500 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;color:var(--mid);min-height:20px;transition:background .2s,color .2s}
-.seg button[aria-pressed="true"]{background:var(--text);color:var(--ink)}
-.seg button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.live{display:inline-flex;align-items:center;gap:9px;font:400 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--text);display:inline-block;flex:none;animation:pulse 1.8s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(237,237,238,.55)}80%,100%{box-shadow:0 0 0 9px rgba(237,237,238,0)}}
-.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;margin-top:30px}
-.node{position:relative;border:1px solid var(--line2);background:var(--bg);padding:16px 14px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,background .3s,transform .3s}
-.node .n{font:400 13px var(--f-mono);color:var(--dim)}
-.node b{font:700 1rem var(--f-display);letter-spacing:-.02em;line-height:1.25}
-.node small{color:var(--dim);font-size:13px;line-height:1.4}
-.node .tm{font:500 13px var(--f-mono);font-style:normal;color:var(--dim);margin-top:auto;padding-top:8px;opacity:0;transition:opacity .3s}
-.node:not(:last-child)::after{content:"";position:absolute;top:50%;left:100%;width:30px;height:1px;background:var(--line2)}
-.node:not(:last-child)::before{content:"";position:absolute;top:50%;left:100%;width:30px;height:2px;margin-top:-.5px;background:var(--text);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur,.5s) linear;z-index:1}
-.node.cur{border-color:var(--text);background:#141417;transform:translateY(-3px)}
-.node.cur .n{color:var(--text)}
-.node.done{border-color:#5A5A62}
-.node.done .tm,.node.cur .tm{opacity:1}
-.node.done .n::after{content:" \2713";color:var(--text)}
-.node.done:not(:last-child)::before{transform:scaleX(1)}
-.flow-card[data-mode="manual"] .node.cur{border-style:dashed}
-.flow-card[data-mode="manual"] .node:not(:last-child)::after{background:none;border-top:1px dashed var(--line2);height:0}
-.flow-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:26px;padding-top:18px;border-top:1px dashed var(--line2);font:400 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
-.flow-total b{font:700 clamp(1.6rem,3vw,2.2rem) var(--f-display);letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums;text-transform:none}
-@media (max-width:860px){
-  .flow{grid-template-columns:minmax(0,1fr);gap:26px}
-  .node:not(:last-child)::after,.node:not(:last-child)::before{top:100%;left:24px;width:1px;height:26px;margin:0}
-  .node:not(:last-child)::before{transform:scaleY(0);transform-origin:50% 0}
-  .node.done:not(:last-child)::before{transform:scaleY(1)}
-  .flow-card[data-mode="manual"] .node:not(:last-child)::after{border-top:0;border-left:1px dashed var(--line2);width:0;height:26px}
-}
-.aud-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
-.aud{border-top:1px solid var(--line)}
-.aud div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.aud b{font:700 1.05rem var(--f-display);letter-spacing:-.02em}
-.aud span{color:var(--mid)}
-
-/* why */
-.why{background:var(--bg2)}
-.why-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
-.why-grid article{background:var(--bg2);padding:32px 28px 36px;grid-column:span 3}
-.why-grid h3{font-size:1.35rem;letter-spacing:-.03em;margin-bottom:12px}
-.why-grid p{color:var(--mid)}
-.why-grid .x{display:block;font:700 13px var(--f-mono);letter-spacing:.14em;color:var(--dim);margin-bottom:22px}
-
-/* global */
-.glob-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:center}
-.clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.clock{background:var(--bg);padding:20px 18px}
-.clock .c{font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
-.clock .t .s{font-size:.55em;color:var(--dim);margin-left:2px;letter-spacing:0}
-.clock .o .pulse{width:6px;height:6px;background:var(--dim);animation:none}
-.clock.on .o .pulse{background:var(--text);animation:pulse 1.8s ease-out infinite}
-.clock .t{font:700 clamp(1.5rem,3vw,2.1rem) var(--f-display);letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
-.clock .o{display:flex;align-items:center;gap:8px;margin-top:8px;font:400 13px var(--f-mono);color:var(--dim)}
-.clock.on .o{color:var(--text)}
-.clk-hint{margin-top:14px;font:400 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-
-/* payments */
-.pay{background:var(--bg2)}
-.tabs{display:flex;flex-wrap:wrap;gap:0;margin:44px 0 0;border:1px solid var(--line2);width:fit-content;max-width:100%}
-.tabs button{all:unset;cursor:pointer;font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;color:var(--mid)}
-.tabs button+button{border-left:1px solid var(--line2)}
-.tabs button[aria-selected="true"]{background:var(--text);color:var(--ink)}
-.tabs button:focus-visible{outline:2px solid var(--text);outline-offset:-4px}
-.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;max-width:860px}
-.method{background:var(--panel);padding:28px}
-.method h3{font-size:1.5rem;margin:14px 0 10px}
-.method p{color:var(--mid)}
-.method .k{font:500 13px var(--f-mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
-.safe{display:flex;gap:14px;max-width:860px;margin-top:20px;padding:18px 20px;border:1px dashed var(--line2);color:var(--mid);font-size:.9375rem}
-.safe::before{content:"";flex:none;width:9px;height:15px;background:var(--text);margin-top:5px}
-.how{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line2);max-width:860px}
-.how div{padding:22px 20px 0 0}
-.how div+div{padding-left:20px;border-left:1px solid var(--line)}
-.how .n{font:500 13px var(--f-mono);letter-spacing:.16em;color:var(--dim)}
-.how b{display:block;margin-top:10px;font:700 1.05rem/1.3 var(--f-display);letter-spacing:-.02em}
-.how-title{margin-top:64px;font:500 13px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
-
-/* contact */
-.ct-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
-.ct-links{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
-.ct-links a,.ct-links div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font:500 14px var(--f-mono);overflow-wrap:anywhere}
-.ct-links span:first-child{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-.ct-links a:hover{background:#111113}
-form .fields{margin-bottom:18px}
-form .full{grid-column:1 / -1}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.err{color:var(--text);font:500 13px var(--f-mono);margin:0 0 14px}
-.result{display:grid;gap:16px}
-.result h3{font-size:1.6rem}
-.result pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line2);padding:16px;font:400 13px/1.6 var(--f-mono);color:var(--mid)}
-
-/* faq */
-.faq{max-width:860px;margin-top:48px;border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:700 1.15rem/1.3 var(--f-display);letter-spacing:-.02em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:500 22px var(--f-mono);color:var(--mid);flex:none}
-details[open] summary::after{content:"–"}
-details p{color:var(--mid);padding:0 40px 26px 0;max-width:68ch}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding-block:44px calc(44px + env(safe-area-inset-bottom,0px))}
-.foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.foot .small{font:400 13px var(--f-mono);letter-spacing:.08em;color:var(--dim)}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 24px}
-.foot nav a{font:500 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);text-decoration:none}
-.foot nav a:hover{color:var(--text)}
-
-/* responsive */
-@media (max-width:980px){
-  .hero-grid,.who-grid,.calc-grid,.aud-grid,.glob-grid,.ct-grid{grid-template-columns:minmax(0,1fr)}
-  .sol{grid-template-columns:minmax(0,1fr)}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .step:nth-child(3){padding-left:0;border-left:0}
-  .step:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}
-  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .why-grid article,.why-grid article:nth-child(4),.why-grid article:nth-child(5){grid-column:auto}
-  .why-grid article:last-child{grid-column:1 / -1}
-}
-@media (max-width:860px){
-  .menu-btn{display:block}
-  nav.main{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter-r) 20px var(--gutter-l)}
-  nav.main.open{display:flex}
-  nav.main a{padding:16px 0;border-bottom:1px solid var(--line)}
-  nav.main .lang{display:none}
-  .lang-m{display:flex;margin-left:auto}
-  nav.main .btn{margin-top:16px;justify-content:center}
-  .top .wrap{gap:12px}
-}
-@media (max-width:640px){
-  .fields{grid-template-columns:minmax(0,1fr)}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .step,.step+.step{padding:26px 0 8px;border-left:0}
-  .step+.step{border-top:1px solid var(--line)}
-  .step:nth-child(n+3){margin-top:0}
-  .why-grid{grid-template-columns:minmax(0,1fr)}
-  .why-grid article:last-child{grid-column:auto}
-  .methods{grid-template-columns:minmax(0,1fr)}
-  .how{grid-template-columns:minmax(0,1fr)}
-  .how div,.how div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .clocks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .aud div{grid-template-columns:minmax(0,1fr)}
-  .tabs{width:100%}
-  .tabs button{flex:1 1 auto;text-align:center;padding:14px 10px}
-  .out .pair{grid-template-columns:minmax(0,1fr)}
-  .cta-row .btn{width:100%;justify-content:center}
-  .stamp{font-size:13px;letter-spacing:.06em}
-  details p{padding-right:0}
-}
-.ct-grid .how{grid-template-columns:1fr;margin-top:28px}
-.ct-grid .how div,.ct-grid .how div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
-.ct-grid .how-title{margin-top:40px}
-.cta-band{text-align:left;background:var(--bg2)}
-.cta-band h2{font-size:clamp(1.8rem,4vw,2.8rem)}
-.cta-band .lead{margin-top:18px;max-width:640px}
-.sticky-cta{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;justify-content:center;background:var(--text);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s;pointer-events:none}
-.sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
-@media (min-width:900px){.sticky-cta{display:none!important}}
-/* motion */
-.sol.prob:hover h3,.sol:hover h3{transform:translateX(4px)}
-.sol h3,.sol.prob h3{transition:transform .25s}
-.btn .arr,.btn span[aria-hidden]{display:inline-block;transition:transform .2s}
-.btn:hover span[aria-hidden]{transform:translateX(4px)}
-.tabs [role=tab]{transition:background .2s,color .2s}
-.tabs [role=tab]:active,.seg button:active,.lang button:active{transform:scale(.97)}
-@media (hover:none){.btn:active{transform:scale(.98)}.node.cur{transform:none}}
-@media (prefers-reduced-motion:reduce){.pulse{animation:none!important}.node,.node::before,.tier.t1::before{transition:none!important}.sol h3{transition:none}.chips span,.pts li{transition:none}}
-
-.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--text);transform:scaleX(0);transform-origin:0 50%;z-index:60;opacity:.8}
-.js-rv .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js-rv .rv.rv-in{opacity:1;transform:none}
-.btn{transition:transform .18s,background .18s,color .18s,border-color .18s}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:none}
-.why-grid article{transition:background .25s}
-.why-grid article:hover{background:#121215}
-.why-grid article:hover .x{color:var(--text)}
-.method{transition:background .25s}
-.method:hover{background:#17171a}
-.aud div{transition:padding-left .25s,background .25s}
-.aud div:hover{padding-left:12px;background:linear-gradient(90deg,#111113,transparent)}
-.clock{transition:background .25s}
-.clock:hover{background:#0f0f11}
-.faq details{transition:background .2s}
-header.top{transition:background .25s,border-color .25s}
-header.top.scrolled{background:rgba(9,9,10,.88);backdrop-filter:blur(10px)}
-@media (prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}.btn:hover,.sticky-cta{transform:none}.progress{display:none}}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .cursor{animation:none}
-  .rline b,.rline .h{animation:none;background-size:100% 2px}
-  .btn{transition:none}
-}
-
-#problems{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--line)}
-a.sol.prob{display:block;text-decoration:none;color:inherit}
-a.sol.prob:hover{background:var(--panel)}
-.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chips-l{font:400 13px var(--f-mono);color:var(--dim);width:100%}
-.chips button{all:unset;cursor:pointer;border:1px solid var(--line2);padding:8px 12px;font:400 13px/1.3 var(--f-body);color:var(--mid)}
-.chips button:hover,.chips button:focus-visible{color:var(--text);border-color:var(--text)}
-.lang button,.menu-btn{min-height:40px}footer nav a{display:inline-block;padding:10px 6px}footer .brand{min-height:40px}
-.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#EDEDEE;color:#09090A;padding:12px 18px;font:600 14px/1.2 Inter,Arial,sans-serif;text-decoration:none}.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:12px}label.consent{display:flex;align-items:flex-start;gap:12px;margin:22px 0 0;font:400 14px/1.6 var(--f-body);letter-spacing:0;text-transform:none;color:var(--mid)}label.consent input{flex:none;width:22px;height:22px;margin:2px 0 0;padding:0;accent-color:#EDEDEE}label.consent a{color:var(--text)}
-
-a.sol{text-decoration:none;color:inherit}
-a.sol:hover{background:linear-gradient(90deg,#111113,transparent)}
-.svc-cta{margin-top:28px}
-/*dason-lang-min*/.lang{border:0;gap:0}.lang::before{display:none!important}.lang button{min-height:32px!important;padding:4px 8px!important;font:500 11px var(--f-mono)!important;letter-spacing:.08em;color:var(--mid);background:none;opacity:.9}.lang button+button{border-left:1px solid var(--line2)}.lang button[aria-pressed="true"]{background:none!important;color:var(--text)!important;box-shadow:inset 0 -1px 0 var(--text)}.lang button:hover{color:var(--text)}</style>
-</head>
+.wrap{max-width:1000px}
+nav.top{display:flex;align-items:center;gap:22px}
+nav.top a{font:500 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);text-decoration:none}
+nav.top a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--text);color:var(--ink)!important;font:600 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text)!important;border:1px solid var(--line2)}
+.eyebrow{font:500 13px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin:0 0 14px}
+.lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--text);max-width:46em;margin:0 0 28px}
+.story{border-left:2px solid var(--line2);padding:4px 0 4px 20px;margin:0 0 8px;color:var(--text);max-width:46em}
+.note{font:400 13px var(--f-mono);color:var(--dim);margin:0 0 40px}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:0 0 12px}
+.grid>*{background:var(--bg);padding:22px;min-width:0}
+.grid h3{font:700 1.05rem var(--f-display);margin:0 0 8px;letter-spacing:-.01em}
+.grid p{margin:0;font-size:.95rem}
+.grid .n{font:500 13px var(--f-mono);color:var(--dim);display:block;margin-bottom:10px}
+a.card{display:block;text-decoration:none;color:var(--text)}
+a.card:hover{background:var(--panel)}
+a.card .q{display:block;font:600 .85rem var(--f-mono);letter-spacing:.04em;color:var(--mid);margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 1rem var(--f-body);color:var(--text)}
+details p{margin:10px 0 0}
+.cta{border:1px solid var(--line2);padding:clamp(24px,5vw,44px);margin:56px 0 20px}
+.cta h2{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);margin:0 0 8px;cursor:pointer;color:var(--text)}
+.chk input{margin-top:5px;accent-color:#EDEDEE;width:18px;height:18px;flex:none}
+.chk:has(input:checked){border-color:var(--text);background:var(--panel)}
+#res{margin-top:28px}
+.tools{font:400 13px var(--f-mono);color:var(--dim);margin-top:14px}
+.ham{display:none}
+@media (max-width:760px){nav.top a.hide{display:none}header .wrap{height:auto;padding-block:12px;flex-wrap:wrap}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#EDEDEE;color:#09090A;padding:12px 18px;font:600 14px/1.2 Inter,Arial,sans-serif;text-decoration:none}.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:12px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:640px){.grid.g2,.grid.g4{grid-template-columns:minmax(0,1fr)}}.back+.eyebrow{margin-top:22px}.grid.g5{grid-template-columns:repeat(6,minmax(0,1fr))}.grid.g5>*{grid-column:span 2}.grid.g5>*:nth-child(n+4){grid-column:span 3}@media (max-width:640px){.grid.g5{grid-template-columns:minmax(0,1fr)}.grid.g5>*,.grid.g5>*:nth-child(n+4){grid-column:auto}}/*dason-lang-min*/.lang{border:0;gap:0}.lang::before{display:none!important}.lang button{min-height:32px!important;padding:4px 8px!important;font:500 11px var(--f-mono)!important;letter-spacing:.08em;color:var(--mid);background:none;opacity:.9}.lang button+button{border-left:1px solid var(--line2)}.lang button[aria-pressed="true"]{background:none!important;color:var(--text)!important;box-shadow:inset 0 -1px 0 var(--text)}.lang button:hover{color:var(--text)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DASON", "url": "https://dasontech.dev/", "description": "DASON delivers digital solutions for businesses: websites, design, video, CRM, custom systems and AI automation. We serve the whole world, in your language.", "email": "contactdasontech@gmail.com", "areaServed": "Worldwide", "knowsLanguage": ["en", "pt", "es"], "sameAs": ["https://www.instagram.com/dasontech/"]}</script></head>
 <body>
-<a class="skip" href="#top" data-i18n="skip">Ir para o conteúdo</a>
-
-
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="DASON">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="#EDEDEE" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg>
-      <span>DASON</span>
-    </a>
-    <div class="lang lang-m" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
-    </div>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" data-i18n="nav_menu">Menu</button>
-    <nav class="main" id="mainNav" aria-label="Main">
-      <a href="services.html" data-i18n="nav_serv">Serviços</a>
-      <a href="diagnostic.html" data-i18n="nav_diag">Diagnóstico</a>
-            <a href="#why" data-i18n="nav_why">Diferenciais</a>
-      <a href="#payments" data-i18n="nav_pay">Pagamentos</a>
-      <a href="#contact" data-i18n="nav_ct">Contato</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-        <button type="button" data-lang="es" aria-pressed="false">ES</button>
-      </div>
-      <a class="btn small" href="#contact" data-i18n="cta_quote">Solicitar orçamento</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow" data-i18n="h_eyebrow">Soluções digitais</div>
-      <h1><span data-i18n="h_title">Construa. Conecte. Deixe rodando.</span><span class="cursor" aria-hidden="true"></span></h1>
-      <p class="lead" data-i18n="h_sub">A DASON entrega soluções digitais para o negócio inteiro: sites, design e conteúdo, vídeo, ferramentas comerciais, sistemas sob medida e automação com IA. Pensadas para funcionar em conjunto, para empresas de qualquer porte.</p>
-      <div class="cta-row">
-        <a class="btn" href="#contact" data-i18n="h_cta1">Solicitar orçamento</a>
-        <a class="btn ghost" href="services.html" data-i18n="h_cta2">Ver todos os serviços</a>
-      </div>
-      <p class="hero-meta" data-i18n="h_meta">Atendemos todo o mundo, no seu idioma.</p>
-    </div>
-
-    <aside class="receipt" aria-label="Example receipt">
-      <span class="tag" data-i18n="r_tag">Exemplo ilustrativo</span>
-      <h3 data-i18n="r_title">Custo anual do trabalho repetido</h3>
-      <div class="rline" style="--i:0"><b data-i18n="r1">Copiar e-mails para planilha</b><span class="h" data-v="208">208 h</span><small data-i18n="r1d">10 min × 5 por dia</small></div>
-      <div class="rline" style="--i:1"><b data-i18n="r2">Responder as mesmas perguntas</b><span class="h" data-v="250">250 h</span><small data-i18n="r2d">15 min × 4 por dia</small></div>
-      <div class="rline" style="--i:2"><b data-i18n="r3">Montar o relatório semanal</b><span class="h" data-v="100">100 h</span><small data-i18n="r3d">2 h × 50 semanas</small></div>
-      <div class="rtotal">
-        <div class="row"><span data-i18n="r_total">Total</span><span data-i18n="r_total_v">558 horas por ano</span></div>
-        <span class="s" data-i18n="r_total_s">Quase 14 semanas de trabalho.</span>
-      </div>
-      <div class="stamp" data-i18n="r_stamp">Ninguém cobra. Você paga.</div>
-      <div class="rfoot"><span data-i18n="r_foot">A DASON apaga essa linha.</span></div>
-      <p class="rnote" data-i18n="r_note">250 dias úteis, semanas de 40 h.</p>
-    </aside>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap who-grid">
-    <div>
-      <div class="eyebrow" data-i18n="s_eyebrow">Quem somos</div>
-      <h2 data-i18n="s_title">Soluções digitais que conectam as peças.</h2>
-    </div>
-    <div>
-      <p class="lead" data-i18n="s_p1">A maioria das empresas compra o lado digital em pedaços: um site com uma pessoa, um logotipo com outra, uma ferramenta que ninguém conectou. A DASON desenha e constrói as peças e as une: o site, o conteúdo, o processo comercial e a automação por trás, funcionando como um só sistema.</p>
-      <p class="lead" data-i18n="s_p2">Somos remotos por princípio: uma empresa em São Paulo, Madri ou Dubai recebe o mesmo processo, o mesmo padrão e a mesma atenção.</p>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="sv_eyebrow">O que construímos</div>
-    <h2 data-i18n="sv_title">Quinze serviços. Um padrão.</h2>
-    <p class="lead" style="margin-top:22px" data-i18n="sv_lead">Escolha um ou combine vários. Cada serviço tem a sua página, com o que você recebe, para quem é e como entregamos.</p>
-    <div class="sol-list">
-      <a class="sol" href="website-design.html"><h3 data-i18n="sv1_t">Sites profissionais</h3><p data-i18n="sv1_d">Sites profissionais e institucionais, desenhados para o seu negócio, rápidos no celular e prontos para as exigências legais.</p><p class="use" data-i18n="sv1_u">Sites de empresa · serviços · portfólios · páginas de captação</p></a>
-      <a class="sol" href="landing-pages-online-stores.html"><h3 data-i18n="sv2_t">Landing pages e lojas virtuais</h3><p data-i18n="sv2_d">Páginas com um único objetivo para campanhas e funis de venda, e lojas virtuais fáceis de gerir.</p><p class="use" data-i18n="sv2_u">Campanhas · captação · funis · e-commerce</p></a>
-      <a class="sol" href="website-care-plans.html"><h3 data-i18n="sv3_t">Planos de manutenção de site</h3><p data-i18n="sv3_d">Manutenção mensal, segurança e pequenas atualizações para o seu site, com a gente ou avulso.</p><p class="use" data-i18n="sv3_u">Qualquer site · feito por nós ou por terceiros</p></a>
-      <a class="sol" href="blog-content-strategy.html"><h3 data-i18n="sv4_t">Blogs e estratégia de conteúdo</h3><p data-i18n="sv4_d">Um blog profissional e um plano de conteúdo construído com as perguntas que os seus clientes realmente fazem.</p><p class="use" data-i18n="sv4_u">Blog · noções de SEO · calendário editorial · newsletters</p></a>
-      <a class="sol" href="link-in-bio-pages.html"><h3 data-i18n="sv5_t">Link na bio profissional</h3><p data-i18n="sv5_d">Uma página rápida e com a sua marca que reúne links, serviços, contatos e agendamento em um toque.</p><p class="use" data-i18n="sv5_u">Instagram · TikTok · LinkedIn · QR codes · campanhas</p></a>
-      <a class="sol" href="ai-customer-service.html"><h3 data-i18n="sv6_t">Atendimento com IA</h3><p data-i18n="sv6_d">Atendentes de IA para WhatsApp, Instagram e chat do site, com agendamentos, lembretes e acompanhamento.</p><p class="use" data-i18n="sv6_u">Clínicas · salões · lojas · serviços</p></a>
-      <a class="sol" href="ai-sales-copilot.html"><h3 data-i18n="sv7_t">Copiloto comercial com IA</h3><p data-i18n="sv7_d">Um assistente que qualifica contatos, rascunha respostas no seu tom e indica quem precisa de atenção hoje.</p><p class="use" data-i18n="sv7_u">Qualificação de leads · respostas · resumos · prioridades do dia</p></a>
-      <a class="sol" href="ai-agents-automation.html"><h3 data-i18n="sv8_t">Automações e agentes de IA</h3><p data-i18n="sv8_d">Agentes, fluxos e integrações que tiram o trabalho repetido da sua equipe e passam os casos difíceis para uma pessoa.</p><p class="use" data-i18n="sv8_u">Respostas · agendamentos · pedidos · lembretes · relatórios · integrações</p></a>
-      <a class="sol" href="crm-sales-management.html"><h3 data-i18n="sv9_t">CRM e gestão comercial</h3><p data-i18n="sv9_d">Contatos, oportunidades, funil e acompanhamentos num só lugar, montados em torno de como você realmente vende.</p><p class="use" data-i18n="sv9_u">Funil · acompanhamento · migração de planilhas · painéis</p></a>
-      <a class="sol" href="seo-geo-local-visibility.html"><h3 data-i18n="sv10_t">SEO, GEO e visibilidade local</h3><p data-i18n="sv10_d">Seja encontrado no Google, nos mapas e nas respostas de IA, e gerencie suas avaliações e o Perfil da Empresa no Google.</p><p class="use" data-i18n="sv10_u">Negócios locais · serviços · lojas online</p></a>
-      <a class="sol" href="social-media-design.html"><h3 data-i18n="sv11_t">Design e conteúdo para redes sociais</h3><p data-i18n="sv11_d">Posts, carrosséis, capas e uma identidade visual reutilizável, planejados em torno das suas ofertas.</p><p class="use" data-i18n="sv11_u">Instagram · LinkedIn · TikTok · campanhas · kits de marca</p></a>
-      <a class="sol" href="brand-identity-design.html"><h3 data-i18n="sv12_t">Identidade visual e design gráfico</h3><p data-i18n="sv12_d">Logos, manuais de marca e materiais impressos e digitais que parecem de uma só empresa.</p><p class="use" data-i18n="sv12_u">Marcas novas · reposicionamentos · materiais comerciais</p></a>
-      <a class="sol" href="video-editing-production.html"><h3 data-i18n="sv13_t">Edição e produção de vídeos</h3><p data-i18n="sv13_d">Vídeos curtos, anúncios e explicativos, roteirizados, editados e legendados para como as pessoas realmente assistem.</p><p class="use" data-i18n="sv13_u">Reels · TikTok · anúncios · apresentações · explicativos</p></a>
-      <a class="sol" href="data-dashboards-reporting.html"><h3 data-i18n="sv14_t">Painéis e relatórios</h3><p data-i18n="sv14_d">Seus números em um só lugar, claros o bastante para decidir, com relatórios que chegam sozinhos.</p><p class="use" data-i18n="sv14_u">Vendas · marketing · operação · gestão</p></a>
-      <a class="sol" href="custom-software.html"><h3 data-i18n="sv15_t">Sistemas e plataformas sob medida</h3><p data-i18n="sv15_d">Ferramentas internas, portais de clientes e plataformas feitos em torno de como a sua empresa trabalha.</p><p class="use" data-i18n="sv15_u">Ferramentas internas · portais de clientes · plataformas de agendamento · painéis</p></a>
-      </div>
-    <div class="cta-row svc-cta"><a class="btn" href="services.html" data-i18n="h_cta2">Ver todos os serviços</a><a class="btn ghost" href="diagnostic.html" data-i18n="pr_diag">Fazer o diagnóstico de 2 minutos</a></div>
-  </div>
-</section>
-
-<section id="flow">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="fl_eyebrow">Veja a diferença</div>
-    <h2 data-i18n="fl_title">Um pedido, feito à mão ou por um fluxo.</h2>
-    <div class="flow-card" id="flowCard" data-mode="auto">
-      <div class="flow-top">
-        <div class="seg" role="group" aria-label="Mode">
-          <button type="button" data-mode="manual" aria-pressed="false" data-i18n="fl_man">À mão</button>
-          <button type="button" data-mode="auto" aria-pressed="true" data-i18n="fl_auto">Com a DASON</button>
-        </div>
-        <span class="live"><i class="pulse"></i><span id="flStatus">Running</span></span>
-      </div>
-      <ol class="flow" id="flowList">
-        <li class="node" data-m="3 min" data-a="2 s"><span class="n">01</span><b data-i18n="fl1">O pedido chega</b><small data-i18n="fl1s">E-mail, formulário ou chat</small><em class="tm">2 s</em></li>
-        <li class="node" data-m="4 min" data-a="4 s"><span class="n">02</span><b data-i18n="fl2">Entender e classificar</b><small data-i18n="fl2s">Quem resolve, qual a urgência</small><em class="tm">4 s</em></li>
-        <li class="node" data-m="5 min" data-a="3 s"><span class="n">03</span><b data-i18n="fl3">Atualizar suas ferramentas</b><small data-i18n="fl3s">CRM, planilha, agenda</small><em class="tm">3 s</em></li>
-        <li class="node" data-m="4 min" data-a="2 s"><span class="n">04</span><b data-i18n="fl4">Responder ao cliente</b><small data-i18n="fl4s">Confirmação enviada</small><em class="tm">2 s</em></li>
-        <li class="node" data-m="" data-a=""><span class="n">05</span><b data-i18n="fl5">Pessoas cuidam das exceções</b><small data-i18n="fl5s">Casos difíceis vão para uma pessoa</small><em class="tm"></em></li>
-      </ol>
-      <div class="flow-total"><span data-i18n="fl_tl">Tempo de um pedido</span><b id="flTime">0 s</b></div>
-      <p class="fine" data-i18n="fl_note">Exemplo ilustrativo. Os tempos reais dependem do seu processo.</p>
-    </div>
-  </div>
-</section>
-
-<section class="calc" id="calculator">
-  <div class="wrap calc-grid">
-    <div>
-      <div class="eyebrow" data-i18n="c_eyebrow">Teste agora</div>
-      <h2 data-i18n="c_title">Calcule a conta que ninguém te manda.</h2>
-      <p class="lead" style="margin-top:22px" data-i18n="c_sub">Escolha uma tarefa que sua equipe repete.</p>
-      <div class="panel" style="margin-top:32px">
-        <div class="fields">
-          <label for="cMin"><span data-i18n="c_min">Minutos por vez</span><input id="cMin" type="number" inputmode="decimal" min="0" step="1" value="10"></label>
-          <label for="cTimes"><span data-i18n="c_times">Vezes por dia</span><input id="cTimes" type="number" inputmode="decimal" min="0" step="1" value="5"></label>
-          <label for="cRate"><span data-i18n="c_rate">Custo de uma hora</span><input id="cRate" type="number" inputmode="decimal" min="0" step="1" value="20"></label>
-          <label for="cCur"><span data-i18n="c_cur">Moeda</span>
-            <select id="cCur"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="BRL">BRL R$</option><option value="GBP">GBP £</option></select></label>
-        </div>
-      </div>
-    </div>
-    <div class="out" aria-live="polite">
-      <div class="big mono" id="oHours" style="font-family:var(--f-display)">208</div>
-      <div class="unit" data-i18n="c_out_h">horas por ano</div>
-      <div class="pair">
-        <div><div class="v" id="oWeeks">5.2</div><div class="unit" data-i18n="c_out_w">semanas de trabalho</div></div>
-        <div><div class="v" id="oCost">$4,160</div><div class="unit" data-i18n="c_out_c">por ano</div></div>
-      </div>
-      <p class="fine" data-i18n="c_note">Aritmética ilustrativa: minutos × vezes por dia × 250 dias úteis ÷ 60. Seus números reais serão diferentes.</p>
-      <div style="margin-top:28px"><button class="btn" type="button" id="cSend"><span data-i18n="c_send">Enviar para a DASON</span> <span aria-hidden="true">→</span></button></div>
-    </div>
-  </div>
-</section>
-
-<section id="method">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="m_eyebrow">Como trabalhamos</div>
-    <h2 data-i18n="m_title">Entendemos antes de construir.</h2>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><h3 data-i18n="m1_t">Descoberta</h3><p data-i18n="m1_d">Entendemos como o seu negócio funciona e quem ele atende, e colocamos números no que o atrasa.</p></div>
-      <div class="step"><span class="n">02</span><h3 data-i18n="m2_t">Plano</h3><p data-i18n="m2_d">Desenhamos o plano no papel primeiro: páginas, fluxos ou sistemas. Você vê e aprova antes de qualquer construção.</p></div>
-      <div class="step"><span class="n">03</span><h3 data-i18n="m3_t">Construção</h3><p data-i18n="m3_d">Sites, designs, vídeos, sistemas e automações, testados antes de tocar nos seus clientes ou dados reais.</p></div>
-      <div class="step"><span class="n">04</span><h3 data-i18n="m4_t">Operação</h3><p data-i18n="m4_d">Damos suporte, medimos e ajustamos conforme o seu negócio muda.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="clients">
-  <div class="wrap">
-    <div class="aud-head">
-      <div class="eyebrow" data-i18n="a_eyebrow">Com quem trabalhamos</div>
-      <h2 data-i18n="a_title">De um primeiro site a uma operação inteira.</h2>
-      <p class="lead" style="margin-top:22px" data-i18n="a_p">Comece com um serviço e cresça quando valer a pena. Todo projeto começa com uma proposta por escrito que cabe na sua fase e no seu orçamento.</p>
-    </div>
-    <div class="tiers">
-      <article class="tier t1">
-        <div class="t1-main">
-          <span class="tier-tag" data-i18n="t1_tag">Escala</span>
-          <h3 data-i18n="t1_t">Empresas estruturadas e equipes maiores</h3>
-          <p data-i18n="t1_d">Sistemas integrados, automação e IA entre equipes, com documentação, revisão de segurança e condições de suporte.</p>
-          <div class="chips"><span data-i18n="a1">Lojas online e marketplaces</span><span data-i18n="a2">Consultorias e escritórios</span><span data-i18n="a3">Serviços profissionais</span><span data-i18n="a4">Operações e logística</span></div>
-        </div>
-        <ul class="pts">
-          <li data-i18n="t1p1">Sistemas sob medida e integrações com o software que você já usa</li>
-          <li data-i18n="t1p2">CRM, copiloto comercial e relatórios para várias equipes</li>
-          <li data-i18n="t1p3">Automação com pessoas revisando os casos difíceis</li>
-        </ul>
-      </article>
-      <article class="tier t2">
-        <span class="tier-tag" data-i18n="t2_tag">Crescimento</span>
-        <h3 data-i18n="t2_t">Negócios em crescimento</h3>
-        <p data-i18n="t2_d">Vários serviços trabalhando juntos: um site que explica a oferta, conteúdo com ritmo mensal, um CRM e as primeiras automações.</p>
-        <div class="chips"><span data-i18n="a5">Fundadores e startups</span><span data-i18n="t2a">Negócios locais</span><span data-i18n="t2b">Equipes em crescimento</span></div>
-      </article>
-      <article class="tier t3">
-        <span class="tier-tag" data-i18n="t3_tag">Início</span>
-        <h3 data-i18n="t3_t">Profissionais autônomos e negócios novos</h3>
-        <p data-i18n="t3_d">Uma entrega focada, como um site, uma página de links ou um kit de design, com escopo fechado e preço por escrito.</p>
-        <div class="chips"><span data-i18n="t3a">Esteticistas</span><span data-i18n="t3b">Lash designers</span><span data-i18n="t3c">Profissionais da beleza</span><span data-i18n="t3d">Novos negócios</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band" id="start">
-  <div class="wrap">
-    <h2 data-i18n="cb_t">Não sabe por onde começar?</h2>
-    <p class="lead" data-i18n="cb_p">Faça o diagnóstico de 2 minutos ou conte o que está travando o seu negócio. Respondemos com uma proposta por escrito.</p>
-    <div class="cta-row"><a class="btn" href="#contact" data-i18n="cta_quote">Solicitar orçamento</a><a class="btn ghost" href="diagnostic.html" data-i18n="pr_diag">Fazer o diagnóstico de 2 minutos</a></div>
-  </div>
-</section>
-
-<section class="why" id="why">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="w_eyebrow">Por que a DASON</div>
-    <h2 data-i18n="w_title">Um parceiro para todo o lado digital.</h2>
-    <div class="why-grid">
-      <article><span class="x">&gt;_</span><h3 data-i18n="w1_t">Um parceiro, um padrão.</h3><p data-i18n="w1_d">Sites, conteúdo, ferramentas comerciais e automação feitos por uma só equipe, para se encaixarem em vez de serem remendados.</p></article>
-      <article><span class="x">&gt;_</span><h3 data-i18n="w2_t">Dizemos o que você não precisa comprar.</h3><p data-i18n="w2_d">Algumas coisas não precisam ser construídas, compradas nem automatizadas. Dizemos isso e explicamos o motivo.</p></article>
-      <article><span class="x">&gt;_</span><h3 data-i18n="w3_t">Números com as suas premissas.</h3><p data-i18n="w3_d">Toda estimativa mostra a conta por trás. Sem resultados inventados.</p></article>
-      <article><span class="x">&gt;_</span><h3 data-i18n="w5_t">Funciona com o que você já usa.</h3><p data-i18n="w5_d">Conectamos as suas ferramentas atuais antes de sugerir novas.</p></article>
-      <article><span class="x">&gt;_</span><h3 data-i18n="w6_t">Legal desde o começo.</h3><p data-i18n="w6_d">Avisos de privacidade, regras de cookies, licenças e termos claros vêm com o trabalho, não como um acréscimo de última hora.</p></article>
-      <article><span class="x">&gt;_</span><h3 data-i18n="w7_t">IA com uma pessoa no comando.</h3><p data-i18n="w7_d">Usamos IA para andar mais rápido e uma pessoa revisa o que importa. Dizemos onde a IA é usada.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="global">
-  <div class="wrap glob-grid">
-    <div>
-      <div class="eyebrow" data-i18n="g_eyebrow">Mundo todo</div>
-      <h2 data-i18n="g_title">Remotos por princípio. Globais por padrão.</h2>
-      <p class="lead" style="margin-top:22px" data-i18n="g_p">Escreva em inglês, português ou espanhol, de qualquer fuso. Projetos, documentação e suporte funcionam à distância.</p>
-    </div>
-    <div>
-      <div class="clocks" id="clocks"></div>
-      <p class="clk-hint"><i class="pulse" style="margin-right:10px"></i><span data-i18n="g_hint">Hora local agora em cada cidade · horário comercial 09–18</span></p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap ct-grid">
-    <div>
-      <div class="eyebrow" data-i18n="ct_eyebrow">Contato</div>
-      <h2 data-i18n="ct_title">Conte do que o seu negócio precisa.</h2>
-      <p class="lead" style="margin-top:22px" data-i18n="ct_p">Respondemos a todos os pedidos. Quanto mais detalhes, melhor a primeira resposta.</p>
-    <p class="how-title" data-i18n="p_how">Como contratar</p>
-      <div class="how">
-        <div><span class="n">01</span><b data-i18n="ps1">Conte o que automatizar</b></div>
-        <div><span class="n">02</span><b data-i18n="ps2">Receba uma proposta por escrito</b></div>
-        <div><span class="n">03</span><b data-i18n="ps3">Aprove, pague do seu jeito e começamos</b></div>
-      </div>
-      <div class="ct-links">
-        <a id="igLink" href="https://www.instagram.com/dasontech/" target="_blank" rel="noopener"><span>Instagram</span><span>@dasontech</span></a>
-        <a id="mailLink" href="#" hidden><span>Email</span><span id="mailText"></span></a>
-        <a id="bookLink" href="#" target="_blank" rel="noopener" hidden><span data-i18n="bk_l">Agendar conversa</span><span id="bookText"></span></a>
-      </div>
-    </div>
-
-    <div class="panel">
-      <form id="quoteForm" novalidate>
-        <div class="fields">
-          <label for="fName"><span data-i18n="f_name">Nome</span><input id="fName" name="name" type="text" autocomplete="name" required></label>
-          <label for="fEmail"><span data-i18n="f_email">E-mail</span><input id="fEmail" name="email" type="email" autocomplete="email" required></label>
-          <label for="fCompany"><span data-i18n="f_company">Empresa</span><input id="fCompany" name="company" type="text" autocomplete="organization"></label>
-          <label for="fCountry"><span data-i18n="f_country">País</span><input id="fCountry" name="country" type="text" autocomplete="country-name"></label>
-          <label class="full" for="fIg"><span data-i18n="f_ig">Instagram do seu negócio (opcional)</span><input id="fIg" name="instagram" type="text" inputmode="text" autocapitalize="none" autocomplete="off" placeholder="@yourbusiness"></label>
-          <label class="full" for="fNeed"><span data-i18n="f_need">Do que você precisa?</span>
-            <select id="fNeed" name="need" required>
-              <option value="" data-i18n="o0">Escolha uma</option>
-              <option value="Website" data-i18n="o6">Um site ou página de links</option>
-              <option value="Design" data-i18n="o7">Design ou conteúdo para redes sociais</option>
-              <option value="Video" data-i18n="o8">Edição ou produção de vídeo</option>
-              <option value="Content" data-i18n="o10">Um blog ou estratégia de conteúdo</option>
-              <option value="CRM" data-i18n="o9">Um CRM ou ferramentas comerciais</option>
-              <option value="System" data-i18n="o11">Um sistema ou plataforma sob medida</option>
-              <option value="AI agent" data-i18n="o1">Um agente ou assistente de IA</option>
-              <option value="Workflow" data-i18n="o2">Um fluxo entre as minhas ferramentas</option>
-              <option value="Integrations" data-i18n="o3">Integrações e dados</option>
-              <option value="Reports" data-i18n="o4">Relatórios automáticos</option>
-              <option value="Diagnosis" data-i18n="o5">Não sei. Preciso de um diagnóstico</option>
-            </select></label>
-          <label class="full" for="fMsg"><span data-i18n="f_msg">Conte sobre o seu negócio e o que você quer alcançar</span><textarea id="fMsg" name="message"></textarea></label>
-          <div class="chips" id="chips"><span class="chips-l" data-i18n="chip_l">Não sabe como explicar? Toque no que parece com você:</span><button type="button" data-chip="1" data-i18n="pr1_q">Como fazer meus clientes agendarem sozinhos?</button><button type="button" data-chip="2" data-i18n="pr2_q">Como responder mensagens de clientes automaticamente?</button><button type="button" data-chip="3" data-i18n="pr3_q">Como organizar os pedidos da minha empresa?</button><button type="button" data-chip="4" data-i18n="pr4_q">Como enviar lembretes de pagamento automaticamente?</button><button type="button" data-chip="5" data-i18n="pr5_q">Como parar de perder clientes e organizar melhor o atendimento?</button><button type="button" data-chip="6" data-i18n="pr6_q">Como parar de fazer tudo manualmente e economizar tempo na administração?</button></div>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="fWeb">Website<input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="err" id="fFail" role="alert" hidden></p>
-        <p class="err" id="fErr" role="alert" hidden data-i18n="f_req">Preencha nome, e-mail e do que você precisa.</p>
-        <label class="consent"><input type="checkbox" id="fConsent" name="consent" required><span data-i18n="f_consent">Li a <a href="privacy.html">Política de Privacidade</a> e concordo que a DASON use estes dados para responder ao meu pedido.</span></label>
-        <p class="err" id="fConsentErr" role="alert" hidden data-i18n="f_consent_req">Marque a caixa para enviar o pedido.</p>
-        <button class="btn" type="submit"><span data-i18n="f_send">Enviar pedido</span> <span aria-hidden="true">→</span></button>
-        <p class="fine" data-i18n="f_priv">Usamos seus dados apenas para responder ao seu pedido. Leia a nossa <a href="privacy.html">Política de Privacidade</a>.</p>
-      </form>
-      <div class="result" id="fResult" hidden>
-        <h3 id="fResTitle" data-i18n="f_ok_t">Seu pedido está pronto.</h3>
-        <p class="lead" id="fResText" data-i18n="f_ok_d">Copie e envie para nós por mensagem direta no Instagram ou por e-mail.</p>
-        <pre id="fPre"></pre>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <button class="btn" type="button" id="fCopy"><span data-i18n="f_copy">Copiar pedido</span></button>
-          <a class="btn ghost" href="https://ig.me/m/dasontech" target="_blank" rel="noopener" data-i18n="f_dm">Abrir o Instagram</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="faq_eyebrow">Perguntas</div>
-    <h2 data-i18n="faq_title">Perguntas frequentes.</h2>
-    <div class="faq">
-      <details><summary data-i18n="q1">O que a DASON pode fazer pelo meu negócio?</summary><p data-i18n="a1x">Projetamos, construímos e operamos o lado digital de um negócio: sites, design e conteúdo, vídeo, CRM e ferramentas comerciais, sistemas sob medida e automação com IA. Você pode começar por um e acrescentar outros depois.</p></details>
-      <details><summary data-i18n="q2">Vocês substituem pessoas?</summary><p data-i18n="a2x">Não. Tiramos a parte repetitiva do trabalho para que as pessoas façam a parte que exige julgamento.</p></details>
-      <details><summary data-i18n="q3">Quanto custa e quanto tempo leva?</summary><p data-i18n="a3x">Depende do escopo. Depois de entender o seu processo, você recebe uma proposta escrita com preço e entregas antes de o trabalho começar.</p></details>
-      <details><summary data-i18n="q4">Onde vocês ficam e quem pode contratar?</summary><p data-i18n="a4x">A DASON trabalha remotamente com empresas de qualquer lugar do mundo, em inglês, português e espanhol. Você pode contratar de qualquer país.</p></details>
-      <details><summary data-i18n="q5">Com quais ferramentas vocês trabalham?</summary><p data-i18n="a5x">Com as que você já usa: planilhas, e-mail, CRMs, contabilidade, e-commerce e mensagens. Partimos do que você tem.</p></details>
-      <details><summary data-i18n="q6">Posso começar com um serviço só?</summary><p data-i18n="a6x">Sim. A maioria dos negócios começa por uma coisa, como um site ou um CRM, e acrescenta mais quando se paga.</p></details>
-      <details><summary data-i18n="q7">De quem é o que vocês constroem?</summary><p data-i18n="a7x">A propriedade e as licenças ficam escritas em cada proposta. Os seus materiais continuam seus e informamos quais licenças de terceiros se aplicam. Veja a nossa página de direitos autorais e conteúdo.</p></details>
-      <details><summary data-i18n="q8">Vocês usam IA para criar o conteúdo?</summary><p data-i18n="a8x">Usamos IA como apoio para pesquisa e rascunhos, e uma pessoa revisa e aprova o que entregamos. Veja a nossa página de uso responsável de IA.</p></details>
-    </div>
-  </div>
-</section>
-<section class="pay" id="payments">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="p_eyebrow">Pagamentos</div>
-    <h2 data-i18n="p_title">Pague do jeito que combina com o seu país.</h2>
-    <p class="lead" style="margin-top:22px" data-i18n="p_sub">Escolha a sua região. Os dados de pagamento vêm em cada proposta ou fatura. Nunca são publicados aqui.</p>
-
-    <div class="tabs" role="tablist" aria-label="Region">
-      <button role="tab" id="tab-br" aria-selected="false" aria-controls="panel-pay" data-region="br" data-i18n="p_br">Brasil</button>
-      <button role="tab" id="tab-es" aria-selected="false" aria-controls="panel-pay" data-region="es" data-i18n="p_es">Espanha</button>
-      <button role="tab" id="tab-int" aria-selected="true" aria-controls="panel-pay" data-region="int" data-i18n="p_int">Internacional</button>
-    </div>
-
-    <div id="panel-pay" role="tabpanel" tabindex="0">
-      <div class="methods" data-region-panel="br" hidden>
-        <div class="method"><span class="k">BRL</span><h3 data-i18n="pm_card">Cartão de crédito</h3><p data-i18n="pm_card_d">Pague com cartão por um link de pagamento seguro enviado com a fatura. Parcelamento em até 18x, com cobrança de taxa de parcelamento (não é sem juros).</p></div>
-        <div class="method"><span class="k">BRL</span><h3 data-i18n="pm_pix">Pix</h3><p data-i18n="pm_pix_d">Pagamento instantâneo, a qualquer hora, com QR code ou chave na sua fatura.</p></div>
-      </div>
-      <div class="methods" data-region-panel="es" hidden>
-        <div class="method"><span class="k">EUR</span><h3 data-i18n="pm_bizum">Bizum</h3><p data-i18n="pm_bizum_d">Pagamento instantâneo pelo app do seu banco espanhol.</p></div>
-        <div class="method"><span class="k">EUR · SEPA</span><h3 data-i18n="pm_bank">Transferência bancária</h3><p data-i18n="pm_bank_d">Transferência SEPA. O IBAN vai na sua fatura.</p></div>
-      </div>
-      <div class="methods" data-region-panel="int">
-        <div class="method"><span class="k">USD · EUR · GBP +</span><h3 data-i18n="pm_wise">Wise</h3><p data-i18n="pm_wise_d">Transferência internacional com taxas baixas. Um link de pagamento ou os dados bancários vão com a fatura.</p></div>
-        <div class="method"><span class="k">PayPal</span><h3 data-i18n="pm_paypal">PayPal</h3><p data-i18n="pm_paypal_d">Pague com saldo ou cartão pelo PayPal. Enviamos uma fatura ou link do PayPal.</p></div>
-      </div>
-    </div>
-    <p class="safe" data-i18n="p_safe">Pague apenas para os dados de uma proposta ou fatura oficial da DASON, confirmada por e-mail. Nunca pediremos para mudá-los por mensagem.</p>
-
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="#top" aria-label="DASON">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="#EDEDEE" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg>
-      <span>DASON</span>
-    </a>
-    <nav aria-label="Footer">
-      <a href="services.html" data-i18n="nav_serv">Serviços</a>
-      <a href="#payments" data-i18n="nav_pay">Pagamentos</a>
-      <a href="#contact" data-i18n="nav_ct">Contato</a>
-      <a href="https://www.instagram.com/dasontech/" target="_blank" rel="noopener">Instagram</a>
-      <a href="privacy.html" data-i18n="ft_priv">Privacidade</a>
-      <a href="terms.html" data-i18n="ft_terms">Termos</a>
-      <a href="cookies.html" data-i18n="ft_cookies">Cookies</a>
-      <a href="refunds.html" data-i18n="ft_refunds">Reembolso</a>
-      <a href="intellectual-property.html" data-i18n="ft_ip">Direitos autorais</a>
-      <a href="ai-use.html" data-i18n="ft_ai">IA responsável</a>
-      <a href="legal-notice.html" data-i18n="ft_legal">Aviso legal</a>
-    </nav>
-    <p class="small"><span id="yr">2026</span> DASON LTDA · <span data-i18n="ft_tag">Soluções digitais</span> · CNPJ 61.076.954/0001-72</p>
-  </div>
-</footer>
-<a class="btn sticky-cta" id="stickyCta" href="#contact" data-i18n="cta_quote" hidden>Solicitar orçamento</a>
-
+<a class="skip" href="#main"><span  data-lang="pt">Ir para o conteúdo</span></a>
+<header><div class="wrap" style="max-width:1000px">
+<a class="brand" href="index.html" aria-label="DASON"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="#EDEDEE" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg><span>DASON</span></a>
+<nav class="top" aria-label="Main"><a href="index.html#services" class="hide"><span data-lang="en">Services</span><span data-lang="pt" hidden>Serviços</span><span data-lang="es" hidden>Servicios</span></a><a href="diagnostic.html" class="hide"><span  data-lang="pt">Diagnóstico</span></a><a class="btn" href="index.html#contact" style="padding:10px 14px;font-size:13px"><span  data-lang="pt">Solicitar proposta</span></a></nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+</div></header>
+<main id="main"><div class="wrap"><div class="hero"><div><p class="eyebrow"><span  data-lang="pt">Soluções digitais</span></p><h1><span  data-lang="pt">Construa. Conecte. Deixe rodando.</span></h1><p class="lead"><span  data-lang="pt">A DASON projeta e constrói o que um negócio precisa no digital: site, marca, conteúdo, ferramentas de venda e atendimento, automação. Uma equipe, um padrão, tudo conectado desde o início. Para empresas que enxergam o digital como investimento.</span></p><div class="row"><a class="btn" href="#contact"><span  data-lang="pt">Solicitar proposta</span></a><a class="btn ghost" href="diagnostic.html"><span  data-lang="pt">Descubra o que você precisa</span></a></div><p class="meta"><span  data-lang="pt">Atendemos todo o mundo, no seu idioma.</span></p></div><aside class="promise" aria-label="What you can expect"><h2><span  data-lang="pt">O que você pode esperar</span></h2><ul><li><span  data-lang="pt">Escopo e valor por escrito antes de começar.</span></li><li><span  data-lang="pt">Domínio, contas e dados ficam com você.</span></li><li><span  data-lang="pt">IA onde ajuda. Uma pessoa onde importa.</span></li><li><span  data-lang="pt">Dizemos o que você não precisa comprar.</span></li></ul></aside></div><style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,72px);align-items:center;padding:clamp(24px,5vw,56px) 0 0}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:8px 0 22px}
+.hero .lead{max-width:34em}
+.hero .meta{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:26px}
+.promise{border:1px solid var(--line2);padding:26px 26px 12px}
+.promise h2{font:500 12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin:0 0 14px}
+.promise ul{list-style:none;margin:0;padding:0}
+.promise li{padding:14px 0;border-top:1px solid var(--line);color:var(--text);font-size:1rem;line-height:1.45}
+.sec{padding-top:clamp(64px,10vw,112px)}
+.sec h2.big{font:800 clamp(1.7rem,4vw,2.5rem)/1.12 var(--f-display);letter-spacing:-.03em;margin:0 0 16px}
+.sgrp{margin-top:36px}
+.sgrp>h3{font:500 12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin:0 0 4px}
+a.sol{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) auto;gap:8px 28px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--text)}
+a.sol:last-child{border-bottom:1px solid var(--line)}
+a.sol h4{font:700 1.08rem var(--f-display);margin:0;letter-spacing:-.01em}
+a.sol p{margin:0;font-size:.97rem}
+a.sol .go{font:600 .85rem var(--f-mono);color:var(--mid)}
+a.sol:hover{background:var(--panel)}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}a.sol{grid-template-columns:minmax(0,1fr);gap:4px}a.sol .go{display:none}}
+.panel{border:1px solid var(--line2);padding:clamp(20px,4vw,36px)}
+.ctg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:860px){.ctg{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.fields .full{grid-column:1/-1}
+@media (max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields label{display:block}
+.fields .l{display:block;font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.fields input,.fields select,.fields textarea{width:100%;background:var(--panel);border:1px solid var(--line2);color:var(--text);font:inherit;padding:12px 14px;border-radius:0;min-width:0}
+.fields textarea{min-height:120px;resize:vertical}
+.fields input:focus,.fields select:focus,.fields textarea:focus{outline:2px solid var(--text);outline-offset:1px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.err{color:#ff9a9a;font-size:14px;margin:0 0 12px}
+.consent{display:flex;gap:10px;font-size:14px;color:var(--mid);align-items:flex-start;margin:0 0 12px}
+.consent input{width:18px;height:18px;margin-top:4px;accent-color:#EDEDEE;flex:none}
+.fine{font-size:13px;color:var(--dim);margin:14px 0 0}
+.ct-links{margin-top:22px;display:grid;gap:8px}
+.ct-links a{font:500 14px var(--f-mono);letter-spacing:.04em}
+.sent h3{margin-top:0;font:700 1.3rem var(--f-display)}
+button.btn{font-family:var(--f-mono)}
+</style><section class="sec" id="services"><p class="eyebrow"><span  data-lang="pt">Serviços</span></p><h2 class="big"><span  data-lang="pt">Tudo se conecta. Escolha por onde começar.</span></h2><p class="lead"><span  data-lang="pt">A maioria dos negócios compra o digital em pedaços: um site aqui, um logo ali, uma ferramenta que ninguém conectou. Nós construímos as peças e as unimos.</span></p><div class="sgrp"><h3><span  data-lang="pt">Atrair clientes</span></h3><a class="sol" href="website-design.html"><h4><span  data-lang="pt">Sites</span></h4><p><span  data-lang="pt">Sites que explicam, convencem e convertem, com planos de manutenção e páginas de link na bio.</span></p><span class="go" aria-hidden="true">→</span></a><a class="sol" href="landing-pages-online-stores.html"><h4><span  data-lang="pt">Landing pages e lojas virtuais</span></h4><p><span  data-lang="pt">Páginas de objetivo único para campanhas e funis, e lojas feitas para vender.</span></p><span class="go" aria-hidden="true">→</span></a><a class="sol" href="seo-geo-local-visibility.html"><h4><span  data-lang="pt">SEO, GEO e conteúdo</span></h4><p><span  data-lang="pt">Seja encontrado no Google, nos mapas e nas respostas de IA, com conteúdo que merece a visita.</span></p><span class="go" aria-hidden="true">→</span></a><a class="sol" href="brand-content-design.html"><h4><span  data-lang="pt">Design de marca e conteúdo</span></h4><p><span  data-lang="pt">Identidade visual, design para redes e materiais que parecem de uma só empresa.</span></p><span class="go" aria-hidden="true">→</span></a><a class="sol" href="video-editing-production.html"><h4><span  data-lang="pt">Vídeo</span></h4><p><span  data-lang="pt">Vídeos curtos, anúncios e explicativos: roteirizados, editados e legendados.</span></p><span class="go" aria-hidden="true">→</span></a></div><div class="sgrp"><h3><span  data-lang="pt">Converter e atender</span></h3><a class="sol" href="ai-customer-service.html"><h4><span  data-lang="pt">Atendimento com IA</span></h4><p><span  data-lang="pt">Atendentes de IA no WhatsApp, Instagram e no site, com agendamento e acompanhamento.</span></p><span class="go" aria-hidden="true">→</span></a><a class="sol" href="crm-sales-management.html"><h4><span  data-lang="pt">CRM e copiloto comercial com IA</span></h4><p><span  data-lang="pt">CRM, captação de leads e um copiloto de IA que diz à equipe quem chamar primeiro.</span></p><span class="go" aria-hidden="true">→</span></a></div><div class="sgrp"><h3><span  data-lang="pt">Operar o negócio</span></h3><a class="sol" href="ai-agents-automation.html"><h4><span  data-lang="pt">Automação e agentes de IA</span></h4><p><span  data-lang="pt">Automações e agentes de IA que tiram o trabalho repetitivo da sua equipe.</span></p><span class="go" aria-hidden="true">→</span></a><a class="sol" href="custom-software.html"><h4><span  data-lang="pt">Sistemas sob medida e painéis</span></h4><p><span  data-lang="pt">Sistemas internos, portais de clientes e painéis feitos em torno do seu jeito de trabalhar.</span></p><span class="go" aria-hidden="true">→</span></a></div><p style="margin-top:22px"><a href="diagnostic.html"><span  data-lang="pt">Não sabe o que combina? Faça o diagnóstico →</span></a></p></section><section class="sec" id="how"><p class="eyebrow"><span  data-lang="pt">Como trabalhamos</span></p><h2 class="big"><span  data-lang="pt">Entendido antes de construído.</span></h2><div class="grid g4"><div><span class="n">01</span><h3><span  data-lang="pt">Descobrir</span></h3><p><span  data-lang="pt">Entendemos como o negócio funciona e colocamos números no que o atrasa.</span></p></div><div><span class="n">02</span><h3><span  data-lang="pt">Planejar</span></h3><p><span  data-lang="pt">O plano é desenhado primeiro no papel. Você aprova escopo, prazo e valor por escrito.</span></p></div><div><span class="n">03</span><h3><span  data-lang="pt">Construir</span></h3><p><span  data-lang="pt">Tudo é testado antes de tocar nos seus clientes ou nos seus dados.</span></p></div><div><span class="n">04</span><h3><span  data-lang="pt">Operar</span></h3><p><span  data-lang="pt">Damos suporte, medimos e ajustamos conforme o negócio muda.</span></p></div></div><h2 style="margin-top:44px"><span  data-lang="pt">Formas de trabalhar juntos</span></h2><div class="grid"><div><h3><span  data-lang="pt">Projeto</span></h3><p><span  data-lang="pt">Uma entrega definida, com escopo e valor fechados: um site, uma marca, um sistema.</span></p></div><div><h3><span  data-lang="pt">Acompanhamento mensal</span></h3><p><span  data-lang="pt">Um ritmo constante depois da entrega: conteúdo, manutenção, otimização e suporte.</span></p></div><div><h3><span  data-lang="pt">Programa</span></h3><p><span  data-lang="pt">Vários serviços entre equipes, integrados, documentados e revisados quanto à segurança.</span></p></div></div></section><section class="sec" id="faq"><p class="eyebrow">FAQ</p><h2 class="big"><span  data-lang="pt">Perguntas, respondidas.</span></h2><details><summary><span  data-lang="pt">Como começa?</span></summary><p><span  data-lang="pt">Envie um pedido ou faça o diagnóstico. Respondemos com perguntas ou com uma proposta por escrito, com escopo, prazo e valor. O trabalho começa depois que você aprova.</span></p></details><details><summary><span  data-lang="pt">Vocês publicam valores?</span></summary><p><span  data-lang="pt">Não. O escopo varia demais para uma tabela ser honesta. Cada proposta informa o valor e exatamente o que ele cobre.</span></p></details><details><summary><span  data-lang="pt">De quem é o trabalho?</span></summary><p><span  data-lang="pt">Domínio, contas, dados e materiais ficam com você. Os direitos sobre o trabalho entregue constam na proposta e na página de Direitos autorais.</span></p></details><details><summary><span  data-lang="pt">Como pago?</span></summary><p><span  data-lang="pt">Pelo método que serve ao seu país: cartão ou Pix no Brasil, transferência ou Bizum na Espanha, Wise ou PayPal nos demais. As condições de pagamento estão na proposta.</span></p></details><details><summary><span  data-lang="pt">Quem pode contratar?</span></summary><p><span  data-lang="pt">Empresas de qualquer lugar do mundo. Trabalhamos de forma remota, em inglês, português e espanhol.</span></p></details></section><section class="sec" id="contact"><div class="ctg"><div><p class="eyebrow"><span  data-lang="pt">Contato</span></p><h2 class="big"><span  data-lang="pt">Conte o que o seu negócio precisa.</span></h2><p class="lead"><span  data-lang="pt">Quanto mais você contar, mais precisa será a nossa primeira resposta. Respondemos a todos os pedidos, por escrito.</span></p><div class="ct-links"><a href="mailto:contactdasontech@gmail.com">contactdasontech@gmail.com</a><a href="https://www.instagram.com/dasontech/" target="_blank" rel="noopener">Instagram @dasontech</a></div></div><div class="panel"><form id="pf" novalidate><div class="fields"><label><span class="l"><span  data-lang="pt">Nome</span></span><input id="fName" type="text" autocomplete="name" required></label><label><span class="l"><span  data-lang="pt">E-mail</span></span><input id="fEmail" type="email" autocomplete="email" required></label><label><span class="l"><span  data-lang="pt">Empresa</span></span><input id="fCompany" type="text" autocomplete="organization"></label><label><span class="l"><span  data-lang="pt">País</span></span><input id="fCountry" type="text" autocomplete="country-name"></label><label class="full"><span class="l"><span  data-lang="pt">Do que você precisa?</span></span><select id="fNeed" required></select></label><label><span class="l"><span  data-lang="pt">Tamanho da empresa (opcional)</span></span><select id="fSize"></select></label><label><span class="l"><span  data-lang="pt">Quando começar (opcional)</span></span><select id="fWhen"></select></label><label class="full"><span class="l"><span  data-lang="pt">Instagram do negócio (opcional)</span></span><input id="fIg" type="text" autocapitalize="none" autocomplete="off" placeholder="@yourbusiness"></label><label class="full"><span class="l"><span  data-lang="pt">Conte sobre o negócio e o que você quer alcançar</span></span><textarea id="fMsg"></textarea></label></div><div class="hp" aria-hidden="true"><label>Website<input id="fWeb" type="text" tabindex="-1" autocomplete="off"></label></div><p class="err" id="fErr" role="alert" hidden><span  data-lang="pt">Preencha nome, e-mail e do que você precisa.</span></p><p class="err" id="fFail" role="alert" hidden></p><label class="consent"><input type="checkbox" id="fConsent" required><span><span  data-lang="pt">Li a <a href="privacy.html">Política de Privacidade</a> e concordo que a DASON use estes dados para responder ao meu pedido.</span></span></label><p class="err" id="fConsentErr" role="alert" hidden><span  data-lang="pt">Marque a caixa para enviar o pedido.</span></p><button class="btn" type="submit"><span  data-lang="pt">Enviar pedido</span> →</button><p class="fine"><span  data-lang="pt">Usamos seus dados apenas para responder ao pedido.</span></p></form><div class="sent" id="sent" hidden><h3 id="sentT"></h3><p id="sentP"></p></div></div></div></section><script>
+(function(){
+  var EP="https://formspree.io/f/xeagleya";
+  var O={need:[["Website",["Website, landing page or online store","Site, landing page ou loja virtual","Web, página de captación o tienda online"]],
+    ["Content",["SEO, GEO or content","SEO, GEO ou conteúdo","SEO, GEO o contenido"]],
+    ["Design",["Brand or content design","Design de marca ou conteúdo","Diseño de marca o contenido"]],
+    ["Video",["Video","Vídeo","Vídeo"]],
+    ["AI agent",["AI customer service or automation","Atendimento com IA ou automação","Atención con IA o automatización"]],
+    ["CRM",["CRM or sales copilot","CRM ou copiloto comercial","CRM o copiloto comercial"]],
+    ["System",["Custom system or dashboards","Sistema sob medida ou painéis","Sistema a medida o paneles"]],
+    ["Diagnosis",["Not sure yet","Ainda não sei","Todavía no lo sé"]]],
+   size:[["Just me",["Just me","Somente eu","Solo yo"]],["2-10",["2 to 10 people","2 a 10 pessoas","2 a 10 personas"]],["11-50",["11 to 50 people","11 a 50 pessoas","11 a 50 personas"]],["51-200",["51 to 200 people","51 a 200 pessoas","51 a 200 personas"]],["200+",["More than 200 people","Mais de 200 pessoas","Más de 200 personas"]]],
+   when:[["Right away",["Right away","O quanto antes","Cuanto antes"]],["1-3 months",["In 1 to 3 months","Em 1 a 3 meses","En 1 a 3 meses"]],["Exploring",["Just exploring","Só explorando","Solo explorando"]]],
+   ph:["Choose one","Escolha uma opção","Elige una opción"]};
+  var M={ok:[["Thank you. Your request was sent.","We received it and will reply in writing, by email or Instagram."],["Obrigado. Seu pedido foi enviado.","Recebemos e responderemos por escrito, por e-mail ou Instagram."],["Gracias. Tu solicitud fue enviada.","La hemos recibido y responderemos por escrito, por email o Instagram."]],
+   fail:["We could not send your request right now. Try again in a moment, or write to contactdasontech@gmail.com or @dasontech on Instagram.","Não foi possível enviar agora. Tente de novo em instantes, ou escreva para contactdasontech@gmail.com ou @dasontech no Instagram.","No pudimos enviar tu solicitud ahora. Inténtalo de nuevo en un momento, o escribe a contactdasontech@gmail.com o a @dasontech en Instagram."]};
+  function li(){var l=document.documentElement.lang;return l==="pt"?1:(l==="es"?2:0);}
+  function fill(id,list,optional){var s=document.getElementById(id),v=s.value,i=li();s.innerHTML="";
+    var p=document.createElement("option");p.value="";p.textContent=optional?"-":O.ph[i];s.appendChild(p);
+    list.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1][i];s.appendChild(e);});s.value=v;}
+  function build(){fill("fNeed",O.need,false);fill("fSize",O.size,true);fill("fWhen",O.when,true);}
+  build();document.addEventListener("dason-lang",build);
+  try{var raw=localStorage.getItem("dason-diag");if(raw){var o=JSON.parse(raw);localStorage.removeItem("dason-diag");
+    if(o.need){document.getElementById("fNeed").value=o.need;}if(o.msg){document.getElementById("fMsg").value=o.msg;}}}catch(e){}
+  var f=document.getElementById("pf"),$=function(i){return document.getElementById(i);};
+  f.addEventListener("submit",function(e){e.preventDefault();
+    var d={name:$("fName").value.trim(),email:$("fEmail").value.trim(),company:$("fCompany").value.trim(),country:$("fCountry").value.trim(),
+      instagram:$("fIg").value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,"").replace(/[?#].*$/,"").replace(/\/+$/,"").replace(/^@+/,"").replace(/^(.+)$/,"@$1"),
+      need:$("fNeed").value,size:$("fSize").value,start:$("fWhen").value,message:$("fMsg").value.trim(),website:$("fWeb").value,lang:document.documentElement.lang};
+    var ok=d.name&&/^\S+@\S+\.\S+$/.test(d.email)&&d.need;
+    $("fErr").hidden=!!ok;$("fFail").hidden=true;var okC=$("fConsent").checked;$("fConsentErr").hidden=okC;
+    if(!ok||!okC||d.website)return;
+    d.consent="Privacy Policy read and accepted, "+new Date().toISOString();
+    var sb=f.querySelector("button[type=submit]");sb.disabled=true;
+    fetch(EP,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"DASON proposal request: "+d.name},d))})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){if(j&&(j.ok===false||j.error))throw 0;var i=li();f.hidden=true;$("sentT").textContent=M.ok[i][0];$("sentP").textContent=M.ok[i][1];$("sent").hidden=false;$("sent").scrollIntoView({behavior:"smooth",block:"nearest"});})
+      .catch(function(){sb.disabled=false;var x=$("fFail");x.textContent=M.fail[li()];x.hidden=false;});
+  });
+})();
+</script></div></main>
+<footer><div class="wrap" style="max-width:1000px">© <span id="yr">2026</span> DASON LTDA · CNPJ 61.076.954/0001-72 · <a href="index.html"><span  data-lang="pt">Início</span></a> · <a href="diagnostic.html"><span  data-lang="pt">Diagnóstico</span></a> · <a href="index.html#services">Serviços</a> · <a href="privacy.html"><span  data-lang="pt">Privacidade</span></a> · <a href="terms.html"><span  data-lang="pt">Termos</span></a> · <a href="cookies.html"><span  data-lang="pt">Cookies</span></a> · <a href="refunds.html"><span  data-lang="pt">Reembolso</span></a> · <a href="intellectual-property.html">Direitos autorais</a> · <a href="ai-use.html">IA responsável</a> · <a href="legal-notice.html">Aviso legal</a></div></footer>
 <script>
 (function(){
-  /* ---- Set these before going live ---- */
-  var CONFIG = {
-    email: "contactdasontech@gmail.com",          // professional email, e.g. hello@yourdomain.com (shown on the page when set)
-    bookingUrl: "",
-    formEndpoint: "https://formspree.io/f/xeagleya"    // a form service URL (Formspree, Basin, Getform...). Empty = visitors copy the request and DM it.
-  };
-
-  var T = {
- "pt": {
-  "nav_menu": "Menu",
-  "nav_sol": "Soluções",
-  "nav_why": "Diferenciais",
-  "nav_pay": "Pagamentos",
-  "nav_ct": "Contato",
-  "cta_quote": "Solicitar orçamento",
-  "h_eyebrow": "Soluções digitais",
-  "h_title": "Construa. Conecte. Deixe rodando.",
-  "h_sub": "A DASON entrega soluções digitais para o negócio inteiro: sites, design e conteúdo, vídeo, ferramentas comerciais, sistemas sob medida e automação com IA. Pensadas para funcionar em conjunto, para empresas de qualquer porte.",
-  "h_cta1": "Solicitar orçamento",
-  "h_cta2": "Ver todos os serviços",
-  "h_meta": "Atendemos todo o mundo, no seu idioma.",
-  "r_tag": "Exemplo ilustrativo",
-  "r_title": "Custo anual do trabalho repetido",
-  "r1": "Copiar e-mails para planilha",
-  "r1d": "10 min × 5 por dia",
-  "r2": "Responder as mesmas perguntas",
-  "r2d": "15 min × 4 por dia",
-  "r3": "Montar o relatório semanal",
-  "r3d": "2 h × 50 semanas",
-  "r_total": "Total",
-  "r_total_v": "558 horas por ano",
-  "r_total_s": "Quase 14 semanas de trabalho.",
-  "r_stamp": "Ninguém cobra. Você paga.",
-  "r_foot": "A DASON apaga essa linha.",
-  "r_note": "250 dias úteis, semanas de 40 h.",
-  "s_eyebrow": "Quem somos",
-  "s_title": "Soluções digitais que conectam as peças.",
-  "s_p1": "A maioria das empresas compra o lado digital em pedaços: um site com uma pessoa, um logotipo com outra, uma ferramenta que ninguém conectou. A DASON desenha e constrói as peças e as une: o site, o conteúdo, o processo comercial e a automação por trás, funcionando como um só sistema.",
-  "s_p2": "Somos remotos por princípio: uma empresa em São Paulo, Madri ou Dubai recebe o mesmo processo, o mesmo padrão e a mesma atenção.",
-  "pr1_t": "Clientes agendam sozinhos",
-  "pr1_q": "Como fazer meus clientes agendarem sozinhos?",
-  "pr2_t": "Responder mensagens sozinho",
-  "pr2_q": "Como responder mensagens de clientes automaticamente?",
-  "pr3_t": "Pedidos organizados",
-  "pr3_q": "Como organizar os pedidos da minha empresa?",
-  "pr4_t": "Lembretes de pagamento",
-  "pr4_q": "Como enviar lembretes de pagamento automaticamente?",
-  "pr5_t": "Nunca perder um cliente",
-  "pr5_q": "Como parar de perder clientes e organizar melhor o atendimento?",
-  "pr6_t": "Menos burocracia, mais negócio",
-  "pr6_q": "Como parar de fazer tudo manualmente e economizar tempo na administração?",
-  "pr_eyebrow": "Comece pelo problema",
-  "pr_title": "Sem palavras técnicas. Encontre a situação que parece a sua semana.",
-  "pr_diag": "Fazer o diagnóstico de 2 minutos",
-  "pr_all": "Ver todas as soluções",
-  "pr_more": "Ver como funciona →",
-  "nav_diag": "Diagnóstico",
-  "chip_l": "Não sabe como explicar? Toque no que parece com você:",
-  "bk_l": "Agendar conversa",
-  "sol_eyebrow": "O que construímos",
-  "sol_title": "Cinco formas de tirar trabalho da sua equipe.",
-  "sol1_t": "Agentes de IA",
-  "sol1_d": "Assistentes que leem, decidem dentro das regras que você define e passam os casos difíceis para uma pessoa.",
-  "sol1_u": "Dúvidas de clientes · qualificação de leads · suporte interno",
-  "sol2_t": "Automação de fluxos",
-  "sol2_d": "As etapas repetidas entre as suas ferramentas, rodando sem ninguém clicar.",
-  "sol2_u": "Pedidos · notas fiscais · onboarding · aprovações",
-  "sol3_t": "Integrações e dados",
-  "sol3_d": "Seus sistemas deixam de depender de alguém para redigitar dados entre eles.",
-  "sol3_u": "CRM · estoque · contabilidade · e-commerce · planilhas",
-  "sol4_t": "Relatórios que se montam sozinhos",
-  "sol4_d": "O relatório de segunda se monta sozinho com dados atuais e chega onde a equipe já olha.",
-  "sol4_u": "Vendas · operação · financeiro · atualizações para clientes",
-  "sol5_t": "Diagnóstico de processos",
-  "sol5_d": "Uma análise estruturada de onde as horas vazam, com uma lista ordenada do que vale automatizar primeiro.",
-  "sol5_u": "Para equipes que querem um plano antes de decidir",
-  "c_eyebrow": "Teste agora",
-  "c_title": "Calcule a conta que ninguém te manda.",
-  "c_sub": "Escolha uma tarefa que sua equipe repete.",
-  "c_min": "Minutos por vez",
-  "c_times": "Vezes por dia",
-  "c_rate": "Custo de uma hora",
-  "c_cur": "Moeda",
-  "c_out_h": "horas por ano",
-  "c_out_w": "semanas de trabalho",
-  "c_out_c": "por ano",
-  "c_note": "Aritmética ilustrativa: minutos × vezes por dia × 250 dias úteis ÷ 60. Seus números reais serão diferentes.",
-  "c_send": "Enviar para a DASON",
-  "m_eyebrow": "Como trabalhamos",
-  "m_title": "Entendemos antes de construir.",
-  "m1_t": "Descoberta",
-  "m1_d": "Entendemos como o seu negócio funciona e quem ele atende, e colocamos números no que o atrasa.",
-  "m2_t": "Plano",
-  "m2_d": "Desenhamos o plano no papel primeiro: páginas, fluxos ou sistemas. Você vê e aprova antes de qualquer construção.",
-  "m3_t": "Construção",
-  "m3_d": "Sites, designs, vídeos, sistemas e automações, testados antes de tocar nos seus clientes ou dados reais.",
-  "m4_t": "Operação",
-  "m4_d": "Damos suporte, medimos e ajustamos conforme o seu negócio muda.",
-  "a_eyebrow": "Com quem trabalhamos",
-  "cb_t": "Não sabe por onde começar?",
-  "cb_p": "Faça o diagnóstico de 2 minutos ou conte o que está travando o seu negócio. Respondemos com uma proposta por escrito.",
-  "a_title": "De um primeiro site a uma operação inteira.",
-  "a_p": "Comece com um serviço e cresça quando valer a pena. Todo projeto começa com uma proposta por escrito que cabe na sua fase e no seu orçamento.",
-  "t1_tag": "Escala",
-  "t1_t": "Empresas estruturadas e equipes maiores",
-  "t1_d": "Sistemas integrados, automação e IA entre equipes, com documentação, revisão de segurança e condições de suporte.",
-  "t1p1": "Sistemas sob medida e integrações com o software que você já usa",
-  "t1p2": "CRM, copiloto comercial e relatórios para várias equipes",
-  "t1p3": "Automação com pessoas revisando os casos difíceis",
-  "a1": "Lojas online e marketplaces",
-  "a2": "Consultorias e escritórios",
-  "a3": "Serviços profissionais",
-  "a4": "Operações e logística",
-  "t2_tag": "Crescimento",
-  "t2_t": "Negócios em crescimento",
-  "t2_d": "Vários serviços trabalhando juntos: um site que explica a oferta, conteúdo com ritmo mensal, um CRM e as primeiras automações.",
-  "a5": "Fundadores e startups",
-  "t2a": "Negócios locais",
-  "t2b": "Equipes em crescimento",
-  "t3_tag": "Início",
-  "t3_t": "Profissionais autônomos e negócios novos",
-  "t3_d": "Uma entrega focada, como um site, uma página de links ou um kit de design, com escopo fechado e preço por escrito.",
-  "t3a": "Esteticistas",
-  "t3b": "Lash designers",
-  "t3c": "Profissionais da beleza",
-  "t3d": "Novos negócios",
-  "fl_eyebrow": "Veja a diferença",
-  "fl_title": "Um pedido, feito à mão ou por um fluxo.",
-  "fl_man": "À mão",
-  "fl_auto": "Com a DASON",
-  "fl1": "O pedido chega",
-  "fl1s": "E-mail, formulário ou chat",
-  "fl2": "Entender e classificar",
-  "fl2s": "Quem resolve, qual a urgência",
-  "fl3": "Atualizar suas ferramentas",
-  "fl3s": "CRM, planilha, agenda",
-  "fl4": "Responder ao cliente",
-  "fl4s": "Confirmação enviada",
-  "fl5": "Pessoas cuidam das exceções",
-  "fl5s": "Casos difíceis vão para uma pessoa",
-  "fl_tl": "Tempo de um pedido",
-  "fl_note": "Exemplo ilustrativo. Os tempos reais dependem do seu processo.",
-  "w_eyebrow": "Por que a DASON",
-  "w_title": "Um parceiro para todo o lado digital.",
-  "w1_t": "Um parceiro, um padrão.",
-  "w1_d": "Sites, conteúdo, ferramentas comerciais e automação feitos por uma só equipe, para se encaixarem em vez de serem remendados.",
-  "w2_t": "Dizemos o que você não precisa comprar.",
-  "w2_d": "Algumas coisas não precisam ser construídas, compradas nem automatizadas. Dizemos isso e explicamos o motivo.",
-  "w3_t": "Números com as suas premissas.",
-  "w3_d": "Toda estimativa mostra a conta por trás. Sem resultados inventados.",
-  "w4_t": "Remotos por princípio, em qualquer fuso.",
-  "w4_d": "Trabalhamos em inglês, português e espanhol com clientes em qualquer continente.",
-  "w5_t": "Funciona com o que você já usa.",
-  "w5_d": "Conectamos as suas ferramentas atuais antes de sugerir novas.",
-  "g_eyebrow": "Mundo todo",
-  "g_title": "Remotos por princípio. Globais por padrão.",
-  "g_p": "Escreva em inglês, português ou espanhol, de qualquer fuso. Projetos, documentação e suporte funcionam à distância.",
-  "g_hint": "Hora local agora em cada cidade · horário comercial 09–18",
-  "p_eyebrow": "Pagamentos",
-  "p_title": "Pague do jeito que combina com o seu país.",
-  "p_sub": "Escolha a sua região. Os dados de pagamento vêm em cada proposta ou fatura. Nunca são publicados aqui.",
-  "p_br": "Brasil",
-  "p_es": "Espanha",
-  "p_int": "Internacional",
-  "pm_card": "Cartão de crédito",
-  "pm_card_d": "Pague com cartão por um link de pagamento seguro enviado com a fatura. Parcelamento em até 18x, com cobrança de taxa de parcelamento (não é sem juros).",
-  "pm_pix": "Pix",
-  "pm_pix_d": "Pagamento instantâneo, a qualquer hora, com QR code ou chave na sua fatura.",
-  "pm_bizum": "Bizum",
-  "pm_bizum_d": "Pagamento instantâneo pelo app do seu banco espanhol.",
-  "pm_bank": "Transferência bancária",
-  "pm_bank_d": "Transferência SEPA. O IBAN vai na sua fatura.",
-  "pm_wise": "Wise",
-  "pm_wise_d": "Transferência internacional com taxas baixas. Um link de pagamento ou os dados bancários vão com a fatura.",
-  "pm_paypal": "PayPal",
-  "pm_paypal_d": "Pague com saldo ou cartão pelo PayPal. Enviamos uma fatura ou link do PayPal.",
-  "p_safe": "Pague apenas para os dados de uma proposta ou fatura oficial da DASON, confirmada por e-mail. Nunca pediremos para mudá-los por mensagem.",
-  "p_how": "Como contratar",
-  "ps1": "Conte o que automatizar",
-  "ps2": "Receba uma proposta por escrito",
-  "ps3": "Aprove, pague do seu jeito e começamos",
-  "ct_eyebrow": "Contato",
-  "ct_title": "Conte do que o seu negócio precisa.",
-  "ct_p": "Respondemos a todos os pedidos. Quanto mais detalhes, melhor a primeira resposta.",
-  "ft_priv": "Privacidade",
-  "ft_terms": "Termos",
-  "ft_cookies": "Cookies",
-  "ft_refunds": "Reembolso",
-  "skip": "Ir para o conteúdo",
-  "f_consent": "Li a <a href=\"privacy.html\">Política de Privacidade<\/a> e concordo que a DASON use estes dados para responder ao meu pedido.",
-  "f_consent_req": "Marque a caixa para enviar o pedido.",
-  "f_ig": "Instagram do seu negócio (opcional)",
-  "f_name": "Nome",
-  "f_email": "E-mail",
-  "f_company": "Empresa",
-  "f_country": "País",
-  "f_need": "Do que você precisa?",
-  "o0": "Escolha uma",
-  "o1": "Um agente ou assistente de IA",
-  "o2": "Um fluxo entre as minhas ferramentas",
-  "o3": "Integrações e dados",
-  "o4": "Relatórios automáticos",
-  "o5": "Não sei. Preciso de um diagnóstico",
-  "f_msg": "Conte sobre o seu negócio e o que você quer alcançar",
-  "f_send": "Enviar pedido",
-  "f_priv": "Usamos seus dados apenas para responder ao seu pedido. Leia a nossa <a href=\"privacy.html\">Política de Privacidade<\/a>.",
-  "f_req": "Preencha nome, e-mail e do que você precisa.",
-  "f_ok_t": "Seu pedido está pronto.",
-  "f_ok_d": "Copie e envie para nós por mensagem direta no Instagram ou por e-mail.",
-  "f_copy": "Copiar pedido",
-  "f_dm": "Abrir o Instagram",
-  "faq_eyebrow": "Perguntas",
-  "faq_title": "Perguntas frequentes.",
-  "q1": "O que a DASON pode fazer pelo meu negócio?",
-  "a1x": "Projetamos, construímos e operamos o lado digital de um negócio: sites, design e conteúdo, vídeo, CRM e ferramentas comerciais, sistemas sob medida e automação com IA. Você pode começar por um e acrescentar outros depois.",
-  "q2": "Vocês substituem pessoas?",
-  "a2x": "Não. Tiramos a parte repetitiva do trabalho para que as pessoas façam a parte que exige julgamento.",
-  "q3": "Quanto custa e quanto tempo leva?",
-  "a3x": "Depende do escopo. Depois de entender o seu processo, você recebe uma proposta escrita com preço e entregas antes de o trabalho começar.",
-  "q4": "Onde vocês ficam e quem pode contratar?",
-  "a4x": "A DASON trabalha remotamente com empresas de qualquer lugar do mundo, em inglês, português e espanhol. Você pode contratar de qualquer país.",
-  "q5": "Com quais ferramentas vocês trabalham?",
-  "a5x": "Com as que você já usa: planilhas, e-mail, CRMs, contabilidade, e-commerce e mensagens. Partimos do que você tem.",
-  "nav_serv": "Serviços",
-  "sv_eyebrow": "O que construímos",
-  "sv_title": "Quinze serviços. Um padrão.",
-  "sv_lead": "Escolha um ou combine vários. Cada serviço tem a sua página, com o que você recebe, para quem é e como entregamos.",
-  "sv1_t": "Sites profissionais",
-  "sv1_d": "Sites profissionais e institucionais, desenhados para o seu negócio, rápidos no celular e prontos para as exigências legais.",
-  "sv1_u": "Sites de empresa · serviços · portfólios · páginas de captação",
-  "sv2_t": "Landing pages e lojas virtuais",
-  "sv2_d": "Páginas com um único objetivo para campanhas e funis de venda, e lojas virtuais fáceis de gerir.",
-  "sv2_u": "Campanhas · captação · funis · e-commerce",
-  "sv3_t": "Planos de manutenção de site",
-  "sv3_d": "Manutenção mensal, segurança e pequenas atualizações para o seu site, com a gente ou avulso.",
-  "sv3_u": "Qualquer site · feito por nós ou por terceiros",
-  "sv4_t": "Blogs e estratégia de conteúdo",
-  "sv4_d": "Um blog profissional e um plano de conteúdo construído com as perguntas que os seus clientes realmente fazem.",
-  "sv4_u": "Blog · noções de SEO · calendário editorial · newsletters",
-  "sv5_t": "Link na bio profissional",
-  "sv5_d": "Uma página rápida e com a sua marca que reúne links, serviços, contatos e agendamento em um toque.",
-  "sv5_u": "Instagram · TikTok · LinkedIn · QR codes · campanhas",
-  "sv6_t": "Atendimento com IA",
-  "sv6_d": "Atendentes de IA para WhatsApp, Instagram e chat do site, com agendamentos, lembretes e acompanhamento.",
-  "sv6_u": "Clínicas · salões · lojas · serviços",
-  "sv7_t": "Copiloto comercial com IA",
-  "sv7_d": "Um assistente que qualifica contatos, rascunha respostas no seu tom e indica quem precisa de atenção hoje.",
-  "sv7_u": "Qualificação de leads · respostas · resumos · prioridades do dia",
-  "sv8_t": "Automações e agentes de IA",
-  "sv8_d": "Agentes, fluxos e integrações que tiram o trabalho repetido da sua equipe e passam os casos difíceis para uma pessoa.",
-  "sv8_u": "Respostas · agendamentos · pedidos · lembretes · relatórios · integrações",
-  "sv9_t": "CRM e gestão comercial",
-  "sv9_d": "Contatos, oportunidades, funil e acompanhamentos num só lugar, montados em torno de como você realmente vende.",
-  "sv9_u": "Funil · acompanhamento · migração de planilhas · painéis",
-  "sv10_t": "SEO, GEO e visibilidade local",
-  "sv10_d": "Seja encontrado no Google, nos mapas e nas respostas de IA, e gerencie suas avaliações e o Perfil da Empresa no Google.",
-  "sv10_u": "Negócios locais · serviços · lojas online",
-  "sv11_t": "Design e conteúdo para redes sociais",
-  "sv11_d": "Posts, carrosséis, capas e uma identidade visual reutilizável, planejados em torno das suas ofertas.",
-  "sv11_u": "Instagram · LinkedIn · TikTok · campanhas · kits de marca",
-  "sv12_t": "Identidade visual e design gráfico",
-  "sv12_d": "Logos, manuais de marca e materiais impressos e digitais que parecem de uma só empresa.",
-  "sv12_u": "Marcas novas · reposicionamentos · materiais comerciais",
-  "sv13_t": "Edição e produção de vídeos",
-  "sv13_d": "Vídeos curtos, anúncios e explicativos, roteirizados, editados e legendados para como as pessoas realmente assistem.",
-  "sv13_u": "Reels · TikTok · anúncios · apresentações · explicativos",
-  "sv14_t": "Painéis e relatórios",
-  "sv14_d": "Seus números em um só lugar, claros o bastante para decidir, com relatórios que chegam sozinhos.",
-  "sv14_u": "Vendas · marketing · operação · gestão",
-  "sv15_t": "Sistemas e plataformas sob medida",
-  "sv15_d": "Ferramentas internas, portais de clientes e plataformas feitos em torno de como a sua empresa trabalha.",
-  "sv15_u": "Ferramentas internas · portais de clientes · plataformas de agendamento · painéis",
-  "w6_t": "Legal desde o começo.",
-  "w6_d": "Avisos de privacidade, regras de cookies, licenças e termos claros vêm com o trabalho, não como um acréscimo de última hora.",
-  "w7_t": "IA com uma pessoa no comando.",
-  "w7_d": "Usamos IA para andar mais rápido e uma pessoa revisa o que importa. Dizemos onde a IA é usada.",
-  "o6": "Um site ou página de links",
-  "o7": "Design ou conteúdo para redes sociais",
-  "o8": "Edição ou produção de vídeo",
-  "o9": "Um CRM ou ferramentas comerciais",
-  "o10": "Um blog ou estratégia de conteúdo",
-  "o11": "Um sistema ou plataforma sob medida",
-  "q6": "Posso começar com um serviço só?",
-  "a6x": "Sim. A maioria dos negócios começa por uma coisa, como um site ou um CRM, e acrescenta mais quando se paga.",
-  "q7": "De quem é o que vocês constroem?",
-  "a7x": "A propriedade e as licenças ficam escritas em cada proposta. Os seus materiais continuam seus e informamos quais licenças de terceiros se aplicam. Veja a nossa página de direitos autorais e conteúdo.",
-  "q8": "Vocês usam IA para criar o conteúdo?",
-  "a8x": "Usamos IA como apoio para pesquisa e rascunhos, e uma pessoa revisa e aprova o que entregamos. Veja a nossa página de uso responsável de IA.",
-  "ft_ip": "Direitos autorais",
-  "ft_ai": "IA responsável",
-  "ft_legal": "Aviso legal",
-  "ft_tag": "Soluções digitais"
- },
- "es": {
-  "nav_menu": "Menú",
-  "nav_sol": "Soluciones",
-  "nav_how": "Método",
-  "nav_why": "Por qué DASON",
-  "nav_pay": "Pagos",
-  "nav_ct": "Contacto",
-  "cta_quote": "Pedir presupuesto",
-  "h_eyebrow": "Soluciones digitales",
-  "h_title": "Constrúyelo. Conéctalo. Déjalo funcionando.",
-  "h_sub": "DASON ofrece soluciones digitales para todo el negocio: webs, diseño y contenido, vídeo, herramientas comerciales, sistemas a medida y automatización con IA. Pensadas para funcionar en conjunto, para empresas de cualquier tamaño.",
-  "h_cta1": "Pedir presupuesto",
-  "h_cta2": "Ver todos los servicios",
-  "h_meta": "Atendemos a todo el mundo, en tu idioma.",
-  "r_tag": "Ejemplo ilustrativo",
-  "r_title": "Coste anual del trabajo repetido",
-  "r1": "Copiar emails a una hoja",
-  "r1d": "10 min × 5 al día",
-  "r2": "Responder las mismas preguntas",
-  "r2d": "15 min × 4 al día",
-  "r3": "Montar el informe semanal",
-  "r3d": "2 h × 50 semanas",
-  "r_total": "Total",
-  "r_total_v": "558 horas al año",
-  "r_total_s": "Casi 14 semanas de trabajo.",
-  "r_stamp": "Nadie lo factura. Lo pagas.",
-  "r_foot": "DASON borra esa línea.",
-  "r_note": "250 días laborables, semanas de 40 h.",
-  "s_eyebrow": "Quiénes somos",
-  "s_title": "Soluciones digitales que conectan las piezas.",
-  "s_p1": "La mayoría de las empresas compra su lado digital por trozos: una web con una persona, un logotipo con otra, una herramienta que nadie conectó. DASON diseña y construye las piezas y las une: la web, el contenido, el proceso comercial y la automatización que hay detrás, funcionando como un solo sistema.",
-  "s_p2": "Somos remotos por principio: una empresa en São Paulo, Madrid o Dubái recibe el mismo proceso, el mismo estándar y la misma atención.",
-  "pr1_t": "Los clientes reservan solos",
-  "pr1_q": "¿Cómo hago que mis clientes reserven cita por su cuenta?",
-  "pr2_t": "Responder mensajes solo",
-  "pr2_q": "¿Cómo respondo automáticamente a los mensajes de mis clientes?",
-  "pr3_t": "Pedidos organizados",
-  "pr3_q": "¿Cómo organizo los pedidos de mi empresa?",
-  "pr4_t": "Recordatorios de pago",
-  "pr4_q": "¿Cómo envío recordatorios de pago automáticamente?",
-  "pr5_t": "No perder ningún cliente",
-  "pr5_q": "¿Cómo dejo de perder clientes potenciales y organizo mejor la atención?",
-  "pr6_t": "Menos administración, más negocio",
-  "pr6_q": "¿Cómo dejo de hacerlo todo a mano y ahorro tiempo en la administración?",
-  "pr_eyebrow": "Empieza por el problema",
-  "pr_title": "Sin palabras técnicas. Encuentra la situación que se parece a tu semana.",
-  "pr_diag": "Hacer el diagnóstico de 2 minutos",
-  "pr_all": "Ver todas las soluciones",
-  "pr_more": "Ver cómo funciona →",
-  "nav_diag": "Diagnóstico",
-  "chip_l": "¿No sabes cómo explicarlo? Toca lo que se parezca a ti:",
-  "bk_l": "Reservar llamada",
-  "sol_eyebrow": "Qué construimos",
-  "sol_title": "Cinco formas de quitar trabajo a tu equipo.",
-  "sol1_t": "Agentes de IA",
-  "sol1_d": "Asistentes que leen, deciden dentro de las reglas que defines y pasan los casos difíciles a una persona.",
-  "sol1_u": "Dudas de clientes · cualificación de leads · soporte interno",
-  "sol2_t": "Automatización de flujos",
-  "sol2_d": "Los pasos repetidos entre tus herramientas, funcionando sin que nadie haga clic.",
-  "sol2_u": "Pedidos · facturas · onboarding · aprobaciones",
-  "sol3_t": "Integraciones y datos",
-  "sol3_d": "Tus sistemas dejan de depender de alguien que reescriba datos entre ellos.",
-  "sol3_u": "CRM · stock · contabilidad · e-commerce · hojas de cálculo",
-  "sol4_t": "Informes que se montan solos",
-  "sol4_d": "El informe del lunes se monta solo con datos actuales y llega donde tu equipo ya mira.",
-  "sol4_u": "Ventas · operaciones · finanzas · avisos a clientes",
-  "sol5_t": "Diagnóstico de procesos",
-  "sol5_d": "Un análisis estructurado de dónde se pierden las horas, con una lista ordenada de lo que conviene automatizar primero.",
-  "sol5_u": "Para equipos que quieren un plan antes de decidir",
-  "c_eyebrow": "Pruébalo",
-  "c_title": "Calcula la factura que nadie te envía.",
-  "c_sub": "Elige una tarea que tu equipo repite.",
-  "c_min": "Minutos por vez",
-  "c_times": "Veces al día",
-  "c_rate": "Coste de una hora",
-  "c_cur": "Moneda",
-  "c_out_h": "horas al año",
-  "c_out_w": "semanas de trabajo",
-  "c_out_c": "al año",
-  "c_note": "Aritmética ilustrativa: minutos × veces al día × 250 días laborables ÷ 60. Tus números reales serán distintos.",
-  "c_send": "Enviar a DASON",
-  "m_eyebrow": "Cómo trabajamos",
-  "m_title": "Lo entendemos antes de construirlo.",
-  "m1_t": "Descubrir",
-  "m1_d": "Entendemos cómo funciona tu negocio y a quién atiende, y ponemos números a lo que lo frena.",
-  "m2_t": "Plan",
-  "m2_d": "Dibujamos el plan en papel primero: páginas, flujos o sistemas. Lo ves y lo apruebas antes de construir nada.",
-  "m3_t": "Construcción",
-  "m3_d": "Webs, diseños, vídeos, sistemas y automatizaciones, probados antes de tocar tus clientes o datos reales.",
-  "m4_t": "Operación",
-  "m4_d": "Damos soporte, medimos y ajustamos a medida que tu negocio cambia.",
-  "a_eyebrow": "Con quién trabajamos",
-  "cb_t": "¿No sabes por dónde empezar?",
-  "cb_p": "Haz el diagnóstico de 2 minutos o cuéntanos qué frena tu negocio. Respondemos con una propuesta por escrito.",
-  "a_title": "De una primera web a toda una operación.",
-  "a_p": "Empieza con un servicio y crece cuando compense. Todo proyecto empieza con una propuesta por escrito que encaja con tu etapa y tu presupuesto.",
-  "t1_tag": "Escala",
-  "t1_t": "Empresas consolidadas y equipos grandes",
-  "t1_d": "Sistemas integrados, automatización e IA entre equipos, con documentación, revisión de seguridad y condiciones de soporte.",
-  "t1p1": "Sistemas a medida e integraciones con el software que ya usas",
-  "t1p2": "CRM, copiloto comercial e informes para varios equipos",
-  "t1p3": "Automatización con personas revisando los casos difíciles",
-  "a1": "Tiendas online y marketplaces",
-  "a2": "Consultoras y despachos",
-  "a3": "Servicios profesionales",
-  "a4": "Operaciones y logística",
-  "t2_tag": "Crecimiento",
-  "t2_t": "Negocios en crecimiento",
-  "t2_d": "Varios servicios trabajando juntos: una web que explica la oferta, contenido con ritmo mensual, un CRM y las primeras automatizaciones.",
-  "a5": "Fundadores y startups",
-  "t2a": "Negocios locales",
-  "t2b": "Equipos en crecimiento",
-  "t3_tag": "Inicio",
-  "t3_t": "Profesionales independientes y negocios nuevos",
-  "t3_d": "Una entrega concreta, como una web, una página de enlaces o un kit de diseño, con alcance cerrado y precio por escrito.",
-  "t3a": "Esteticistas",
-  "t3b": "Lash designers",
-  "t3c": "Profesionales de la belleza",
-  "t3d": "Negocios nuevos",
-  "fl_eyebrow": "Mira la diferencia",
-  "fl_title": "Una solicitud, a mano o con un flujo.",
-  "fl_man": "A mano",
-  "fl_auto": "Con DASON",
-  "fl1": "Llega la solicitud",
-  "fl1s": "Correo, formulario o chat",
-  "fl2": "Entender y clasificar",
-  "fl2s": "Quién la atiende, qué urgencia",
-  "fl3": "Actualizar tus herramientas",
-  "fl3s": "CRM, hoja de cálculo, agenda",
-  "fl4": "Responder al cliente",
-  "fl4s": "Confirmación enviada",
-  "fl5": "Las personas atienden las excepciones",
-  "fl5s": "Los casos difíciles pasan a una persona",
-  "fl_tl": "Tiempo de una solicitud",
-  "fl_note": "Ejemplo ilustrativo. Los tiempos reales dependen de tu proceso.",
-  "w_eyebrow": "Por qué DASON",
-  "w_title": "Un socio para todo el lado digital.",
-  "w1_t": "Un socio, un estándar.",
-  "w1_d": "Webs, contenido, herramientas comerciales y automatización hechos por un solo equipo, para que encajen en vez de parchearse.",
-  "w2_t": "Te decimos qué no necesitas comprar.",
-  "w2_d": "Algunas cosas no necesitan construirse, comprarse ni automatizarse. Lo decimos y explicamos por qué.",
-  "w3_t": "Números con sus supuestos.",
-  "w3_d": "Cada estimación muestra la cuenta que hay detrás. Sin resultados inventados.",
-  "w4_t": "Remotos por diseño, en cualquier huso horario.",
-  "w4_d": "Trabajamos en inglés, portugués y español con clientes de cualquier continente.",
-  "w5_t": "Funciona con lo que ya usas.",
-  "w5_d": "Conectamos tus herramientas actuales antes de sugerir nuevas.",
-  "g_eyebrow": "En todo el mundo",
-  "g_title": "Remotos por diseño. Globales por defecto.",
-  "g_p": "Escríbenos en inglés, portugués o español, desde cualquier huso horario. Proyectos, documentación y soporte funcionan en remoto.",
-  "g_hint": "Hora local ahora en cada ciudad · horario laboral 09–18",
-  "p_eyebrow": "Pagos",
-  "p_title": "Paga como mejor encaje en tu país.",
-  "p_sub": "Elige tu región. Los datos de pago llegan con cada propuesta o factura. Nunca se publican aquí.",
-  "p_br": "Brasil",
-  "p_es": "España",
-  "p_int": "Internacional",
-  "pm_card": "Tarjeta de crédito",
-  "pm_card_d": "Paga con tarjeta mediante un enlace de pago seguro que enviamos con la factura. Hasta 18 cuotas disponibles, con cargo por financiación (no es sin intereses).",
-  "pm_pix": "Pix",
-  "pm_pix_d": "Pago instantáneo, a cualquier hora, con código QR o clave en tu factura.",
-  "pm_bizum": "Bizum",
-  "pm_bizum_d": "Pago instantáneo desde la app de tu banco español.",
-  "pm_bank": "Transferencia bancaria",
-  "pm_bank_d": "Transferencia SEPA. El IBAN va en tu factura.",
-  "pm_wise": "Wise",
-  "pm_wise_d": "Transferencia internacional con comisiones bajas. Un enlace de pago o los datos bancarios llegan con la factura.",
-  "pm_paypal": "PayPal",
-  "pm_paypal_d": "Paga con tu saldo o tarjeta de PayPal. Enviamos una factura o enlace de PayPal.",
-  "p_safe": "Paga solo a los datos de una propuesta o factura oficial de DASON, confirmada por email. Nunca te pediremos cambiarlos por mensaje.",
-  "p_how": "Cómo contratarnos",
-  "ps1": "Cuéntanos qué automatizar",
-  "ps2": "Recibe una propuesta por escrito",
-  "ps3": "Aprueba, paga a tu manera y empezamos",
-  "ct_eyebrow": "Contacto",
-  "ct_title": "Cuéntanos qué necesita tu negocio.",
-  "ct_p": "Respondemos a todas las solicitudes. Cuantos más detalles, mejor la primera respuesta.",
-  "ft_priv": "Privacidad",
-  "ft_terms": "Términos",
-  "ft_cookies": "Cookies",
-  "ft_refunds": "Reembolsos",
-  "skip": "Saltar al contenido",
-  "f_consent": "He leído la <a href=\"privacy.html\">Política de Privacidad<\/a> y acepto que DASON use estos datos para responder a mi solicitud.",
-  "f_consent_req": "Marca la casilla para enviar la solicitud.",
-  "f_ig": "Instagram de tu negocio (opcional)",
-  "f_name": "Nombre",
-  "f_email": "Email",
-  "f_company": "Empresa",
-  "f_country": "País",
-  "f_need": "¿Qué necesitas?",
-  "o0": "Elige una",
-  "o1": "Un agente o asistente de IA",
-  "o2": "Un flujo entre mis herramientas",
-  "o3": "Integraciones y datos",
-  "o4": "Informes automáticos",
-  "o5": "No lo sé. Necesito un diagnóstico",
-  "f_msg": "Cuéntanos sobre tu negocio y qué quieres lograr",
-  "f_send": "Enviar solicitud",
-  "f_priv": "Usamos tus datos solo para responder a tu solicitud. Lee nuestra <a href=\"privacy.html\">Política de Privacidad<\/a>.",
-  "f_req": "Rellena nombre, email y qué necesitas.",
-  "f_ok_t": "Tu solicitud está lista.",
-  "f_ok_d": "Cópiala y envíanosla por mensaje directo en Instagram o por email.",
-  "f_copy": "Copiar solicitud",
-  "f_dm": "Abrir Instagram",
-  "faq_eyebrow": "Preguntas",
-  "faq_title": "Preguntas frecuentes.",
-  "q1": "¿Qué puede hacer DASON por mi negocio?",
-  "a1x": "Diseñamos, construimos y operamos el lado digital de un negocio: webs, diseño y contenido, vídeo, CRM y herramientas comerciales, sistemas a medida y automatización con IA. Puedes empezar por uno y añadir más después.",
-  "q2": "¿Sustituís a las personas?",
-  "a2x": "No. Quitamos la parte repetitiva para que las personas hagan la que requiere criterio.",
-  "q3": "¿Cuánto cuesta y cuánto tarda?",
-  "a3x": "Depende del alcance. Tras entender tu proceso recibes una propuesta escrita con precio y entregables antes de empezar.",
-  "q4": "¿Dónde estáis y quién puede contratarnos?",
-  "a4x": "DASON trabaja en remoto con empresas de cualquier lugar del mundo, en inglés, portugués y español. Puedes contratarnos desde cualquier país.",
-  "q5": "¿Con qué herramientas trabajáis?",
-  "a5x": "Con las que ya usas: hojas de cálculo, email, CRM, contabilidad, e-commerce y mensajería. Partimos de lo que tienes.",
-  "nav_serv": "Servicios",
-  "sv_eyebrow": "Qué construimos",
-  "sv_title": "Quince servicios. Un estándar.",
-  "sv_lead": "Elige uno o combínalos. Cada servicio tiene su página, con lo que recibes, para quién es y cómo lo entregamos.",
-  "sv1_t": "Sitios web profesionales",
-  "sv1_d": "Webs profesionales e institucionales, diseñadas para tu negocio, rápidas en el móvil y listas para los requisitos legales.",
-  "sv1_u": "Webs de empresa · servicios · portfolios · páginas de captación",
-  "sv2_t": "Páginas de captación y tiendas online",
-  "sv2_d": "Páginas con un único objetivo para campañas y embudos de venta, y tiendas online fáciles de gestionar.",
-  "sv2_u": "Campañas · captación · embudos · e-commerce",
-  "sv3_t": "Planes de mantenimiento web",
-  "sv3_d": "Mantenimiento mensual, seguridad y pequeñas actualizaciones para tu web, con nosotros o por separado.",
-  "sv3_u": "Cualquier web · hecha por nosotros o por terceros",
-  "sv4_t": "Blogs y estrategia de contenido",
-  "sv4_d": "Un blog profesional y un plan de contenido construido con las preguntas que tus clientes hacen de verdad.",
-  "sv4_u": "Blog · nociones de SEO · calendario editorial · newsletters",
-  "sv5_t": "Enlace en bio profesional",
-  "sv5_d": "Una página rápida y con tu marca que reúne enlaces, servicios, contactos y reservas en un toque.",
-  "sv5_u": "Instagram · TikTok · LinkedIn · códigos QR · campañas",
-  "sv6_t": "Atención al cliente con IA",
-  "sv6_d": "Asistentes de IA para WhatsApp, Instagram y el chat de tu web, con reservas, recordatorios y seguimiento.",
-  "sv6_u": "Clínicas · salones · tiendas · servicios",
-  "sv7_t": "Copiloto comercial con IA",
-  "sv7_d": "Un asistente que califica contactos, redacta respuestas con tu tono y señala quién necesita atención hoy.",
-  "sv7_u": "Calificación de leads · respuestas · resúmenes · prioridades del día",
-  "sv8_t": "Automatizaciones y agentes de IA",
-  "sv8_d": "Agentes, flujos e integraciones que quitan el trabajo repetido a tu equipo y pasan los casos difíciles a una persona.",
-  "sv8_u": "Respuestas · reservas · pedidos · recordatorios · informes · integraciones",
-  "sv9_t": "CRM y gestión comercial",
-  "sv9_d": "Contactos, oportunidades, embudo y seguimientos en un solo lugar, montados en torno a cómo vendes realmente.",
-  "sv9_u": "Embudo · seguimiento · migración desde hojas de cálculo · paneles",
-  "sv10_t": "SEO, GEO y visibilidad local",
-  "sv10_d": "Que te encuentren en Google, en los mapas y en las respuestas de IA, y gestiona tus reseñas y el Perfil de Empresa de Google.",
-  "sv10_u": "Negocios locales · servicios · tiendas online",
-  "sv11_t": "Diseño y contenido para redes sociales",
-  "sv11_d": "Publicaciones, carruseles, portadas e identidad visual reutilizable, planificadas en torno a tus ofertas.",
-  "sv11_u": "Instagram · LinkedIn · TikTok · campañas · kits de marca",
-  "sv12_t": "Identidad visual y diseño gráfico",
-  "sv12_d": "Logos, manuales de marca y materiales impresos y digitales que parecen de una sola empresa.",
-  "sv12_u": "Marcas nuevas · reposicionamientos · materiales comerciales",
-  "sv13_t": "Edición y producción de vídeo",
-  "sv13_d": "Vídeos cortos, anuncios y explicativos, con guion, editados y subtitulados para cómo la gente ve de verdad.",
-  "sv13_u": "Reels · TikTok · anuncios · presentaciones · explicativos",
-  "sv14_t": "Paneles e informes",
-  "sv14_d": "Tus números en un solo lugar, lo bastante claros para decidir, con informes que llegan solos.",
-  "sv14_u": "Ventas · marketing · operaciones · dirección",
-  "sv15_t": "Sistemas y plataformas a medida",
-  "sv15_d": "Herramientas internas, portales de clientes y plataformas hechos en torno a cómo trabaja tu empresa.",
-  "sv15_u": "Herramientas internas · portales de clientes · plataformas de reservas · paneles",
-  "w6_t": "Legal desde el principio.",
-  "w6_d": "Avisos de privacidad, reglas de cookies, licencias y términos claros vienen con el trabajo, no como un añadido de última hora.",
-  "w7_t": "IA con una persona al mando.",
-  "w7_d": "Usamos la IA para ir más rápido y una persona revisa lo que importa. Decimos dónde se usa la IA.",
-  "o6": "Una web o página de enlaces",
-  "o7": "Diseño o contenido para redes sociales",
-  "o8": "Edición o producción de vídeo",
-  "o9": "Un CRM o herramientas comerciales",
-  "o10": "Un blog o estrategia de contenido",
-  "o11": "Un sistema o plataforma a medida",
-  "q6": "¿Puedo empezar con un solo servicio?",
-  "a6x": "Sí. La mayoría de los negocios empieza por una cosa, como una web o un CRM, y añade más cuando se paga sola.",
-  "q7": "¿De quién es lo que construís?",
-  "a7x": "La propiedad y las licencias constan en cada propuesta. Tus materiales siguen siendo tuyos y te decimos qué licencias de terceros se aplican. Mira nuestra página de derechos de autor y contenido.",
-  "q8": "¿Usáis IA para crear el contenido?",
-  "a8x": "Usamos la IA como apoyo para investigar y redactar borradores, y una persona revisa y aprueba lo que entregamos. Mira nuestra página de uso responsable de la IA.",
-  "ft_ip": "Derechos de autor",
-  "ft_ai": "IA responsable",
-  "ft_legal": "Aviso legal",
-  "ft_tag": "Soluciones digitales"
- }
-};
-  var COPY = {en:{copied:"Copied",req:"Request",lines:["Name","Email","Company","Country","Instagram","Needs","Message"]},pt:{copied:"Copiado",req:"Pedido",lines:["Nome","E-mail","Empresa","País","Instagram","Necessidade","Mensagem"]},es:{copied:"Copiado",req:"Solicitud",lines:["Nombre","Email","Empresa","País","Instagram","Necesidad","Mensaje"]},
-    auto:{en:"Hello, thank you for contacting DASON. We received your request and will reply by email within 1 business day. If you want to add details in the meantime, just reply to this message or send us a DM on Instagram: @dasontech. DASON",pt:"Olá, obrigado por entrar em contato com a DASON. Recebemos o seu pedido e responderemos por e-mail em até 1 dia útil. Se quiser acrescentar detalhes, é só responder a esta mensagem ou nos chamar no Instagram: @dasontech. DASON",es:"Hola, gracias por contactar con DASON. Hemos recibido tu solicitud y responderemos por email en un plazo de 1 día laborable. Si quieres añadir detalles, responde a este mensaje o escríbenos por Instagram: @dasontech. DASON"},
-    sent:{en:["Thank you. Everything was sent.","We received your request and will contact you very soon by email or Instagram."],pt:["Obrigado. Tudo foi enviado.","Recebemos o seu pedido e entraremos em contato em breve, por e-mail ou Instagram."],es:["Gracias. Todo fue enviado.","Hemos recibido tu solicitud y te contactaremos muy pronto por email o Instagram."]},
-    fail:{en:"We could not send your request right now. Please try again in a moment, or message us on Instagram @dasontech.",pt:"Não foi possível enviar agora. Tente de novo em instantes, ou fale conosco no Instagram @dasontech.",es:"No pudimos enviar tu solicitud ahora. Inténtalo de nuevo en un momento, o escríbenos por Instagram @dasontech."},
-    calcMsg:{en:function(a){return "Calculation: "+a.min+" min × "+a.times+" a day = "+a.h+" hours a year ("+a.w+" work weeks, about "+a.c+" a year)."},
-             pt:function(a){return "Cálculo: "+a.min+" min × "+a.times+" por dia = "+a.h+" horas por ano ("+a.w+" semanas de trabalho, cerca de "+a.c+" por ano)."},
-             es:function(a){return "Cálculo: "+a.min+" min × "+a.times+" al día = "+a.h+" horas al año ("+a.w+" semanas de trabajo, unos "+a.c+" al año)."}}};
-  var LOC = {en:"en-US",pt:"pt-BR",es:"es-ES"};
-  var lang = "en";
-
-  var nodes = document.querySelectorAll("[data-i18n]");
-  nodes.forEach(function(el){ el.setAttribute("data-en", el.innerHTML); });
-
-  function setLang(l){
-    lang = (l==="pt"||l==="es")?l:"en";
-    nodes.forEach(function(el){
-      var k = el.getAttribute("data-i18n");
-      el.innerHTML = (lang==="en") ? el.getAttribute("data-en") : (T[lang][k] || el.getAttribute("data-en"));
-    });
-    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===lang)); });
-    try{ document.documentElement.setAttribute("lang", lang); }catch(e){}
-    try{ localStorage.setItem("dason-lang", lang); }catch(e){}
-    calc(); if(typeof renderClocks==="function" && clocksEl) renderClocks(); if(typeof flowLang==="function") flowLang();
+  var saved=null; try{saved=localStorage.getItem("dason-lang");}catch(e){}
+  var nav=(navigator.language||"en").slice(0,2).toLowerCase();
+  function set(l){
+    if(l!=="pt"&&l!=="es") l="en";
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l));});
+    document.querySelectorAll("[data-lang]:not(button)").forEach(function(d){d.hidden=d.getAttribute("data-lang")!==l;});
+    document.documentElement.lang=l; try{localStorage.setItem("dason-lang",l);}catch(e){}
+    document.dispatchEvent(new CustomEvent("dason-lang",{detail:l}));
   }
-
-  /* language: saved choice, else browser language */
-  var saved = null; try{ saved = localStorage.getItem("dason-lang"); }catch(e){}
-  var nav = (navigator.language||"en").slice(0,2).toLowerCase();
-  var FIXL = document.documentElement.getAttribute("data-fixed");
-  var start = FIXL || saved || (nav==="pt"||nav==="es" ? nav : "en");
-  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); }); });
-
-  /* motion: progress bar, scroll reveal, header state, sticky CTA */
-  (function(){
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden","true"); document.body.appendChild(bar);
-    var hdr = document.querySelector("header.top"), st = document.getElementById("stickyCta"), ctt = document.getElementById("contact");
-    var tick = false;
-    function onScroll(){
-      var d = document.documentElement, max = d.scrollHeight - innerHeight, y = window.scrollY || d.scrollTop;
-      bar.style.transform = "scaleX(" + (max>0 ? Math.min(1,y/max) : 0) + ")";
-      if(hdr) hdr.classList.toggle("scrolled", y>20);
-      if(st){
-        var r = ctt ? ctt.getBoundingClientRect() : null, atForm = r && r.top < innerHeight*0.9 && r.bottom > 0;
-        var show = y > 700 && !atForm && y < max - 500; st.hidden = false; st.classList.toggle("show", show);
-      }
-      tick = false;
-    }
-    window.addEventListener("scroll", function(){ if(!tick){ tick = true; requestAnimationFrame(onScroll); } }, {passive:true});
-    onScroll();
-    if(reduce || !("IntersectionObserver" in window)) return;
-    var els = document.querySelectorAll(".tier, .flow-card, section:not(.hero):not(#contact) h2, section:not(.hero):not(#contact) .eyebrow, section:not(.hero):not(#contact) .lead, .sol, .aud > div, .why-grid article, .clock, .method, .how > div, .cta-band .cta-row, .faq details, .calc .wrap > div");
-    var vh = innerHeight; var list = [];
-    els.forEach(function(e,i){ if(e.getBoundingClientRect().top < vh) return; e.classList.add("rv"); var sib = e.parentElement ? Array.prototype.indexOf.call(e.parentElement.children,e) : 0; e.style.setProperty("--d", Math.min(sib,5)*0.06+"s"); list.push(e); });
-    document.documentElement.classList.add("js-rv");
-    var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("rv-in"); io.unobserve(x.target); } }); },{rootMargin:"0px 0px -8% 0px",threshold:.05});
-    list.forEach(function(e){ io.observe(e); });
-  })();
-
-  /* flow demo: manual vs automated, loops only while visible */
-  (function(){
-    var card = document.getElementById("flowCard"); if(!card) return;
-    var nodes = Array.prototype.slice.call(card.querySelectorAll(".node")), tot = document.getElementById("flTime"), stEl = document.getElementById("flStatus");
-    var segs = card.querySelectorAll(".seg button");
-    var FLS = {en:["Running","Waiting for a person","Done"],pt:["Executando","Aguardando uma pessoa","Concluído"],es:["Ejecutando","Esperando a una persona","Hecho"]};
-    var CUM = {manual:[3,7,12,16,16], auto:[2,6,9,11,11]}, UNIT = {manual:" min", auto:" s"}, DUR = {manual:1250, auto:460};
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var mode = "auto", idx = 0, timer = null, vis = false, finished = false;
-    function stText(k){ var d = FLS[lang] || FLS.en; stEl.textContent = d[k]; }
-    flowLang = function(){ stText(finished ? 2 : (mode==="manual" ? 1 : 0)); };
-    function labels(){ nodes.forEach(function(n){ n.querySelector(".tm").textContent = n.getAttribute(mode==="auto" ? "data-a" : "data-m"); }); }
-    function clear(){ nodes.forEach(function(n){ n.classList.remove("done","cur"); }); idx = 0; finished = false; tot.textContent = "0"+UNIT[mode]; stText(mode==="manual" ? 1 : 0); }
-    function finish(){ nodes.forEach(function(n){ n.classList.remove("cur"); n.classList.add("done"); }); finished = true; tot.textContent = CUM[mode][4]+UNIT[mode]; stText(2); }
-    function stop(){ if(timer){ clearTimeout(timer); timer = null; } }
-    function step(){
-      if(!vis || document.hidden){ timer = null; return; }
-      if(idx >= nodes.length){ finish(); timer = setTimeout(function(){ clear(); step(); }, 2800); return; }
-      var n = nodes[idx], d = DUR[mode]; card.style.setProperty("--dur", d+"ms");
-      if(idx>0){ nodes[idx-1].classList.remove("cur"); nodes[idx-1].classList.add("done"); }
-      n.classList.add("cur"); tot.textContent = (idx>0 ? CUM[mode][idx-1] : 0)+UNIT[mode];
-      var i = idx; idx++;
-      timer = setTimeout(function(){ tot.textContent = CUM[mode][i]+UNIT[mode]; step(); }, d);
-    }
-    function restart(){ stop(); labels(); clear(); if(reduce){ finish(); return; } if(vis) step(); }
-    segs.forEach(function(b){ b.addEventListener("click", function(){ mode = b.getAttribute("data-mode"); card.setAttribute("data-mode", mode); segs.forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); }); restart(); }); });
-    restart();
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(en){ vis = en[0].isIntersecting; if(vis && !timer && !reduce){ if(finished) clear(); step(); } if(!vis) stop(); }, {threshold:.25}).observe(card);
-    } else { vis = true; if(!reduce) step(); }
-    document.addEventListener("visibilitychange", function(){ if(!document.hidden && vis && !timer && !reduce){ if(finished) clear(); step(); } });
-  })();
-
-  /* receipt numbers count up once */
-  (function(){
-    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var els = document.querySelectorAll(".rline .h"); if(!els.length) return;
-    var t0 = null, vals = Array.prototype.map.call(els, function(e){ return parseInt(e.getAttribute("data-v"),10)||0; });
-    els.forEach(function(e){ e.textContent = "0 h"; });
-    function tick(t){ if(t0===null) t0 = t; var p = Math.min(1,(t-t0)/1100), k = 1-Math.pow(1-p,3);
-      els.forEach(function(e,i){ e.textContent = Math.round(vals[i]*k)+" h"; });
-      if(p<1) requestAnimationFrame(tick); }
-    setTimeout(function(){ requestAnimationFrame(tick); }, 350);
-  })();
-
-  /* mobile menu */
-  var menuBtn = document.getElementById("menuBtn"), mainNav = document.getElementById("mainNav");
-  menuBtn.addEventListener("click", function(){ var o = mainNav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); });
-  mainNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ mainNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); }); });
-
-  /* calculator */
-  var $ = function(id){ return document.getElementById(id); };
-  function num(v){ var n = parseFloat(String(v).replace(",",".")); return isFinite(n)&&n>0 ? n : 0; }
-  var last = {};
-  function calc(){
-    var min = num($("cMin").value), times = num($("cTimes").value), rate = num($("cRate").value), cur = $("cCur").value;
-    var hours = Math.round(min*times*250/60), weeks = hours/40, cost = hours*rate, loc = LOC[lang];
-    var nf0 = new Intl.NumberFormat(loc,{maximumFractionDigits:0}), nf1 = new Intl.NumberFormat(loc,{maximumFractionDigits:1});
-    var money = new Intl.NumberFormat(loc,{style:"currency",currency:cur,maximumFractionDigits:0});
-    $("oHours").textContent = nf0.format(Math.round(hours));
-    $("oWeeks").textContent = nf1.format(weeks);
-    $("oCost").textContent = money.format(cost);
-    last = {min:nf0.format(min),times:nf0.format(times),h:nf0.format(Math.round(hours)),w:nf1.format(weeks),c:money.format(cost)};
-  }
-  ["cMin","cTimes","cRate","cCur"].forEach(function(id){ $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
-  $("cSend").addEventListener("click", function(){
-    var m = $("fMsg"); var line = COPY.calcMsg[lang](last);
-    m.value = m.value ? (m.value+"\n\n"+line) : line;
-    $("contact").scrollIntoView({behavior:"smooth",block:"start"});
-    setTimeout(function(){ try{ $("fName").focus({preventScroll:true}); }catch(e){} }, 600);
-  });
-
-  /* clocks */
-  var ZONES = [["Madrid","Europe/Madrid"],["São Paulo","America/Sao_Paulo"],["New York","America/New_York"],["London","Europe/London"],["Dubai","Asia/Dubai"],["Singapore","Asia/Singapore"]];
-  var CK = {en:["Working hours","Off hours"],pt:["Horário comercial","Fora do horário"],es:["Horario laboral","Fuera de horario"]};
-  var clocksEl = $("clocks");
-  var clkBuilt = false, clkLang = "", clkFmt = ZONES.map(function(z){ return new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:z[1]}); });
-  function renderClocks(){
-    var now = new Date();
-    if(!clkBuilt || clkLang!==lang){
-      var html = "";
-      ZONES.forEach(function(z){ html += '<div class="clock"><div class="c">'+z[0]+'</div><div class="t"><span class="hm">00:00</span><span class="s">:00</span></div><div class="o"><i class="pulse"></i><span class="lb"></span></div></div>'; });
-      clocksEl.innerHTML = html; clkBuilt = true; clkLang = lang;
-    }
-    var cells = clocksEl.children;
-    ZONES.forEach(function(z,i){
-      var h = 0, mi = "00", se = "00";
-      clkFmt[i].formatToParts(now).forEach(function(p){ if(p.type==="hour") h = parseInt(p.value,10)%24; if(p.type==="minute") mi = p.value; if(p.type==="second") se = p.value; });
-      var on = h>=9 && h<18, el = cells[i];
-      var hm = String(h).padStart(2,"0")+":"+mi;
-      var hmEl = el.querySelector(".hm"); if(hmEl.textContent!==hm) hmEl.textContent = hm;
-      el.querySelector(".s").textContent = ":"+se;
-      var lb = el.querySelector(".lb"), txt = CK[lang][on?0:1]; if(lb.textContent!==txt) lb.textContent = txt;
-      el.classList.toggle("on", on);
-    });
-  }
-  renderClocks(); setInterval(function(){ if(!document.hidden) renderClocks(); }, 1000);
-
-  /* payments: region tabs, auto-picked from the visitor's time zone */
-  var tabs = document.querySelectorAll(".tabs [role=tab]"), panels = document.querySelectorAll("[data-region-panel]");
-  function region(r){
-    tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.getAttribute("data-region")===r)); });
-    panels.forEach(function(p){ p.hidden = p.getAttribute("data-region-panel")!==r; });
-  }
-  tabs.forEach(function(t){ t.addEventListener("click", function(){ region(t.getAttribute("data-region")); }); });
-  var tz = ""; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
-  var guess = /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Noronha|Araguaina|Maceio|Santarem|Boa_Vista|Eirunepe)$/.test(tz) ? "br" : (/^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz) ? "es" : "int");
-  region(guess);
-
-  /* contact details */
-  if(CONFIG.bookingUrl){ var bl = $("bookLink"); bl.hidden = false; bl.href = CONFIG.bookingUrl; }
-  if(CONFIG.email){ var ml = $("mailLink"); ml.hidden = false; ml.href = "mailto:"+CONFIG.email; $("mailText").textContent = CONFIG.email; }
-
-  /* form */
-  var form = $("quoteForm");
-  function summary(d){
-    var L = COPY[lang].lines;
-    return [COPY[lang].req+" · DASON", L[0]+": "+d.name, L[1]+": "+d.email, L[2]+": "+(d.company||"-"), L[3]+": "+(d.country||"-"), L[4]+": "+(d.instagram||"-"), L[5]+": "+d.needText, L[6]+": "+(d.message||"-")].join("\n");
-  }
-  (function(){
-    try{
-      var raw=localStorage.getItem("dason-diag");
-      if(raw){var o=JSON.parse(raw); localStorage.removeItem("dason-diag");
-        if(o.need){$("fNeed").value=o.need;}
-        if(o.msg){$("fMsg").value=o.msg;}}
-    }catch(e){}
-    document.querySelectorAll("#chips button").forEach(function(b){b.addEventListener("click",function(){
-      var t=$("fMsg"); t.value=(t.value?t.value+"\n":"")+b.textContent; t.focus();
-    });});
-  })();
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var sel = $("fNeed");
-    var d = {name:$("fName").value.trim(), email:$("fEmail").value.trim(), company:$("fCompany").value.trim(), country:$("fCountry").value.trim(), instagram:$("fIg").value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,"").replace(/[?#].*$/,"").replace(/\/+$/,"").replace(/^@+/,"").replace(/^(.+)$/,"@$1"), need:sel.value, needText:sel.value?sel.options[sel.selectedIndex].text:"", message:$("fMsg").value.trim(), website:$("fWeb").value, lang:lang};
-    var ok = d.name && /^\S+@\S+\.\S+$/.test(d.email) && d.need;
-    $("fErr").hidden = !!ok; $("fFail").hidden = true;
-    var okC = $("fConsent").checked; $("fConsentErr").hidden = okC;
-    if(!ok || !okC) return;
-    if(d.website) return;                     /* honeypot */
-    d.consent = "Privacy Policy read and accepted, " + new Date().toISOString();
-    var resBox = $("fResult"); var sb=form.querySelector("button[type=submit]"); if(sb) sb.disabled=true;
-    function showFail(){ if(sb) sb.disabled=false; var e=$("fFail"); e.textContent=COPY.fail[lang]; e.hidden=false; e.scrollIntoView({behavior:"smooth",block:"nearest"}); }
-    function showCopy(){
-      form.hidden = true; resBox.hidden = false; $("fPre").textContent = summary(d);
-      resBox.scrollIntoView({behavior:"smooth",block:"nearest"});
-    }
-    if(CONFIG.formEndpoint){
-      fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"DASON quote request: "+d.name},d))})
-        .then(function(r){ if(!r.ok) throw new Error("bad"); return r.json(); })
-        .then(function(j){ if(j && (j.ok===false || j.error)) throw new Error("rejected"); form.hidden = true; resBox.hidden = false;
-          $("fResTitle").textContent = COPY.sent[lang][0]; $("fResText").textContent = COPY.sent[lang][1]; $("fPre").hidden = true; $("fCopy").hidden = true; })
-        .catch(showFail);
-    } else { showFail(); }
-  });
-  $("fCopy").addEventListener("click", function(){
-    var txt = $("fPre").textContent, btn = this, label = btn.firstElementChild, old = label.textContent;
-    function done(){ label.textContent = COPY[lang].copied; setTimeout(function(){ label.textContent = old; }, 1600); }
-    try{ navigator.clipboard.writeText(txt).then(done, function(){ sel(); }); }catch(e){ sel(); }
-    function sel(){ var r = document.createRange(); r.selectNodeContents($("fPre")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
-  });
-
-  $("yr").textContent = "© " + new Date().getFullYear();
-  setLang(start);
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-lang"));});});
+  document.querySelectorAll("a[data-need]").forEach(function(a){a.addEventListener("click",function(){
+    try{localStorage.setItem("dason-diag",JSON.stringify({need:a.getAttribute("data-need"),msg:a.getAttribute("data-msg")||""}));}catch(e){}
+  });});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  window.__setLang=set;
+  var FIX=document.documentElement.getAttribute("data-fixed");
+  set(FIX||saved||(nav==="pt"||nav==="es"?nav:"en"));
 })();
 </script>
-
 <script>
 (function(){
   var p=location.pathname, m=p.match(/^(.*?)\/(pt|es)(\/[^\/]*)?$/), root, file;
@@ -1594,5 +200,6 @@ a.sol:hover{background:linear-gradient(90deg,#111113,transparent)}
 })();
 </script>
 <script data-goatcounter="https://dasontech.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
 </body>
 </html>
