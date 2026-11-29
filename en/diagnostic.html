@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-fixed="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://dasontech.goatcounter.com; connect-src 'self' https://formspree.io https://dasontech.goatcounter.com; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnostic | DASON</title>
+<meta name="description" content="Seven questions to find which digital services your business needs, from a website to automation. Free.">
+<link rel="canonical" href="https://dasontech.dev/en/diagnostic.html"><link rel="alternate" hreflang="pt" href="https://dasontech.dev/diagnostic.html"><link rel="alternate" hreflang="en" href="https://dasontech.dev/en/diagnostic.html"><link rel="alternate" hreflang="es" href="https://dasontech.dev/es/diagnostic.html"><link rel="alternate" hreflang="x-default" href="https://dasontech.dev/diagnostic.html">
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DASON"><meta property="og:title" content="Diagnostic | DASON"><meta property="og:description" content="Seven questions to find which digital services your business needs, from a website to automation. Free."><meta property="og:locale" content="en_US"><meta property="og:url" content="https://dasontech.dev/en/diagnostic.html"><meta property="og:image" content="https://dasontech.dev/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+
+<style>
+html{zoom:.8}@media (min-width:1100px){html{zoom:.67}}
+:root{--bg:#09090A;--panel:#131315;--line:#27272B;--line2:#3A3A40;--text:#EDEDEE;--mid:#A4A4AB;--dim:#8A8A92;--ink:#09090A;
+--f-display:"Montserrat","Helvetica Neue",Arial,sans-serif;--f-body:"Inter","Helvetica Neue",Arial,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+--gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--text)}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;max-width:1240px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 20px var(--f-display);letter-spacing:.22em}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;border:1px solid var(--line2)}
+.lang button{all:unset;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;font:500 13px var(--f-mono);letter-spacing:.1em;padding:7px 9px;color:var(--mid)}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--ink)}
+.lang button:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+main{padding-block:clamp(40px,8vw,88px) 96px}
+.back{font:500 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none}
+h1,.h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.05 var(--f-display);letter-spacing:-.04em;margin:22px 0 10px}
+.upd{font:400 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 36px}
+h2{font:700 1.25rem/1.3 var(--f-display);letter-spacing:-.02em;margin:40px 0 10px}
+p{margin:0 0 14px;color:var(--mid)}
+.todo{background:transparent;color:var(--text);outline:1px dashed var(--mid);outline-offset:2px;padding:0 3px}
+.draft{border:1px dashed var(--line2);padding:14px 16px;margin:0 0 32px;color:var(--mid);font:400 13px/1.6 var(--f-mono)}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font:400 13px var(--f-mono);color:var(--dim)}
+footer a{color:var(--mid);display:inline-block;padding:10px 6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.wrap{max-width:1000px}
+nav.top{display:flex;align-items:center;gap:22px}
+nav.top a{font:500 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);text-decoration:none}
+nav.top a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--text);color:var(--ink)!important;font:600 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text)!important;border:1px solid var(--line2)}
+.eyebrow{font:500 13px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin:0 0 14px}
+.lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--text);max-width:46em;margin:0 0 28px}
+.story{border-left:2px solid var(--line2);padding:4px 0 4px 20px;margin:0 0 8px;color:var(--text);max-width:46em}
+.note{font:400 13px var(--f-mono);color:var(--dim);margin:0 0 40px}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:0 0 12px}
+.grid>*{background:var(--bg);padding:22px;min-width:0}
+.grid h3{font:700 1.05rem var(--f-display);margin:0 0 8px;letter-spacing:-.01em}
+.grid p{margin:0;font-size:.95rem}
+.grid .n{font:500 13px var(--f-mono);color:var(--dim);display:block;margin-bottom:10px}
+a.card{display:block;text-decoration:none;color:var(--text)}
+a.card:hover{background:var(--panel)}
+a.card .q{display:block;font:600 .85rem var(--f-mono);letter-spacing:.04em;color:var(--mid);margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 1rem var(--f-body);color:var(--text)}
+details p{margin:10px 0 0}
+.cta{border:1px solid var(--line2);padding:clamp(24px,5vw,44px);margin:56px 0 20px}
+.cta h2{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);margin:0 0 8px;cursor:pointer;color:var(--text)}
+.chk input{margin-top:5px;accent-color:#EDEDEE;width:18px;height:18px;flex:none}
+.chk:has(input:checked){border-color:var(--text);background:var(--panel)}
+#res{margin-top:28px}
+.tools{font:400 13px var(--f-mono);color:var(--dim);margin-top:14px}
+.ham{display:none}
+@media (max-width:760px){nav.top a.hide{display:none}header .wrap{height:auto;padding-block:12px;flex-wrap:wrap}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#EDEDEE;color:#09090A;padding:12px 18px;font:600 14px/1.2 Inter,Arial,sans-serif;text-decoration:none}.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:12px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:640px){.grid.g2,.grid.g4{grid-template-columns:minmax(0,1fr)}}.back+.eyebrow{margin-top:22px}.grid.g5{grid-template-columns:repeat(6,minmax(0,1fr))}.grid.g5>*{grid-column:span 2}.grid.g5>*:nth-child(n+4){grid-column:span 3}@media (max-width:640px){.grid.g5{grid-template-columns:minmax(0,1fr)}.grid.g5>*,.grid.g5>*:nth-child(n+4){grid-column:auto}}/*dason-lang-min*/.lang{border:0;gap:0}.lang::before{display:none!important}.lang button{min-height:32px!important;padding:4px 8px!important;font:500 11px var(--f-mono)!important;letter-spacing:.08em;color:var(--mid);background:none;opacity:.9}.lang button+button{border-left:1px solid var(--line2)}.lang button[aria-pressed="true"]{background:none!important;color:var(--text)!important;box-shadow:inset 0 -1px 0 var(--text)}.lang button:hover{color:var(--text)}</style>
+</head>
+<body>
+<a class="skip" href="#main"><span  data-lang="en">Skip to content</span></a>
+<header><div class="wrap" style="max-width:1000px">
+<a class="brand" href="index.html" aria-label="DASON"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="#EDEDEE" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg><span>DASON</span></a>
+<nav class="top" aria-label="Main"><a href="index.html#services" class="hide"><span  data-lang="en">Services</span></a><a href="diagnostic.html" class="hide"><span  data-lang="en">Diagnostic</span></a><a class="btn" href="index.html#contact" style="padding:10px 14px;font-size:13px"><span  data-lang="en">Request a proposal</span></a></nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+</div></header>
+<main id="main"><div class="wrap"><p class="eyebrow"><span  data-lang="en">Diagnostic</span></p><h1><span  data-lang="en">Find out what your business needs.</span></h1><p class="lead"><span  data-lang="en">Seven short questions about your business and your goals. We suggest the services and combinations that fit, and you can send the answers with a proposal request. It is free, and nothing leaves your browser until you choose to send it.</span></p><style>
+#dx{margin-top:28px}
+#dx fieldset{border:0;margin:0;padding:0;min-width:0}
+#dx legend{font:700 clamp(1.3rem,3.4vw,1.8rem)/1.2 var(--f-display);letter-spacing:-.02em;color:var(--text);margin:0 0 18px;padding:0;text-wrap:balance}
+#dx .prog{font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin:0 0 12px}
+#dx .bar{height:2px;background:var(--line);margin:0 0 26px}#dx .bar i{display:block;height:100%;background:var(--text);transition:width .25s}
+#dx .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dx .opts .chk{margin:0}
+#dx .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+#dx .hint{color:var(--mid);font-size:14px;margin:0}
+#dx button.btn[disabled]{opacity:.45;cursor:not-allowed}
+#dx .res h2{margin-top:0}
+#dx .why{color:var(--mid);font-size:14px;margin-top:8px}
+@media (max-width:640px){#dx .opts{grid-template-columns:minmax(0,1fr)}}
+</style><div id="dx" aria-live="polite"><noscript><p><span  data-lang="en">This diagnostic needs JavaScript. You can write to us directly at</span> <a href="mailto:contactdasontech@gmail.com">contactdasontech@gmail.com</a>.</p></noscript></div><script>
+(function(){
+  var D={"steps": [{"id": "seg", "kind": "one", "q": {"en": "What type of business do you have?", "pt": "Que tipo de negócio você tem?", "es": "¿Qué tipo de negocio tienes?"}, "w": 1, "o": [{"id": "beauty", "t": {"en": "Beauty and wellness", "pt": "Beleza e bem-estar", "es": "Belleza y bienestar"}, "m": ["website-design", "ai-customer-service", "brand-content-design", "seo-geo-local-visibility"]}, {"id": "health", "t": {"en": "Health and clinics", "pt": "Saúde e clínicas", "es": "Salud y clínicas"}, "m": ["ai-customer-service", "seo-geo-local-visibility", "website-design"]}, {"id": "retail", "t": {"en": "Retail and online stores", "pt": "Varejo e lojas online", "es": "Comercio y tiendas online"}, "m": ["landing-pages-online-stores", "brand-content-design", "crm-sales-management"]}, {"id": "prof", "t": {"en": "Professional services", "pt": "Serviços profissionais", "es": "Servicios profesionales"}, "m": ["website-design", "seo-geo-local-visibility", "crm-sales-management"]}, {"id": "food", "t": {"en": "Food and hospitality", "pt": "Alimentação e hospitalidade", "es": "Gastronomía y hostelería"}, "m": ["seo-geo-local-visibility", "brand-content-design", "ai-customer-service"]}, {"id": "edu", "t": {"en": "Education and training", "pt": "Educação e treinamento", "es": "Educación y formación"}, "m": ["landing-pages-online-stores", "seo-geo-local-visibility", "crm-sales-management"]}, {"id": "tech", "t": {"en": "Technology and software", "pt": "Tecnologia e software", "es": "Tecnología y software"}, "m": ["custom-software", "ai-agents-automation"]}, {"id": "realestate", "t": {"en": "Real estate", "pt": "Imobiliário", "es": "Inmobiliaria"}, "m": ["crm-sales-management", "landing-pages-online-stores", "video-editing-production"]}, {"id": "industry", "t": {"en": "Industry, logistics and trade", "pt": "Indústria, logística e comércio", "es": "Industria, logística y comercio"}, "m": ["custom-software", "ai-agents-automation"]}, {"id": "other", "t": {"en": "Other", "pt": "Outro", "es": "Otro"}, "m": []}]}, {"id": "stage", "kind": "one", "q": {"en": "Is it starting, or already running?", "pt": "Está começando ou já está em funcionamento?", "es": "¿Está empezando o ya funciona?"}, "w": 2, "o": [{"id": "start", "t": {"en": "Just starting: the business is new or not open yet", "pt": "Começando: o negócio é novo ou ainda não abriu", "es": "Empezando: el negocio es nuevo o aún no ha abierto"}, "m": ["website-design", "brand-content-design"]}, {"id": "run", "t": {"en": "Running for less than three years", "pt": "Em funcionamento há menos de três anos", "es": "En funcionamiento desde hace menos de tres años"}, "m": []}, {"id": "est", "t": {"en": "Established, three years or more", "pt": "Consolidado, há três anos ou mais", "es": "Consolidado, desde hace tres años o más"}, "m": ["custom-software"]}]}, {"id": "size", "kind": "one", "q": {"en": "How big is the business?", "pt": "Qual é o tamanho aproximado do negócio?", "es": "¿Qué tamaño tiene el negocio?"}, "w": 0, "o": [{"id": "solo", "t": {"en": "Just me", "pt": "Somente eu", "es": "Solo yo"}, "m": []}, {"id": "s", "t": {"en": "2 to 10 people", "pt": "2 a 10 pessoas", "es": "2 a 10 personas"}, "m": []}, {"id": "m", "t": {"en": "11 to 50 people", "pt": "11 a 50 pessoas", "es": "11 a 50 personas"}, "m": []}, {"id": "l", "t": {"en": "51 to 200 people", "pt": "51 a 200 pessoas", "es": "51 a 200 personas"}, "m": []}, {"id": "xl", "t": {"en": "More than 200 people", "pt": "Mais de 200 pessoas", "es": "Más de 200 personas"}, "m": []}]}, {"id": "pain", "kind": "one", "q": {"en": "What is your main difficulty today?", "pt": "Qual é a sua principal dificuldade hoje?", "es": "¿Cuál es tu principal dificultad hoy?"}, "w": 4, "o": [{"id": "found", "t": {"en": "Customers cannot find me online", "pt": "Os clientes não me encontram online", "es": "Los clientes no me encuentran online"}, "m": ["seo-geo-local-visibility", "website-design"]}, {"id": "look", "t": {"en": "My business does not look as professional as it is", "pt": "Meu negócio não parece tão profissional quanto é", "es": "Mi negocio no parece tan profesional como es"}, "m": ["brand-content-design", "website-design"]}, {"id": "leads", "t": {"en": "I lose enquiries or answer too late", "pt": "Perco contatos ou respondo tarde demais", "es": "Pierdo consultas o respondo demasiado tarde"}, "m": ["ai-customer-service", "crm-sales-management"]}, {"id": "sales", "t": {"en": "My sales process is disorganised", "pt": "Meu processo de vendas é desorganizado", "es": "Mi proceso de ventas está desorganizado"}, "m": ["crm-sales-management", "landing-pages-online-stores"]}, {"id": "manual", "t": {"en": "Too much repetitive manual work", "pt": "Trabalho manual repetitivo demais", "es": "Demasiado trabajo manual repetitivo"}, "m": ["ai-agents-automation", "ai-customer-service", "custom-software"]}, {"id": "numbers", "t": {"en": "I cannot see my numbers clearly", "pt": "Não enxergo meus números com clareza", "es": "No veo mis números con claridad"}, "m": ["custom-software", "crm-sales-management"]}, {"id": "content", "t": {"en": "My content and brand are inconsistent", "pt": "Meu conteúdo e minha marca são inconsistentes", "es": "Mi contenido y mi marca son inconsistentes"}, "m": ["brand-content-design", "video-editing-production"]}, {"id": "tools", "t": {"en": "My tools do not talk to each other", "pt": "Minhas ferramentas não conversam entre si", "es": "Mis herramientas no se comunican entre sí"}, "m": ["ai-agents-automation", "custom-software"]}]}, {"id": "proc", "kind": "many", "q": {"en": "Which processes need improving? Pick any.", "pt": "Quais processos precisam melhorar? Marque quantos quiser.", "es": "¿Qué procesos necesitan mejorar? Marca los que quieras."}, "w": 1, "o": [{"id": "cs", "t": {"en": "Customer service and questions", "pt": "Atendimento e dúvidas de clientes", "es": "Atención y dudas de clientes"}, "m": ["ai-customer-service"]}, {"id": "book", "t": {"en": "Bookings and confirmations", "pt": "Agendamentos e confirmações", "es": "Reservas y confirmaciones"}, "m": ["ai-customer-service"]}, {"id": "follow", "t": {"en": "Sales follow-up", "pt": "Acompanhamento de vendas", "es": "Seguimiento de ventas"}, "m": ["crm-sales-management"]}, {"id": "social", "t": {"en": "Content and social media", "pt": "Conteúdo e redes sociais", "es": "Contenido y redes sociales"}, "m": ["brand-content-design", "video-editing-production", "seo-geo-local-visibility"]}, {"id": "pay", "t": {"en": "Invoices and payment reminders", "pt": "Faturas e lembretes de pagamento", "es": "Facturas y recordatorios de pago"}, "m": ["ai-agents-automation"]}, {"id": "report", "t": {"en": "Reports and performance tracking", "pt": "Relatórios e acompanhamento de resultados", "es": "Informes y seguimiento de resultados"}, "m": ["custom-software"]}, {"id": "ops", "t": {"en": "Internal operations and approvals", "pt": "Operação interna e aprovações", "es": "Operación interna y aprobaciones"}, "m": ["custom-software", "ai-agents-automation"]}, {"id": "orders", "t": {"en": "Orders and online sales", "pt": "Pedidos e vendas online", "es": "Pedidos y ventas online"}, "m": ["landing-pages-online-stores", "ai-agents-automation"]}]}, {"id": "need", "kind": "many", "q": {"en": "What do you think you need? Pick any.", "pt": "O que você acha que precisa? Marque quantos quiser.", "es": "¿Qué crees que necesitas? Marca los que quieras."}, "w": 3, "o": [{"id": "site", "t": {"en": "A website", "pt": "Um site", "es": "Una web"}, "m": ["website-design"]}, {"id": "shop", "t": {"en": "A landing page or online store", "pt": "Uma landing page ou loja virtual", "es": "Una página de captación o tienda online"}, "m": ["landing-pages-online-stores"]}, {"id": "seo", "t": {"en": "Be found on Google and AI tools", "pt": "Ser encontrado no Google e em ferramentas de IA", "es": "Que me encuentren en Google y en herramientas de IA"}, "m": ["seo-geo-local-visibility"]}, {"id": "design", "t": {"en": "Design and brand identity", "pt": "Design e identidade visual", "es": "Diseño e identidad visual"}, "m": ["brand-content-design"]}, {"id": "video", "t": {"en": "Video editing", "pt": "Edição de vídeos", "es": "Edición de vídeo"}, "m": ["video-editing-production"]}, {"id": "blog", "t": {"en": "Blog and content strategy", "pt": "Blog e estratégia de conteúdo", "es": "Blog y estrategia de contenido"}, "m": ["seo-geo-local-visibility"]}, {"id": "bio", "t": {"en": "A link-in-bio page", "pt": "Uma página de link na bio", "es": "Una página de enlace en bio"}, "m": ["website-design"]}, {"id": "ai", "t": {"en": "AI customer service", "pt": "Atendimento com IA", "es": "Atención al cliente con IA"}, "m": ["ai-customer-service"]}, {"id": "crm", "t": {"en": "CRM and sales tools", "pt": "CRM e ferramentas de vendas", "es": "CRM y herramientas de ventas"}, "m": ["crm-sales-management"]}, {"id": "auto", "t": {"en": "Automation", "pt": "Automação", "es": "Automatización"}, "m": ["ai-agents-automation"]}, {"id": "dash", "t": {"en": "Dashboards and reports", "pt": "Painéis e relatórios", "es": "Paneles e informes"}, "m": ["custom-software"]}, {"id": "sys", "t": {"en": "A custom system or platform", "pt": "Um sistema ou plataforma sob medida", "es": "Un sistema o plataforma a medida"}, "m": ["custom-software"]}, {"id": "unsure", "t": {"en": "I am not sure yet", "pt": "Ainda não sei", "es": "Todavía no lo sé"}, "m": []}]}, {"id": "goal", "kind": "many", "q": {"en": "What are your main goals? Pick any.", "pt": "Quais são os seus principais objetivos? Marque quantos quiser.", "es": "¿Cuáles son tus principales objetivos? Marca los que quieras."}, "w": 1, "o": [{"id": "start", "t": {"en": "Start my business well", "pt": "Começar bem o meu negócio", "es": "Empezar bien mi negocio"}, "m": ["website-design", "brand-content-design"]}, {"id": "clients", "t": {"en": "Get more customers", "pt": "Conquistar mais clientes", "es": "Conseguir más clientes"}, "m": ["seo-geo-local-visibility", "landing-pages-online-stores", "ai-customer-service", "brand-content-design"]}, {"id": "time", "t": {"en": "Save time", "pt": "Economizar tempo", "es": "Ahorrar tiempo"}, "m": ["ai-agents-automation", "ai-customer-service"]}, {"id": "pro", "t": {"en": "Look more professional", "pt": "Parecer mais profissional", "es": "Parecer más profesional"}, "m": ["brand-content-design", "website-design", "video-editing-production"]}, {"id": "organise", "t": {"en": "Organise sales", "pt": "Organizar as vendas", "es": "Organizar las ventas"}, "m": ["crm-sales-management"]}, {"id": "scale", "t": {"en": "Grow and reach other markets", "pt": "Crescer e chegar a outros mercados", "es": "Crecer y llegar a otros mercados"}, "m": ["website-design", "custom-software", "seo-geo-local-visibility"]}, {"id": "cost", "t": {"en": "Reduce errors and costs", "pt": "Reduzir erros e custos", "es": "Reducir errores y costes"}, "m": ["ai-agents-automation", "custom-software"]}]}], "svc": {"website-design": {"n": {"en": "Websites", "pt": "Sites", "es": "Webs"}, "d": {"en": "Websites that explain, convince and convert, with care plans and link-in-bio pages.", "pt": "Sites que explicam, convencem e convertem, com planos de manutenção e páginas de link na bio.", "es": "Webs que explican, convencen y convierten, con planes de mantenimiento y páginas de enlace en bio."}, "need": "Website"}, "landing-pages-online-stores": {"n": {"en": "Landing pages and online stores", "pt": "Landing pages e lojas virtuais", "es": "Páginas de captación y tiendas online"}, "d": {"en": "Single-purpose pages for campaigns and funnels, and stores built to sell.", "pt": "Páginas de objetivo único para campanhas e funis, e lojas feitas para vender.", "es": "Páginas de objetivo único para campañas y embudos, y tiendas hechas para vender."}, "need": "Website"}, "seo-geo-local-visibility": {"n": {"en": "SEO, GEO and content", "pt": "SEO, GEO e conteúdo", "es": "SEO, GEO y contenido"}, "d": {"en": "Be found on Google, on maps and in AI answers, with content that earns the visit.", "pt": "Seja encontrado no Google, nos mapas e nas respostas de IA, com conteúdo que merece a visita.", "es": "Que te encuentren en Google, en los mapas y en las respuestas de IA, con contenido que merece la visita."}, "need": "Content"}, "brand-content-design": {"n": {"en": "Brand and content design", "pt": "Design de marca e conteúdo", "es": "Diseño de marca y contenido"}, "d": {"en": "Brand identity, social media design and materials that look like one company.", "pt": "Identidade visual, design para redes e materiais que parecem de uma só empresa.", "es": "Identidad visual, diseño para redes y materiales que parecen de una sola empresa."}, "need": "Design"}, "video-editing-production": {"n": {"en": "Video editing", "pt": "Edição de vídeos", "es": "Edición de vídeo"}, "d": {"en": "Your footage, edited to a professional standard. We edit; we do not film.", "pt": "As suas gravações, editadas com padrão profissional. Nós editamos; não filmamos.", "es": "Tus grabaciones, editadas con nivel profesional. Nosotros editamos; no grabamos."}, "need": "Video"}, "ai-customer-service": {"n": {"en": "AI customer service", "pt": "Atendimento com IA", "es": "Atención al cliente con IA"}, "d": {"en": "AI assistants on WhatsApp, Instagram and your site, with bookings and follow-up.", "pt": "Atendentes de IA no WhatsApp, Instagram e no site, com agendamento e acompanhamento.", "es": "Asistentes de IA en WhatsApp, Instagram y tu web, con reservas y seguimiento."}, "need": "AI agent"}, "crm-sales-management": {"n": {"en": "CRM and AI sales copilot", "pt": "CRM e copiloto comercial com IA", "es": "CRM y copiloto comercial con IA"}, "d": {"en": "CRM setup, lead capture and an AI copilot that tells your team who to call next.", "pt": "CRM, captação de leads e um copiloto de IA que diz à equipe quem chamar primeiro.", "es": "CRM, captación de leads y un copiloto de IA que dice a tu equipo a quién llamar primero."}, "need": "CRM"}, "ai-agents-automation": {"n": {"en": "Automation and AI agents", "pt": "Automação e agentes de IA", "es": "Automatización y agentes de IA"}, "d": {"en": "Automations and AI agents that take repeated work off your team.", "pt": "Automações e agentes de IA que tiram o trabalho repetitivo da sua equipe.", "es": "Automatizaciones y agentes de IA que quitan el trabajo repetitivo a tu equipo."}, "need": "AI agent"}, "custom-software": {"n": {"en": "Custom systems and dashboards", "pt": "Sistemas sob medida e painéis", "es": "Sistemas a medida y paneles"}, "d": {"en": "Internal systems, client portals and dashboards built around how you work.", "pt": "Sistemas internos, portais de clientes e painéis feitos em torno do seu jeito de trabalhar.", "es": "Sistemas internos, portales de clientes y paneles hechos en torno a tu forma de trabajar."}, "need": "System"}}, "t": {"step": {"en": "Step %1 of %2", "pt": "Etapa %1 de %2", "es": "Paso %1 de %2"}, "next": {"en": "Next", "pt": "Próxima", "es": "Siguiente"}, "back": {"en": "Back", "pt": "Voltar", "es": "Atrás"}, "see": {"en": "See my results", "pt": "Ver meu resultado", "es": "Ver mi resultado"}, "pick": {"en": "Choose one option to continue.", "pt": "Escolha uma opção para continuar.", "es": "Elige una opción para continuar."}, "head": {"en": "Where we would start", "pt": "Por onde começaríamos", "es": "Por dónde empezaríamos"}, "first": {"en": "Start here", "pt": "Comece por aqui", "es": "Empieza por aquí"}, "then": {"en": "Then consider", "pt": "Depois, considere", "es": "Después, considera"}, "why": {"en": "Why: ", "pt": "Por quê: ", "es": "Por qué: "}, "path": {"en": "Suggested path", "pt": "Caminho sugerido", "es": "Camino sugerido"}, "see_svc": {"en": "See how it works", "pt": "Ver como funciona", "es": "Ver cómo funciona"}, "quote": {"en": "Request a proposal with these answers", "pt": "Pedir proposta com estas respostas", "es": "Pedir propuesta con estas respuestas"}, "restart": {"en": "Start again", "pt": "Recomeçar", "es": "Empezar de nuevo"}, "mail": {"en": "Or write to us:", "pt": "Ou escreva para nós:", "es": "O escríbenos:"}, "note": {"en": "This is a guide based on your answers, not a quote. We reply to every request with a written proposal.", "pt": "Este é um guia baseado nas suas respostas, não um orçamento. Respondemos a cada pedido com uma proposta por escrito.", "es": "Esta es una guía basada en tus respuestas, no un presupuesto. Respondemos a cada solicitud con una propuesta por escrito."}, "empty": {"en": "We need a little more to recommend something. Start again, or write to us and we will help.", "pt": "Precisamos de um pouco mais para recomendar algo. Recomece ou escreva para nós e ajudaremos.", "es": "Necesitamos un poco más para recomendar algo. Empieza de nuevo o escríbenos y te ayudamos."}}};
+  var lang=document.documentElement.lang||"en"; if(lang!=="pt"&&lang!=="es")lang="en";
+  var root=document.getElementById("dx"), ans={}, idx=0, S=D.steps;
+  var prefix="";
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function tx(k){return D.t[k][lang];}
+  function render(){
+    root.innerHTML=""; var st=S[idx];
+    root.appendChild(el("p","prog",tx("step").replace("%1",idx+1).replace("%2",S.length)));
+    var bar=el("div","bar"),i=el("i");i.style.width=((idx+1)/S.length*100)+"%";bar.appendChild(i);root.appendChild(bar);
+    var fs=el("fieldset"),lg=el("legend",null,st.q[lang]);lg.tabIndex=-1;fs.appendChild(lg);
+    var box=el("div","opts");
+    st.o.forEach(function(o){
+      var lab=el("label","chk"),inp=el("input");inp.type=st.kind==="one"?"radio":"checkbox";inp.name=st.id;inp.value=o.id;
+      var cur=ans[st.id]||(st.kind==="one"?null:[]);
+      inp.checked=st.kind==="one"?cur===o.id:cur.indexOf(o.id)>-1;
+      inp.addEventListener("change",function(){
+        if(st.kind==="one"){ans[st.id]=o.id;}
+        else{var a=ans[st.id]||[];var p=a.indexOf(o.id);if(inp.checked&&p<0)a.push(o.id);if(!inp.checked&&p>-1)a.splice(p,1);ans[st.id]=a;}
+        upd();
+      });
+      lab.appendChild(inp);lab.appendChild(el("span",null,o.t[lang]));box.appendChild(lab);
+    });
+    fs.appendChild(box);root.appendChild(fs);
+    var nav=el("div","nav");
+    if(idx>0){var b=el("button","btn ghost",tx("back"));b.type="button";b.addEventListener("click",function(){idx--;render();focusTop();});nav.appendChild(b);}
+    var n=el("button","btn",idx===S.length-1?tx("see"):tx("next"));n.type="button";n.id="dxn";
+    n.addEventListener("click",function(){if(idx===S.length-1){results();}else{idx++;render();focusTop();}});
+    nav.appendChild(n);var h=el("p","hint",st.kind==="one"?tx("pick"):"");h.id="dxh";nav.appendChild(h);root.appendChild(nav);
+    upd();
+  }
+  function upd(){var st=S[idx],n=document.getElementById("dxn");var ok=st.kind==="one"?!!ans[st.id]:true;n.disabled=!ok;n.setAttribute("aria-disabled",String(!ok));document.getElementById("dxh").style.visibility=ok?"hidden":"visible";}
+  function focusTop(){var l=root.querySelector("legend");if(l)l.focus();}
+  function find(st,id){for(var i=0;i<st.o.length;i++)if(st.o[i].id===id)return st.o[i];}
+  function results(){
+    var score={},why={};
+    function add(m,w,label){m.forEach(function(s){score[s]=(score[s]||0)+w;(why[s]=why[s]||[]);if(label&&why[s].indexOf(label)<0)why[s].push(label);});}
+    S.forEach(function(st){
+      var a=ans[st.id];if(!a)return;var list=st.kind==="one"?[a]:a;
+      list.forEach(function(id){var o=find(st,id);if(o&&o.m.length)add(o.m,st.w,(st.id==="pain"||st.id==="need"||st.id==="goal"||st.id==="proc")?o.t[lang]:null);});
+    });
+    var order=Object.keys(score).sort(function(a,b){return score[b]-score[a];});
+    var top=order.slice(0,3), more=order.slice(3,5).filter(function(s){return score[s]>=2;});
+    root.innerHTML="";var r=el("div","res");r.setAttribute("tabindex","-1");
+    r.appendChild(el("h2",null,tx("head")));
+    if(!top.length){r.appendChild(el("p",null,tx("empty")));}
+    else{
+      r.appendChild(el("p","hint",tx("first")));
+      var g=el("div","grid");top.forEach(function(s){g.appendChild(card(s));});r.appendChild(g);
+      if(more.length){r.appendChild(el("p","hint",tx("then")));var g2=el("div","grid");more.forEach(function(s){g2.appendChild(card(s));});r.appendChild(g2);}
+      
+    }
+    r.appendChild(el("p","hint",tx("note")));
+    var row=el("div","nav");
+    var q=el("a","btn",tx("quote"));q.href=prefix+"index.html#contact";q.addEventListener("click",function(){save(top);});row.appendChild(q);
+    var rs=el("button","btn ghost",tx("restart"));rs.type="button";rs.addEventListener("click",function(){ans={};idx=0;render();focusTop();});row.appendChild(rs);r.appendChild(row);
+    var c=el("p","hint");c.appendChild(document.createTextNode(tx("mail")+" "));
+    var m=el("a",null,"contactdasontech@gmail.com");m.href="mailto:contactdasontech@gmail.com";c.appendChild(m);c.appendChild(document.createTextNode(" · "));
+    var ig=el("a",null,"Instagram @dasontech");ig.href="https://www.instagram.com/dasontech/";ig.target="_blank";ig.rel="noopener";c.appendChild(ig);r.appendChild(c);
+    root.appendChild(r);r.focus();
+    function card(s){var a=el("a","card");a.href=prefix+s+".html";a.appendChild(el("h3",null,D.svc[s].n[lang]));a.appendChild(el("p",null,D.svc[s].d[lang]));
+      var w=why[s]||[];if(w.length)a.appendChild(el("p","why",tx("why")+w.slice(0,2).join("; ")));a.appendChild(el("span","q",tx("see_svc")+" →"));return a;}
+  }
+  function save(top){
+    var lines=[];S.forEach(function(st){var a=ans[st.id];if(!a||(st.kind==="many"&&!a.length))return;var list=st.kind==="one"?[a]:a;
+      lines.push("- "+st.q[lang].replace(/\?$/,"")+": "+list.map(function(id){return find(st,id).t[lang];}).join(", "));});
+    var names=top.map(function(s){return D.svc[s].n[lang];}).join(", ");
+    var H={en:["Diagnostic answers:","Suggested start:"],pt:["Respostas do diagnóstico:","Início sugerido:"],es:["Respuestas del diagnóstico:","Inicio sugerido:"]}[lang]||["Diagnostic answers:","Suggested start:"];
+    var msg=H[0]+"\n"+lines.join("\n")+"\n\n"+H[1]+" "+names;
+    try{localStorage.setItem("dason-diag",JSON.stringify({need:top.length?D.svc[top[0]].need:"",msg:msg}));}catch(e){}
+  }
+  render();
+})();
+</script></div></main>
+<footer><div class="wrap" style="max-width:1000px">© <span id="yr">2026</span> DASON LTDA · CNPJ 61.076.954/0001-72 · Arapiraca/AL, Brasil · <a href="index.html"><span  data-lang="en">Home</span></a> · <a href="diagnostic.html"><span  data-lang="en">Diagnostic</span></a> · <a href="index.html#services"><span  data-lang="en">Services</span></a> · <a href="legal.html"><span  data-lang="en">Legal documents</span></a> · <a href="terms.html"><span  data-lang="en">Terms of Use</span></a> · <a href="contracting.html"><span  data-lang="en">Contracting terms</span></a> · <a href="payments.html"><span  data-lang="en">Payments and currencies</span></a> · <a href="privacy.html"><span  data-lang="en">Privacy</span></a> · <a href="refunds.html"><span  data-lang="en">Cancellation and refunds</span></a> · <a href="cookies.html"><span  data-lang="en">Cookies</span></a> · <a href="legal-notice.html"><span  data-lang="en">Legal notice</span></a></div></footer>
+<script>
+(function(){
+  var saved=null; try{saved=localStorage.getItem("dason-lang");}catch(e){}
+  var nav=(navigator.language||"en").slice(0,2).toLowerCase();
+  function set(l){
+    if(l!=="pt"&&l!=="es") l="en";
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l));});
+    document.querySelectorAll("[data-lang]:not(button)").forEach(function(d){d.hidden=d.getAttribute("data-lang")!==l;});
+    document.documentElement.lang=l; try{localStorage.setItem("dason-lang",l);}catch(e){}
+    document.dispatchEvent(new CustomEvent("dason-lang",{detail:l}));
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-lang"));});});
+  document.querySelectorAll("a[data-need]").forEach(function(a){a.addEventListener("click",function(){
+    try{localStorage.setItem("dason-diag",JSON.stringify({need:a.getAttribute("data-need"),msg:a.getAttribute("data-msg")||""}));}catch(e){}
+  });});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  window.__setLang=set;
+  var FIX=document.documentElement.getAttribute("data-fixed");
+  set(FIX||saved||(nav==="pt"||nav==="es"?nav:"en"));
+})();
+</script>
+<script>
+(function(){
+  var p=location.pathname, m=p.match(/^(.*?)\/(en|es)(\/[^\/]*)?$/), root, file;
+  if(m){root=m[1]; file=(m[3]||"/").replace(/^\//,"");}
+  else{root=p.replace(/\/[^\/]*$/,""); file=p.split("/").pop(); if(p.slice(-1)==="/") file="";}
+  document.querySelectorAll(".lang").forEach(function(g){g.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-lang]"); if(!b) return;
+    var l=b.getAttribute("data-lang");
+    try{localStorage.setItem("dason-lang",l);}catch(x){}
+    e.stopPropagation(); e.preventDefault();
+    location.href=root+(l==="pt"?"":"/"+l)+"/"+file+location.hash;
+  },true);});
+})();
+</script>
+<script data-goatcounter="https://dasontech.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>
