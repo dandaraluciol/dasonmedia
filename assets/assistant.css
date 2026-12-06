@@ -47,3 +47,11 @@
 @media (max-width:560px){.dx-panel{inset:0;width:auto;max-width:none;height:auto;border:0}.dx-fab{padding:11px 14px 11px 11px}}
 @media (prefers-reduced-motion:reduce){.dx-fab{transition:none}.dx-steps li{animation:none;opacity:1;transform:none}.dx-log{scroll-behavior:auto}}
 @media print{.dx-fab,.dx-panel{display:none!important}}
+.dx-in{display:flex;gap:8px;padding:10px 16px 12px;border-top:1px solid #27272B}
+.dx-in[hidden]{display:none}
+.dx-in textarea{flex:1;resize:none;min-height:40px;max-height:110px;background:#09090A;border:1px solid #3A3A40;color:#EDEDEE;padding:10px 12px;font:15px/1.4 Inter,sans-serif;border-radius:0}
+.dx-in textarea:focus{outline:2px solid #EDEDEE;outline-offset:0}
+.dx-in button{all:unset;cursor:pointer;background:#EDEDEE;color:#09090A;padding:0 14px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.dx-in button[disabled]{opacity:.5;cursor:wait}
+.dx-ts{padding:0 16px}.dx-ts:empty{display:none}.dx-tsn{margin:0 0 8px;font-size:12.5px;color:#A4A4AB}
+.dx-ty{color:#A4A4AB;font-style:italic}

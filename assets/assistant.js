@@ -6,6 +6,8 @@
   var I = lang === "en" ? 0 : (lang === "es" ? 2 : 1);
   var LANGNAME = ["English", "Português", "Español"];
   var EP = "https://formspree.io/f/xeagleya";
+  var CFG = window.DASON_CFG || {};
+  var AIMODE = !!(CFG.api && CFG.sitekey);
   var KEY = "dason-assistant";
   function t(a) { return a[I]; }
 
@@ -85,7 +87,22 @@
     s4: ["Next step: written reply within 24 business hours", "Próximo passo: resposta por escrito em até 24 horas úteis", "Siguiente paso: respuesta por escrito en 24 horas hábiles"],
     behind: ["This flow is itself an example of what DASON builds: service, lead capture and automation working together.", "Este fluxo é um exemplo do que a DASON constrói: atendimento, captação e automação trabalhando juntos.", "Este flujo es un ejemplo de lo que DASON construye: atención, captación y automatización trabajando juntas."],
     restart: ["Start over", "Recomeçar", "Empezar de nuevo"],
-    foot: ["Automated assistant, no AI in this mode. Nothing is saved until you send a request.", "Assistente automático, sem IA neste modo. Nada é guardado até você enviar um pedido.", "Asistente automático, sin IA en este modo. No se guarda nada hasta que envíes una solicitud."]
+    foot: ["Automated assistant, no AI in this mode. Nothing is saved until you send a request.", "Assistente automático, sem IA neste modo. Nada é guardado até você enviar um pedido.", "Asistente automático, sin IA en este modo. No se guarda nada hasta que envíes una solicitud."],
+    mode_ai: ["AI assistant · free or guided chat", "Assistente de IA · conversa livre ou guiada", "Asistente de IA · conversación libre o guiada"],
+    hello_ai: ["Hi! I'm the DASON Assistant, an AI assistant (not a person). Write your question below or choose an option. I can explain what we do, suggest the right solution and send your request to the team.", "Olá! Sou o Assistente DASON, um assistente de inteligência artificial (não sou uma pessoa). Escreva sua pergunta abaixo ou escolha uma opção. Posso explicar o que fazemos, indicar a solução certa e enviar o seu pedido para a equipe.", "¡Hola! Soy el Asistente DASON, un asistente de inteligencia artificial (no soy una persona). Escribe tu pregunta abajo o elige una opción. Puedo explicarte lo que hacemos, indicarte la solución adecuada y enviar tu solicitud al equipo."],
+    foot_ai: ["AI assistant: answers may contain mistakes; the team confirms everything in writing. Nothing is saved unless you send a request.", "Assistente de IA: as respostas podem conter erros; a equipe confirma tudo por escrito. Nada é guardado se você não enviar um pedido.", "Asistente de IA: las respuestas pueden contener errores; el equipo lo confirma todo por escrito. No se guarda nada si no envías una solicitud."],
+    ph: ["Write your question…", "Escreva sua pergunta…", "Escribe tu pregunta…"],
+    send: ["Send", "Enviar", "Enviar"],
+    typing: ["Writing…", "Escrevendo…", "Escribiendo…"],
+    verify: ["Quick security check so the assistant can't be abused:", "Uma verificação rápida de segurança, para evitar abusos:", "Una verificación rápida de seguridad, para evitar abusos:"],
+    fallback: ["Free chat isn't available right now, but I can keep helping with the options below.", "A conversa livre não está disponível agora, mas sigo ajudando com as opções abaixo.", "La conversación libre no está disponible ahora, pero sigo ayudando con las opciones de abajo."],
+    lead_btn: ["Send my request to the team", "Enviar meu pedido à equipe", "Enviar mi solicitud al equipo"],
+    menu_btn: ["Options", "Opções", "Opciones"],
+    a1: ["Request registered in DASON's CRM", "Pedido registrado no CRM da DASON", "Solicitud registrada en el CRM de DASON"],
+    a2: ["Priority calculated", "Prioridade calculada", "Prioridad calculada"],
+    a3: ["Team notified by email with a summary", "Equipe avisada por e-mail com o resumo", "Equipo avisado por email con el resumen"],
+    a4: ["Confirmation sent to your email", "Confirmação enviada para o seu e-mail", "Confirmación enviada a tu email"],
+    pri: { "alta": ["high", "alta", "alta"], "média": ["medium", "média", "media"], "normal": ["normal", "normal", "normal"] }
   };
 
   var LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="currentColor" fill-rule="evenodd"></path><rect x="34" y="38" width="16" height="24" fill="#6E6E75"></rect></svg>';
@@ -105,12 +122,15 @@
   var panel = document.createElement("div");
   panel.className = "dx-panel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false"); panel.setAttribute("aria-label", t(TX.title));
   panel.innerHTML = '<div class="dx-head">' + LOGO.replace('fill="currentColor"', 'fill="#EDEDEE"') + '<div><b></b><small></small></div><span class="sp"></span><button type="button" class="dx-x"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"></path></svg></button></div>' +
-    '<div class="dx-log" aria-live="polite"></div><div class="dx-act"></div><div class="dx-foot"></div>';
+    '<div class="dx-log" aria-live="polite"></div><div class="dx-act"></div><div class="dx-ts"></div><form class="dx-in" hidden><textarea rows="1" maxlength="800"></textarea><button type="submit"></button></form><div class="dx-foot"></div>';
   panel.querySelector("b").textContent = t(TX.title);
-  panel.querySelector("small").textContent = t(TX.mode);
+  panel.querySelector("small").textContent = t(AIMODE ? TX.mode_ai : TX.mode);
   panel.querySelector(".dx-x").setAttribute("aria-label", t(TX.close));
-  panel.querySelector(".dx-foot").textContent = t(TX.foot);
-  var logEl = panel.querySelector(".dx-log"), act = panel.querySelector(".dx-act");
+  panel.querySelector(".dx-foot").textContent = t(AIMODE ? TX.foot_ai : TX.foot);
+  var logEl = panel.querySelector(".dx-log"), act = panel.querySelector(".dx-act"), inForm = panel.querySelector(".dx-in"), inBox = inForm.querySelector("textarea"), tsBox = panel.querySelector(".dx-ts");
+  inBox.placeholder = t(TX.ph); inBox.setAttribute("aria-label", t(TX.ph)); inForm.querySelector("button").textContent = t(TX.send);
+  function aiOn() { return AIMODE && !S.aiOff; }
+  function syncInput() { inForm.hidden = !aiOn() || S.step === "form" || S.step === "done"; }
 
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function addMsg(who, html, keep) {
@@ -134,7 +154,7 @@
     logEl.scrollTop = logEl.scrollHeight;
     if (S.open && panel.contains(document.activeElement) === false && document.activeElement !== fab) { var f0 = w.querySelector("button,a"); if (f0) f0.focus({ preventScroll: true }); }
   }
-  function setStep(s) { S.step = s; save(); }
+  function setStep(s) { S.step = s; save(); syncInput(); }
 
   function menu() {
     setStep("menu");
@@ -200,6 +220,53 @@
     opts([{ label: t(TX.leave), pri: true, go: function () { S.ctx.need = S.ctx.need || "Diagnosis"; form(); } }, { label: t(TX.back), go: menu }]);
   }
 
+  // ---------- conversa livre (servidor próprio + IA gratuita)
+  var tsLoaded = null;
+  function loadTS() {
+    if (tsLoaded) return tsLoaded;
+    tsLoaded = new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    return tsLoaded;
+  }
+  function turnstile(box) {
+    box = box || tsBox;
+    return loadTS().then(function () { return new Promise(function (res, rej) {
+      box.innerHTML = ""; var note = document.createElement("p"); note.className = "dx-tsn"; note.textContent = t(TX.verify); var w = document.createElement("div"); box.appendChild(note); box.appendChild(w);
+      window.turnstile.render(w, { sitekey: CFG.sitekey, language: ["en", "pt-br", "es"][I], theme: "dark", appearance: "interaction-only",
+        callback: function (tk) { box.innerHTML = ""; res(tk); }, "error-callback": function () { box.innerHTML = ""; rej(new Error("ts")); }, "timeout-callback": function () { box.innerHTML = ""; rej(new Error("ts")); } });
+    }); });
+  }
+  function api(path, body) {
+    return fetch(CFG.api + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { j.__status = r.status; return j; }); });
+  }
+  function ensureSession(box) {
+    if (S.tok && S.tokExp > Date.now()) return Promise.resolve(S.tok);
+    return turnstile(box).then(function (tk) { return api("/api/session", { turnstile: tk }); }).then(function (j) {
+      if (!j.token) throw new Error("session"); S.tok = j.token; S.tokExp = Date.now() + 110 * 60 * 1000; save(); return S.tok;
+    });
+  }
+  function linkify(text) {
+    return esc(text).replace(/\b([a-z]+(?:-[a-z]+)*\.html)\b/g, function (m, f) { var sl = f.replace(".html", ""); var label = SV[sl] ? t(SV[sl].n) : f; return '<a href="' + f + '">' + esc(label) + "</a>"; });
+  }
+  function aiFallback() { S.aiOff = true; save(); addMsg("b", esc(t(TX.fallback))); menu(); }
+  function ask(q) {
+    q = q.trim().slice(0, 800); if (!q) return;
+    S.chat = S.chat || []; S.chat.push({ role: "user", content: q }); addMsg("u", esc(q)); setStep("chat");
+    act.innerHTML = ""; var ty = document.createElement("div"); ty.className = "dx-m b dx-ty"; ty.textContent = t(TX.typing); logEl.appendChild(ty); logEl.scrollTop = logEl.scrollHeight;
+    inForm.querySelector("button").disabled = true;
+    ensureSession().then(function (tok) { return api("/api/chat", { token: tok, lang: ["en", "pt", "es"][I], page: location.pathname, messages: S.chat.slice(-12) }); })
+      .then(function (j) {
+        ty.remove(); inForm.querySelector("button").disabled = false;
+        if (j.__status === 401) { S.tok = null; save(); }
+        if (!j.reply) return aiFallback();
+        S.chat.push({ role: "assistant", content: j.reply }); addMsg("b", linkify(j.reply)); count("assistant-ai-reply");
+        opts([{ label: t(TX.lead_btn), pri: true, go: function () { S.ctx.need = S.ctx.need || "Diagnosis"; form(); } }, { label: t(TX.menu_btn), go: menu }]);
+      })
+      .catch(function () { ty.remove(); inForm.querySelector("button").disabled = false; aiFallback(); });
+  }
+  inForm.addEventListener("submit", function (e) { e.preventDefault(); var v = inBox.value; inBox.value = ""; ask(v); });
+  inBox.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); inForm.requestSubmit ? inForm.requestSubmit() : inForm.dispatchEvent(new Event("submit")); } });
+
   function form(withNeed) {
     setStep("form"); act.innerHTML = "";
     var f = document.createElement("form"); f.className = "dx-form"; f.noValidate = true;
@@ -235,23 +302,37 @@
     var d = { _subject: "DASON | Pedido pelo assistente: " + g("name"), name: g("name"), email: g("email"), need: c.need || "Diagnosis", size: c.size || "", start: c.start || "",
       message: summary, reply_language: ["en", "pt", "es"][I], lang: lang, source: "assistant", website: "",
       consent: "Privacy Policy read and accepted, " + new Date().toISOString() };
+    if (S.chat && S.chat.length) d.message += "\n\nConversa com o assistente de IA:\n" + S.chat.slice(-10).map(function (m) { return (m.role === "user" ? "Visitante: " : "Assistente: ") + m.content; }).join("\n").slice(0, 2500);
+    if (AIMODE) {
+      d.page = location.pathname;
+      ensureSession().then(function (tok) { d.token = tok; return api("/api/lead", d); })
+        .then(function (j) { if (!j.ok) throw 0; done(j); })
+        .catch(function () { sb.disabled = false; er.textContent = t(TX.f_fail); er.hidden = false; });
+      return;
+    }
     fetch(EP, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) { if (j && (j.ok === false || j.error)) throw 0; done(); })
       .catch(function () { sb.disabled = false; er.textContent = t(TX.f_fail); er.hidden = false; });
   }
-  function done() {
+  function done(res) {
     count("assistant-request-sent");
-    var hh = new Date().toLocaleTimeString([["en-GB", "pt-BR", "es-ES"][I]], { hour: "2-digit", minute: "2-digit" });
+    var hh = new Date(res && res.received_at ? res.received_at : Date.now()).toLocaleTimeString([["en-GB", "pt-BR", "es-ES"][I]], { hour: "2-digit", minute: "2-digit" });
     var steps = [[t(TX.s1), hh], [t(TX.s2), ""], [t(TX.s3) + ": " + LANGNAME[I], ""], [t(TX.s4), ""]];
+    if (res && res.id) {
+      steps = [[t(TX.a1), res.id + " · " + hh], [t(TX.a2) + ": " + t(TX.pri[res.priority] || TX.pri.normal), ""]];
+      if (res.mail_team) steps.push([t(TX.a3), ""]);
+      if (res.mail_client) steps.push([t(TX.a4), ""]);
+      steps.push([t(TX.s3) + ": " + LANGNAME[I], ""], [t(TX.s4), ""]);
+    }
     var html = esc(t(TX.done)) + '<ul class="dx-steps">' + steps.map(function (s, i) {
       return '<li style="animation-delay:' + (i * 0.45) + 's">' + CHECK + "<div>" + esc(s[0]) + (s[1] ? "<span>" + esc(s[1]) + "</span>" : "") + "</div></li>";
     }).join("") + '</ul><span class="ex">' + esc(t(TX.behind)) + "</span>";
-    addMsg("b", html); S.ctx = {}; setStep("done");
+    addMsg("b", html); S.ctx = {}; S.chat = []; setStep("done");
     opts([{ label: t(TX.restart), go: function () { reset(); } }]);
   }
-  function reset() { S.log = []; S.ctx = {}; logEl.innerHTML = ""; save(); start(); }
-  function start() { addMsg("b", esc(t(TX.hello))); menu(); }
+  function reset() { S.log = []; S.ctx = {}; S.chat = []; logEl.innerHTML = ""; save(); start(); }
+  function start() { addMsg("b", esc(t(AIMODE ? TX.hello_ai : TX.hello))); menu(); }
 
   function restore() {
     logEl.innerHTML = ""; S.log.forEach(renderMsg);
@@ -259,12 +340,13 @@
     if (!S.log.length) return start();
     if (st === "done") return opts([{ label: t(TX.restart), go: reset }]);
     if (st === "form" || st === "prop") return form(st === "prop");
-    menu();
+    menu(); syncInput();
   }
 
   function open() {
     S.open = true; save(); panel.hidden = false; fab.hidden = true; fab.setAttribute("aria-expanded", "true");
     if (!logEl.childNodes.length) restore();
+    syncInput();
     count("assistant-open");
     var b = act.querySelector("button,a,textarea,input"); if (b) b.focus();
   }
@@ -279,5 +361,7 @@
     document.querySelectorAll('a[href="#assistant"]').forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); open(); }); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
-  window.DasonAssistant = { open: open, close: close };
+  // usado pelo formulário da página inicial quando o servidor próprio está configurado
+  function submitLead(d, box) { return ensureSession(box).then(function (tok) { d.token = tok; return api("/api/lead", d); }).then(function (j) { if (!j.ok) throw new Error("lead"); return j; }); }
+  window.DasonAssistant = { open: open, close: close, enabled: AIMODE, submitLead: submitLead };
 })();
