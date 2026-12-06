@@ -305,8 +305,7 @@
     if (S.chat && S.chat.length) d.message += "\n\nConversa com o assistente de IA:\n" + S.chat.slice(-10).map(function (m) { return (m.role === "user" ? "Visitante: " : "Assistente: ") + m.content; }).join("\n").slice(0, 2500);
     if (AIMODE) {
       d.page = location.pathname;
-      ensureSession().then(function (tok) { d.token = tok; return api("/api/lead", d); })
-        .then(function (j) { if (!j.ok) throw 0; done(j); })
+      submitLead(d).then(function (j) { done(j.id ? j : null); })
         .catch(function () { sb.disabled = false; er.textContent = t(TX.f_fail); er.hidden = false; });
       return;
     }
@@ -362,6 +361,22 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
   // usado pelo formulário da página inicial quando o servidor próprio está configurado
-  function submitLead(d, box) { return ensureSession(box).then(function (tok) { d.token = tok; return api("/api/lead", d); }).then(function (j) { if (!j.ok) throw new Error("lead"); return j; }); }
+  // envio pelo servidor próprio; se ele falhar, ou se o e-mail para a equipe não sair, o pedido também vai pelo Formspree (nenhum pedido se perde)
+  function fsPost(d) {
+    var x = {}; for (var k in d) if (k !== "token") x[k] = d[k];
+    if (!x._subject) x._subject = "DASON | Pedido: " + x.name;
+    return fetch(EP, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(x) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { if (j && (j.ok === false || j.error)) throw 0; return { ok: true }; });
+  }
+  function submitLead(d, box) {
+    return ensureSession(box).then(function (tok) { d.token = tok; return api("/api/lead", d); })
+      .then(function (j) {
+        if (!j.ok) throw new Error("lead");
+        if (!j.mail_team) { var c = {}; for (var k in d) c[k] = d[k]; c.message = (d.message || "") + "\n\nID no CRM: " + j.id; fsPost(c).catch(function () {}); }
+        return j;
+      })
+      .catch(function () { return fsPost(d); });
+  }
   window.DasonAssistant = { open: open, close: close, enabled: AIMODE, submitLead: submitLead };
 })();
