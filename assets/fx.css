@@ -1,5 +1,5 @@
 /* DASON FX: estética tecnológica e interações. Elementos flutuantes compensam o zoom do <html>. */
-.fx-pal-b,.fx-ig{zoom:1.25}@media (min-width:1100px){.fx-pal-b,.fx-ig{zoom:1.4925}}
+.fx-pal-b,.fx-ig{zoom:1.25}@media (min-width:1100px){.fx-pal-b,.fx-ig{zoom:1.1765}}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:fxvout .28s ease both}
 ::view-transition-new(root){animation:fxvin .42s cubic-bezier(.2,.8,.2,1) both}
@@ -214,7 +214,8 @@ html.fx .fx-rv.fx-in{opacity:1;transform:none}
 .lab-kpi path{fill:none;stroke:#EDEDEE;stroke-width:1.6;stroke-dasharray:140;stroke-dashoffset:140;animation:labline 1.4s ease forwards;animation-delay:calc(var(--i) * .15s + .3s)}
 @keyframes labline{to{stroke-dashoffset:0}}
 .lab-kpi small{display:block;font-size:12px;line-height:1.4;color:var(--mid,#A4A4AB)}
-.lab-want{all:unset;cursor:pointer;margin-top:18px;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid rgba(237,237,238,.35);font:600 12px var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#EDEDEE;transition:background .2s,color .2s,border-color .2s}
+.lab-cta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}.lab-prop{all:unset;cursor:pointer;font:500 12px var(--f-mono,monospace);letter-spacing:.06em;color:#A4A4AB;text-decoration:underline;text-underline-offset:4px}.lab-prop:hover,.lab-prop:focus-visible{color:#EDEDEE}
+.lab-want{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid rgba(237,237,238,.35);font:600 12px var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#EDEDEE;transition:background .2s,color .2s,border-color .2s}
 .lab-want:hover,.lab-want:focus-visible{background:#EDEDEE;color:#09090A;border-color:#EDEDEE}
 .lab-ts:empty{display:none}.lab-ts{margin-top:10px}
 .lab-head{margin-bottom:22px}

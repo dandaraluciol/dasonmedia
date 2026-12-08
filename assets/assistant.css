@@ -1,5 +1,5 @@
-/* Assistente DASON v2. O site aplica zoom no <html> (.8, ou .67 a partir de 1100px); os elementos flutuantes compensam para ficar no tamanho real. */
-.dx-fab,.dx-panel,.dx-nudge{zoom:1.25}@media (min-width:1100px){.dx-panel{zoom:1.4925}.dx-fab,.dx-nudge{zoom:1.2}}
+/* Assistente DASON v2. O site aplica zoom no <html> (.8, ou .85 a partir de 1100px); os elementos flutuantes compensam para ficar no tamanho real. */
+.dx-fab,.dx-panel,.dx-nudge{zoom:1.25}@media (min-width:1100px){.dx-panel{zoom:1.1765}.dx-fab,.dx-nudge{zoom:.946}}
 .dx{--dx-bg:rgba(14,14,17,.92);--dx-line:rgba(237,237,238,.10);--dx-line2:rgba(237,237,238,.18);--dx-txt:#EDEDEE;--dx-mid:#A4A4AB;--dx-dim:#7C7C84;font-family:Inter,"Helvetica Neue",Arial,sans-serif}
 /* botão flutuante */
 .dx-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:900;display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:1px solid var(--dx-line2);border-radius:999px;background:rgba(14,14,17,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--dx-txt);cursor:pointer;font:600 13.5px/1 Inter,sans-serif;letter-spacing:.01em;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.02) inset;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}

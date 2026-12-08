@@ -20,6 +20,8 @@
     short: ["Write a little more so the AI has context.", "Escreva um pouco mais para a IA ter contexto.", "Escribe un poco más para que la IA tenga contexto."],
     busy: ["The AI is under high demand right now. The example above shows what it does, and the assistant can explain it for your case.", "A IA está com alta demanda agora. O exemplo mostra o que ela faz, e o assistente pode explicar para o seu caso.", "La IA tiene mucha demanda ahora. El ejemplo muestra lo que hace y el asistente puede explicarlo para tu caso."],
     want: ["I want this in my business", "Quero isso no meu negócio", "Lo quiero en mi negocio"],
+    prop: ["Request a proposal with this example", "Pedir proposta com este exemplo", "Pedir propuesta con este ejemplo"],
+    pmsg: ["I tried the %s demo on your site with: \"%t\". I'd like something like this in my business.", "Testei a demonstração de %s no site com: \"%t\". Quero algo assim no meu negócio.", "Probé la demostración de %s en la web con: \"%t\". Quiero algo así en mi negocio."],
     ask: ["I just tried the %s demo on your site. How would this work in my business?", "Acabei de testar a demonstração de %s no site. Como isso funcionaria no meu negócio?", "Acabo de probar la demostración de %s en la web. ¿Cómo funcionaría en mi negocio?"],
     replay: ["Replay", "Rodar de novo", "Repetir"]
   };
@@ -204,7 +206,7 @@
     card.innerHTML = tabs + '<div class="lab-grid"><div class="lab-in"><p class="lab-k"><i></i>' + e(t(UI.input)) + ' · <span class="lab-tn"></span></p><p class="lab-desc"></p>' +
       '<textarea rows="4" maxlength="700"></textarea><div class="lab-ex"></div><button type="button" class="lab-run"><span>' + e(t(UI.run)) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="lab-err" role="alert" hidden></p><div class="lab-ts"></div>' +
       '<p class="lab-note">' + e(t(UI.note)) + '</p></div><div class="lab-out" aria-live="polite"><div class="lab-bar"><span class="lab-badge"></span><span class="lab-k2">' + e(t(UI.output)) + '</span></div><ol class="lab-pipe"></ol><div class="lab-res"></div>' +
-      '<button type="button" class="lab-want">' + e(t(UI.want)) + " →</button></div></div>";
+      '<div class="lab-cta"><button type="button" class="lab-want">' + e(t(UI.want)) + ' →</button><button type="button" class="lab-prop">' + e(t(UI.prop)) + "</button></div></div></div>";
     box.appendChild(card);
     var ta = card.querySelector("textarea"), run = card.querySelector(".lab-run"), pipe = card.querySelector(".lab-pipe"), res = card.querySelector(".lab-res"), badge = card.querySelector(".lab-badge"), err = card.querySelector(".lab-err");
     var cur = tasks[0], busy = false, seen = false;
@@ -250,6 +252,7 @@
         done = true;
         if (!j || !j.ok || !j.data) throw new Error((j && j.reason) || "x");
         if (D) D.count("lab-run-" + cur);
+        try { document.dispatchEvent(new CustomEvent("dason-lab-run")); } catch (x) {}
         show(j.data, true, false);
       }).catch(function () {
         done = true; steps("done"); show(T[cur].out[I], false, false);
@@ -261,6 +264,19 @@
     card.querySelector(".lab-want").addEventListener("click", function () {
       var q = t(UI.ask).replace("%s", t(T[cur].name));
       if (window.DASON) window.DASON.ask(q); else location.href = "index.html#contact";
+    });
+    var NEED = { triage: "AI agent", plan: "AI agent", lead: "CRM", site: "Website", seo: "Content", content: "Design", video: "Video", kpi: "System" };
+    card.querySelector(".lab-prop").addEventListener("click", function () {
+      var msg = t(UI.pmsg).replace("%s", t(T[cur].name)).replace("%t", ta.value.trim().slice(0, 400));
+      var f = document.getElementById("fMsg"), n = document.getElementById("fNeed");
+      if (f && n) {
+        n.value = NEED[cur] || ""; f.value = msg; var m = document.getElementById("fMore"); if (m) m.open = true;
+        var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+        setTimeout(function () { var x = document.getElementById("fName"); if (x) x.focus({ preventScroll: true }); }, RM ? 0 : 600);
+      } else {
+        try { localStorage.setItem("dason-diag", JSON.stringify({ need: NEED[cur] || "", msg: msg })); } catch (x) {}
+        location.href = "index.html#contact";
+      }
     });
     card.querySelectorAll(".lab-tabs button").forEach(function (b) {
       b.addEventListener("click", function () {

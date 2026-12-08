@@ -166,6 +166,7 @@
     ["index.html", ["Home", "Início", "Inicio"], "home"],
     ["index.html#lab", ["DASON Lab: try the AI", "Laboratório DASON: teste a IA", "Laboratorio DASON: prueba la IA"], "lab"],
     ["diagnostic.html", ["Free diagnostic", "Diagnóstico gratuito", "Diagnóstico gratuito"], "go"],
+    ["about.html", ["About DASON", "Sobre a DASON", "Sobre DASON"], "go"],
     ["website-design.html", ["Websites", "Sites", "Webs"], "svc"],
     ["landing-pages-online-stores.html", ["Landing pages and online stores", "Landing pages e lojas virtuais", "Páginas de captación y tiendas online"], "svc"],
     ["seo-geo-local-visibility.html", ["SEO, GEO and content", "SEO, GEO e conteúdo", "SEO, GEO y contenido"], "svc"],
@@ -222,14 +223,7 @@
     if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); pal.hidden ? popen() : pclose(); }
     else if (e.key === "Escape" && !pal.hidden) pclose();
   });
-  var nav = document.querySelector("header nav.top");
-  if (nav) {
-    var kb = document.createElement("button"); kb.type = "button"; kb.className = "fx-kbtn";
-    kb.setAttribute("aria-label", t(PT.btn));
-    kb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><kbd>' + (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl") + " K</kbd>";
-    kb.addEventListener("click", popen);
-    nav.insertBefore(kb, nav.firstChild);
-  }
+  // (09/12/2026) sem botão no cabeçalho: a busca fica só no atalho Ctrl/⌘ K
 
   // ---------------------------------------------------------------- 7. status real dos sistemas (rodapé)
   (function () {
@@ -245,7 +239,7 @@
 
   // ---------------------------------------------------------------- 8. Instagram: convite discreto
   (function () {
-    if (LEGAL) return;
+    if (LEGAL || PAGE === "diagnostic") return;
     var KEY = "dason-ig", until = +(store(KEY) || 0);
     if (until > Date.now()) return;
     var IG = {
@@ -264,7 +258,7 @@
     function hide(days) { box.classList.add("fx-out"); setTimeout(function () { box.hidden = true; box.classList.remove("fx-out"); }, 350); store(KEY, String(Date.now() + days * 864e5)); }
     function show() {
       if (shown || !armed) return;
-      if (overlayOpen || (window.DASON && window.DASON.isOpen()) || document.querySelector(".dx-nudge:not([hidden])")) { setTimeout(show, 6000); return; }
+      if (overlayOpen || (window.DASON && window.DASON.isOpen()) || document.querySelector(".dx-nudge:not([hidden])") || formBusy()) { setTimeout(show, 6000); return; }
       shown = true; box.hidden = false;
       if (window.DASON) window.DASON.count("instagram-invite-shown");
     }
@@ -272,9 +266,16 @@
     box.querySelector(".fx-ig-no").addEventListener("click", function () { hide(14); });
     box.querySelector(".fx-ig-go").addEventListener("click", function () { if (window.DASON) window.DASON.count("instagram-invite-click"); hide(60); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) hide(14); });
-    setTimeout(function () { armed = true; }, 30000);
-    function onS() { var h = doc.scrollHeight - window.innerHeight; if (h > 0 && window.scrollY / h > .55 && armed) { window.removeEventListener("scroll", onS); show(); } }
+    // (09/12/2026) só depois de interesse real: usou o Laboratório, ou 75 s na página com boa parte lida
+    function formBusy() {
+      var c = document.getElementById("contact"), a = document.activeElement;
+      if (a && a.closest && a.closest("form, .dx-panel")) return true;
+      if (!c) return false; var r = c.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0;
+    }
+    var read = false;
+    function onS() { var h = doc.scrollHeight - window.innerHeight; if (h > 0 && window.scrollY / h > .5) { read = true; window.removeEventListener("scroll", onS); if (armed) show(); } }
     window.addEventListener("scroll", onS, { passive: true });
-    setTimeout(function () { armed = true; show(); }, 55000);
+    document.addEventListener("dason-lab-run", function () { setTimeout(function () { armed = true; show(); }, 8000); });
+    setTimeout(function () { armed = true; if (read) show(); }, 75000);
   })();
 })();
