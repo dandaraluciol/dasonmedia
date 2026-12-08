@@ -98,6 +98,8 @@
   var S = { msgs: [], open: false, tok: "", tokExp: 0, nudged: false, leads: 0, ctxShown: false };
   try { var raw = sessionStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.msgs) S = Object.assign(S, o); } } catch (e) {}
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  // uma pergunta que ficou sem resposta (página recarregada no meio) não deve reaparecer
+  while (S.msgs.length && S.msgs[S.msgs.length - 1].role === "user") S.msgs.pop();
 
   // ---------------------------------------------------------------- núcleo: sessão, API, pedidos
   var tsLoading = null;
@@ -138,7 +140,9 @@
     if (S.tok && S.tokExp > Date.now()) return Promise.resolve(S.tok);
     if (!CFG.api || !CFG.sitekey) return Promise.reject(new Error("noapi"));
     if (sessP) return sessP;
-    sessP = turnstile(box).then(function (tk) { return api("/api/session", { turnstile: tk }); }).then(function (j) {
+    var tsP = turnstile(box);
+    var timeout = new Promise(function (res, rej) { setTimeout(function () { rej(new Error("ts-timeout")); }, 15000); });
+    sessP = Promise.race([tsP, timeout]).then(function (tk) { return api("/api/session", { turnstile: tk }); }).then(function (j) {
       sessP = null;
       if (!j.token) throw new Error("session");
       S.tok = j.token; S.tokExp = Date.now() + 110 * 60 * 1000; save(); return S.tok;
