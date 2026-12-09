@@ -1,5 +1,5 @@
-/* DASON FX: camada interativa do site. Rede neural de fundo, brilho que segue o cursor, títulos que se decodificam,
-   progresso de leitura, botões magnéticos, simulação ao vivo no topo da home, paleta de comandos (Ctrl/⌘ K),
+/* DASON FX: camada interativa do site. Rede neural de fundo, brilho que segue o cursor, entrada suave das seções,
+   progresso de leitura, simulação ao vivo no topo da home, paleta de comandos (Ctrl/⌘ K),
    status real dos sistemas e convite discreto para o Instagram. Respeita "reduzir movimento". Textos em EN, PT, ES. */
 (function () {
   "use strict";
@@ -78,61 +78,47 @@
     if (header) header.classList.toggle("fx-solid", window.scrollY > 8);
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // links para seções (#contato etc.) param abaixo do cabeçalho fixo, em qualquer largura de tela
+  function hdrH() { if (header) doc.style.setProperty("--hdr", Math.round(header.getBoundingClientRect().height) + "px"); }
+  hdrH(); window.addEventListener("resize", hdrH);
+  if (window.ResizeObserver && header) new ResizeObserver(hdrH).observe(header);
 
-  // ---------------------------------------------------------------- 3. brilho que segue o cursor e inclinação
-  var SPOT = ".cells>*,.why>div,a.sol,.band,.panel,.flow,.grid>div,a.card,.story,section.cta,.lab-card,.lab-out,details";
+  // ---------------------------------------------------------------- 3. brilho suave que segue o cursor (só mouse; não move nada)
+  var SPOT = ".cells>*,.why>div,a.sol,.band,.panel,.flow,.grid>div,a.card,.story,section.cta,.lab-card,.lab-out,.ab-list>div";
   if (FINE) {
     document.querySelectorAll(SPOT).forEach(function (el) { el.classList.add("fx-spot"); });
     document.addEventListener("pointermove", function (e) {
       var el = e.target.closest && e.target.closest(".fx-spot"); if (!el) return;
-      var r = el.getBoundingClientRect();
+      var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
       el.style.setProperty("--x", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
       el.style.setProperty("--y", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
     }, { passive: true });
-    if (!RM) document.querySelectorAll("a.card,.cells>li,.cells>div").forEach(function (el) {
-      el.classList.add("fx-tilt");
-      el.addEventListener("pointermove", function (e) { var r = el.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = "perspective(700px) rotateX(" + (-y * 4).toFixed(2) + "deg) rotateY(" + (x * 5).toFixed(2) + "deg) translateY(-2px)"; });
-      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
-    });
-    // botões magnéticos
-    if (!RM) document.querySelectorAll("a.btn,button.btn").forEach(function (b) {
-      b.classList.add("fx-mag");
-      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + (((e.clientX - r.left) / r.width - .5) * 6).toFixed(1) + "px," + (((e.clientY - r.top) / r.height - .5) * 6).toFixed(1) + "px)"; });
-      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
-    });
   }
 
-  // ---------------------------------------------------------------- 4. títulos que se decodificam e entrada suave
-  var GLY = "01<>/_#*+=:;ABCDEFGHJKLMNPRSTUVXZ";
-  function decode(el) {
-    if (el.dataset.fxd) return; el.dataset.fxd = "1";
-    var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    while (w.nextNode()) { var n = w.currentNode; if (n.nodeValue.trim() && !n.parentElement.closest("[hidden]")) nodes.push({ n: n, v: n.nodeValue }); }
-    var total = nodes.reduce(function (s, x) { return s + x.v.length; }, 0); if (!total || total > 140) return;
-    var start = performance.now(), dur = Math.min(900, 300 + total * 12);
-    el.classList.add("fx-decoding");
-    (function step(now) {
-      var k = Math.min(1, (now - start) / dur), shown = Math.floor(k * total), idx = 0;
-      nodes.forEach(function (x) {
-        var out = "";
-        for (var i = 0; i < x.v.length; i++, idx++) { var ch = x.v[i]; out += (idx < shown || ch === " " || ch === "\n") ? ch : GLY[(Math.random() * GLY.length) | 0]; }
-        x.n.nodeValue = out;
-      });
-      if (k < 1) requestAnimationFrame(step); else { nodes.forEach(function (x) { x.n.nodeValue = x.v; }); el.classList.remove("fx-decoding"); }
-    })(start);
-  }
-  if ("IntersectionObserver" in window && !RM) {
+  // ---------------------------------------------------------------- 4. entrada suave das seções (09/12/2026)
+  // Regras para nunca esconder nem deslocar conteúdo por engano:
+  // - só anima o que está ABAIXO da tela no carregamento (o que já está visível nunca some);
+  // - o texto nunca é alterado (sem efeitos de letras embaralhadas);
+  // - se o observador falhar, tudo aparece sozinho em 2,5 s, e sempre antes de imprimir.
+  (function () {
+    var els = [].slice.call(document.querySelectorAll("main .rv, main .wrap > .grid, main .wrap > details, main .wrap > section.cta, main .wrap > .story, main .wrap > .lab, main .wrap > .ab-list, main .wrap > .ab-dl"));
+    function showAll() { els.forEach(function (el) { el.classList.add("fx-in"); }); }
+    if (RM || !("IntersectionObserver" in window)) { showAll(); return; }
+    var vh = window.innerHeight, pending = [];
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * .92) el.classList.add("fx-in"); else { el.classList.add("fx-rv"); pending.push(el); }
+    });
+    if (!pending.length) return;
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target; io.unobserve(el);
-        if (el.classList.contains("fx-rv")) el.classList.add("fx-in");
-        if (/^H[12]$/.test(el.tagName)) decode(el);
-      });
-    }, { rootMargin: "0px 0px -6% 0px" });
-    document.querySelectorAll("main h1, main h2").forEach(function (h) { io.observe(h); });
-    if (PAGE !== "index") document.querySelectorAll("main .wrap > .grid, main .wrap > details, main .wrap > section.cta, main .wrap > .story, main .wrap > .lab, main .wrap > h2").forEach(function (el) { el.classList.add("fx-rv"); io.observe(el); });
-  }
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("fx-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    pending.forEach(function (el) { io.observe(el); });
+    var safety = function () { setTimeout(showAll, 2500); };
+    if (document.readyState === "complete") safety(); else window.addEventListener("load", safety);
+    window.addEventListener("beforeprint", showAll);
+    window.addEventListener("hashchange", showAll);
+  })();
 
   // ---------------------------------------------------------------- 5. simulação ao vivo no topo da home
   (function () {
@@ -158,7 +144,7 @@
     }
     function loop() { if (visible && !document.hidden) tick(); else timer = setTimeout(loop, 800); }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(flow);
-    if (!RM) timer = setTimeout(loop, 900); else { SC[0].slice(0, 3).forEach(function (ev) { var p = document.createElement("p"); p.textContent = t(ev[1]); logEl.appendChild(p); }); }
+    if (!RM) tick(); else { SC[0].slice(0, 3).forEach(function (ev) { var p = document.createElement("p"); p.textContent = t(ev[1]); logEl.appendChild(p); }); }
   })();
 
   // ---------------------------------------------------------------- 6. paleta de comandos (Ctrl/⌘ K)
