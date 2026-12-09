@@ -214,3 +214,9 @@ html.fx .fx-rv.fx-in{opacity:1;transform:none}
 .lab-head{margin-bottom:1.375rem}
 .lab-head p{max-width:40em}
 @media (prefers-reduced-motion:reduce){.lab-card::before,.lab-wire i,.lab-pipe li.run i{animation:none}.lab-fade>*,.lab-node,.lab-post,.lab-timeline span,.lab-kpi{animation:none;opacity:1}.lab-kpi path{animation:none;stroke-dashoffset:0}.lab-score .val{animation:none}}
+/* prazo de referência nas páginas de serviço (09/12/2026) */
+.svc-time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0.25rem 1.375rem;align-items:baseline;margin:1.75rem 0 0;padding:1.125rem 1.375rem;border:1px solid var(--line,#26262B);border-left:0.125rem solid var(--text,#EDEDEE);background:rgba(19,19,21,.6)}
+.svc-time>span{grid-row:1/3;font:500 0.75rem var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--dim,#8A8A92)}
+.svc-time b{font:700 1.05rem var(--f-display,Montserrat,sans-serif);color:var(--text,#EDEDEE)}
+.svc-time p{margin:0;font-size:.92rem;color:var(--mid,#A4A4AB)}
+@media (max-width:560px){.svc-time{grid-template-columns:minmax(0,1fr)}.svc-time>span{grid-row:auto}}
