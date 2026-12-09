@@ -267,6 +267,7 @@
     });
     var NEED = { triage: "AI agent", plan: "AI agent", lead: "CRM", site: "Website", seo: "Content", content: "Design", video: "Video", kpi: "System" };
     card.querySelector(".lab-prop").addEventListener("click", function () {
+      if (window.DASON) window.DASON.count("lab-to-proposal-" + cur);
       var msg = t(UI.pmsg).replace("%s", t(T[cur].name)).replace("%t", ta.value.trim().slice(0, 400));
       var f = document.getElementById("fMsg"), n = document.getElementById("fNeed");
       if (f && n) {

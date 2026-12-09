@@ -131,7 +131,7 @@ details p{margin:0.625rem 0 0}
   function upd(){var st=S[idx],n=document.getElementById("dxn");var ok=st.kind==="one"?!!ans[st.id]:true;n.disabled=!ok;n.setAttribute("aria-disabled",String(!ok));document.getElementById("dxh").style.visibility=ok?"hidden":"visible";}
   function focusTop(){var l=root.querySelector("legend");if(l)l.focus();}
   function find(st,id){for(var i=0;i<st.o.length;i++)if(st.o[i].id===id)return st.o[i];}
-  function results(){
+  function results(){try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"diagnostic-completed",title:"diagnostic-completed",event:true})}catch(e){}
     var score={},why={};
     function add(m,w,label){m.forEach(function(s){score[s]=(score[s]||0)+w;(why[s]=why[s]||[]);if(label&&why[s].indexOf(label)<0)why[s].push(label);});}
     S.forEach(function(st){

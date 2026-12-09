@@ -188,7 +188,7 @@ button.btn{font-family:var(--f-mono)}
     var DA=window.DasonAssistant;
     (DA&&DA.enabled?DA.submitLead(Object.assign({source:"form",page:location.pathname},d),$("fTs")):fetch(EP,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"DASON proposal request: "+d.name},d))})
       .then(function(r){if(!r.ok)throw 0;return r.json();}))
-      .then(function(j){if(j&&(j.ok===false||j.error))throw 0;var i=li();f.hidden=true;$("sentT").textContent=M.ok[i][0];$("sentP").textContent=M.ok[i][1];$("sent").hidden=false;$("sent").scrollIntoView({behavior:"smooth",block:"nearest"});})
+      .then(function(j){if(j&&(j.ok===false||j.error))throw 0;var i=li();try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"contact-form-sent",title:"contact-form-sent",event:true})}catch(e){}f.hidden=true;$("sentT").textContent=M.ok[i][0];$("sentP").textContent=M.ok[i][1];$("sent").hidden=false;$("sent").scrollIntoView({behavior:"smooth",block:"nearest"});})
       .catch(function(){sb.disabled=false;var x=$("fFail");x.textContent=M.fail[li()];x.hidden=false;});
   });
 })();
