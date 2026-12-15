@@ -184,10 +184,14 @@ function parse(text){
   return {reply:reply,agenda:i>=0?list:null};
 }
 
+var LOG={inicio:new Date().toISOString(),conversa:conv,chamadas:[]};
+window.dasonLog=LOG;
 function post(msg){
   var body=new URLSearchParams({conversa:conv});
   if(msg)body.set("mensagem",msg);
-  return fetch(HOOK,{method:"POST",body:body}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();});
+  var t0=performance.now(),enviadoEm=new Date().toISOString();
+  return fetch(HOOK,{method:"POST",body:body}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
+  .then(function(txt){LOG.chamadas.push({mensagem:msg||null,enviadoEm:enviadoEm,latenciaMs:Math.round(performance.now()-t0),resposta:txt});return txt;});
 }
 
 function renderAgenda(list){
@@ -252,7 +256,7 @@ function loadAgenda(){return post(null).then(function(raw){renderAgenda(parse(ra
 var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 function typeInto(text){
   var inp=$("inp");inp.value="";var i=0;
-  return new Promise(function(res){(function step(){if(i>=text.length)return res();inp.value+=text[i++];setTimeout(step,38+Math.random()*40);})();});
+  return new Promise(function(res){(function step(){if(i>=text.length)return res();inp.value+=text[i++];setTimeout(step,55);})();});
 }
 var SCRIPT=[
   qs.get("m1")||"Oi, tem horário amanhã para limpeza de pele?",
@@ -270,7 +274,7 @@ function runScript(){
   .then(function(){var v=$("inp").value;$("inp").value="";return send(v);})
   .then(function(){return wait(2000);}).then(function(){return typeInto(SCRIPT[2]);})
   .then(function(){var v=$("inp").value;$("inp").value="";return send(v);})
-  .then(function(){document.body.classList.add("fim");});
+  .then(function(){LOG.fim=new Date().toISOString();document.body.classList.add("fim");});
 }
 
 if(qs.has("painel")){document.body.classList.add("painel");}
