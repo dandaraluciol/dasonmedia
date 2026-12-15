@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://hook.eu1.make.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demonstração · Clínica Demo · DASON</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff) format('woff')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff) format('woff')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/fonts/jbmono-400.woff) format('woff')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(/fonts/jbmono-500.woff) format('woff')}
+@font-face{font-family:'Montserrat';font-weight:700 800;font-display:swap;src:url(/fonts/montserrat-700-800.woff) format('woff')}
+:root{--bg:#09090A;--panel:#131315;--panel2:#1B1B1E;--line:#27272B;--text:#EDEDEE;--mid:#A4A4AB;--dim:#6E6E75;--ok:#5BD69A;--warn:#E8C26B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:15px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 16px 40px}
+/* topo */
+.top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center}
+.seal{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--panel)}
+.seal b{color:var(--text);font-weight:500}
+.brand{display:flex;align-items:center;gap:8px;font:800 13px/1 Montserrat,sans-serif;letter-spacing:.12em;color:var(--mid)}
+.brand svg{width:18px;height:18px}
+/* área principal */
+.main{width:100%;max-width:520px;display:grid;grid-template-columns:1fr;gap:14px}
+.title{font:800 26px/1.1 Montserrat,sans-serif;letter-spacing:-.01em}
+.title small{display:block;font:500 12px/1.4 'JetBrains Mono',monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+/* celular */
+.phone{position:relative;width:100%;height:470px;border-radius:38px;background:#000;border:1px solid #2E2E33;box-shadow:0 0 0 6px #111113,0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:26px;border-radius:20px;background:#000;z-index:5}
+.status{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 13px/1 Inter,sans-serif;z-index:4}
+/* tela bloqueada */
+.lock{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#1d1d22 0%,#0b0b0d 60%);display:flex;flex-direction:column;align-items:center;padding-top:70px;transition:opacity .5s ease,transform .5s ease;z-index:3}
+.lock.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+.lock .date{font:500 15px/1 Inter;color:var(--mid)}
+.lock .big{font:300 76px/1 Inter;letter-spacing:-.02em;margin-top:6px;font-weight:400}
+.notif{margin-top:34px;width:86%;background:rgba(40,40,46,.85);border:1px solid #333339;border-radius:18px;padding:12px 14px;opacity:0;transform:translateY(-14px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.notif.show{opacity:1;transform:none}
+.notif .h{display:flex;justify-content:space-between;font:600 12px/1 Inter;color:var(--mid);margin-bottom:6px}
+.notif .h span:first-child{color:var(--text)}
+.notif p{font-size:14px}
+/* chat */
+.chat{position:absolute;inset:0;display:flex;flex-direction:column;background:#0E0E10}
+.chead{padding:50px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:#141417}
+.avatar{width:36px;height:36px;border-radius:50%;background:#26262B;display:grid;place-items:center;font:700 12px/1 Montserrat;color:var(--text)}
+.chead .n{font-weight:600;font-size:15px}
+.chead .s{font-size:12px;color:var(--ok)}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.msgs::-webkit-scrollbar{display:none}
+.b{max-width:82%;padding:8px 11px 6px;border-radius:14px;font-size:14.5px;line-height:1.38;position:relative;animation:pop .25s ease}
+.b .t{display:block;text-align:right;font:500 10.5px/1 'JetBrains Mono',monospace;color:var(--dim);margin-top:4px}
+.me{align-self:flex-end;background:#2D2D33;border-bottom-right-radius:4px}
+.me .t::after{content:" ✓✓";color:#7FB2FF}
+.bot{align-self:flex-start;background:#1C1C20;border:1px solid #29292E;border-bottom-left-radius:4px}
+.typing{align-self:flex-start;background:#1C1C20;border:1px solid #29292E;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mid);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.timer{align-self:center;font:500 11px/1 'JetBrains Mono',monospace;color:var(--mid);background:#17171A;border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.timer b{color:var(--ok);font-weight:500}
+.composer{display:flex;gap:8px;padding:10px 10px 22px;background:#141417;border-top:1px solid var(--line)}
+.composer input{flex:1;background:#1F1F23;border:1px solid #2C2C31;border-radius:20px;padding:10px 14px;color:var(--text);font:14.5px Inter;outline:none}
+.composer button{width:40px;height:40px;border-radius:50%;border:0;background:var(--text);color:var(--bg);font:700 16px/1 Inter;cursor:pointer}
+.composer button:disabled{opacity:.35}
+/* agenda */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px}
+.card h3{display:flex;justify-content:space-between;align-items:baseline;font:700 15px/1.2 Montserrat;margin-bottom:12px}
+.card h3 span{font:500 11px/1 'JetBrains Mono',monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel2);transition:all .4s ease;min-height:50px}
+.slot .h{font:500 15px/1 'JetBrains Mono',monospace}
+.slot .st{font:500 10.5px/1.25 'JetBrains Mono',monospace;color:var(--ok);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
+.slot.oc .st{color:var(--dim)}
+.slot.oc .h{color:var(--mid)}
+.slot.new{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 0 28px rgba(91,214,154,.25)}
+.slot.new .st{color:var(--ok)}
+.slot.flash{animation:flash 1.2s ease}
+.pedidos{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.ped{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mid);border-top:1px solid var(--line);padding-top:8px;animation:pop .3s ease}
+.ped b{font:500 10.5px/1 'JetBrains Mono',monospace;color:var(--warn);border:1px solid #4a3f24;border-radius:6px;padding:4px 6px;text-transform:uppercase;white-space:nowrap}
+.empty{font-size:13px;color:var(--dim)}
+/* painel da equipe */
+.panel{display:none}
+body.painel .panel{display:block}
+body.painel .phone,body.painel #agendaCard{display:none}
+body.painel .main{margin-top:22vh}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .v{font:800 34px/1 Montserrat}
+.kpi .l{font:500 11px/1.3 'JetBrains Mono',monospace;color:var(--mid);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.row .k{font:500 11px/1 'JetBrains Mono',monospace;color:var(--dim);text-transform:uppercase}
+.foot{font:500 11px/1.4 'JetBrains Mono',monospace;color:var(--dim);text-align:center;max-width:420px}
+.start{position:fixed;inset:0;background:rgba(9,9,10,.8);display:none;place-items:center;z-index:50;cursor:pointer}
+.start span{font:500 13px/1 'JetBrains Mono',monospace;border:1px solid var(--line);padding:14px 18px;border-radius:999px;background:var(--panel)}
+body.roteiro .start.on{display:grid}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes flash{0%{background:rgba(91,214,154,.35)}100%{background:var(--panel2)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top">
+    <div class="seal"><b>Demonstração</b> · empresa fictícia</div>
+    <div class="brand" aria-label="DASON"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="#EDEDEE" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg>DASON</div>
+  </div>
+
+  <div class="main">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="status"><span id="sbClock" class="mono">--:--</span><span class="mono">5G ▮▮▮</span></div>
+      <div class="chat">
+        <div class="chead"><div class="avatar">CD</div><div><div class="n">Clínica Demo</div><div class="s" id="cstatus">assistente virtual · online</div></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <form class="composer" id="form" autocomplete="off">
+          <input id="inp" placeholder="Mensagem" aria-label="Mensagem">
+          <button id="send" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+      <div class="lock hide" id="lock">
+        <div class="date" id="lockDate"></div>
+        <div class="big mono" id="lockClock">--:--</div>
+        <div class="notif" id="notif"><div class="h"><span>Clínica Demo</span><span>agora</span></div><p id="notifText"></p></div>
+      </div>
+    </div>
+
+    <div class="card" id="agendaCard">
+      <h3>Agenda da clínica <span id="agendaDay">carregando…</span></h3>
+      <div class="slots" id="slots"></div>
+      <div class="pedidos" id="pedidos"></div>
+    </div>
+
+    <div class="card panel" id="panel">
+      <h3>Painel da equipe <span id="panelTime"></span></h3>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kBook">0</div><div class="l">agendamentos novos pela IA</div></div>
+        <div class="kpi"><div class="v" id="kPed">0</div><div class="l">pedidos para a equipe</div></div>
+      </div>
+      <div id="panelList"></div>
+    </div>
+  </div>
+  <p class="foot">Empresa, pessoas e conversa fictícias. Agente de IA e agenda funcionando de verdade.</p>
+</div>
+<div class="start" id="start"><span>▶ iniciar demonstração</span></div>
+
+<script>
+(function(){
+"use strict";
+var HOOK="https://hook.eu1.make.com/alainqtynzbfqnpeuf72nmyo63xur48n";
+var TZ="America/Sao_Paulo";
+var qs=new URLSearchParams(location.search);
+var conv="demo-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+var busy=false, agenda=[], prevStatus={}, shownDay=null;
+var $=function(id){return document.getElementById(id)};
+var msgs=$("msgs");
+
+function nowParts(){
+  var d=new Date();
+  var f=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+  var w=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(d);
+  var iso=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+  return {hm:f,long:w,iso:iso};
+}
+function tick(){var p=nowParts();$("sbClock").textContent=p.hm;$("lockClock").textContent=p.hm;$("lockDate").textContent=p.long;$("panelTime").textContent=p.hm;}
+tick();setInterval(tick,1000);
+
+function addDays(iso,n){var d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function fmtDay(iso,dia){var p=iso.split("-");return (dia||"")+", "+p[2]+"/"+p[1];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+
+function parse(text){
+  var i=text.indexOf("<<<AGENDA>>>");
+  var reply=i>=0?text.slice(0,i).trim():text.trim();
+  var rows=i>=0?text.slice(i+12).trim().split("\n"):[];
+  var list=[];
+  rows.forEach(function(r){if(!r)return;var c=r.split("|");if(c.length<6)return;
+    list.push({key:c[0],tipo:c[1],data:c[2],hora:c[3],dia:c[4],status:c[5],cliente:c[6]||"",servico:c[7]||"",detalhe:c.slice(8).join("|")});});
+  return {reply:reply,agenda:i>=0?list:null};
+}
+
+function post(msg){
+  var body=new URLSearchParams({conversa:conv});
+  if(msg)body.set("mensagem",msg);
+  return fetch(HOOK,{method:"POST",body:body}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();});
+}
+
+function renderAgenda(list){
+  if(!list)return;
+  var changed={};
+  list.forEach(function(x){if(x.tipo==="horario"){if(prevStatus[x.key]&&prevStatus[x.key]!==x.status)changed[x.key]=1;prevStatus[x.key]=x.status;}});
+  agenda=list;
+  var hs=list.filter(function(x){return x.tipo==="horario"});
+  var tomorrow=addDays(nowParts().iso,1);
+  var booked=hs.filter(function(x){return x.detalhe==="Marcado pelo agente de IA"});
+  var day=qs.get("dia")||(booked.length?booked[booked.length-1].data:null)||shownDay||tomorrow;
+  if(!hs.some(function(x){return x.data===day})){var fut=hs.filter(function(x){return x.data>=nowParts().iso});day=fut.length?fut[0].data:day;}
+  shownDay=day;
+  var dayRows=hs.filter(function(x){return x.data===day});
+  $("agendaDay").textContent=dayRows.length?fmtDay(day,dayRows[0].dia):day;
+  $("slots").innerHTML=dayRows.map(function(x){
+    var ai=x.detalhe==="Marcado pelo agente de IA"&&x.status==="ocupado";
+    var cls="slot"+(x.status!=="livre"?" oc":"")+(ai?" new":"")+(changed[x.key]?" flash":"");
+    var st=x.status==="livre"?"livre":(ai?"marcado pela IA":"ocupado");
+    return '<div class="'+cls+'"><div class="h">'+esc(x.hora)+'</div><div class="st">'+st+'</div></div>';
+  }).join("");
+  var peds=list.filter(function(x){return x.tipo==="orcamento"||x.tipo==="duvida"});
+  $("pedidos").innerHTML=peds.map(function(p){
+    return '<div class="ped"><b>'+(p.tipo==="orcamento"?"orçamento":"dúvida")+'</b><span>'+esc(p.detalhe||p.servico)+'</span></div>';}).join("");
+  renderPanel(booked,peds);
+}
+function renderPanel(booked,peds){
+  $("kBook").textContent=booked.length;$("kPed").textContent=peds.length;
+  var rows=booked.map(function(b){return '<div class="row"><span>'+esc(b.cliente||"Cliente")+' · '+esc(b.servico)+'</span><span class="mono">'+esc(fmtDay(b.data,b.dia))+' '+esc(b.hora)+'</span></div>'});
+  rows=rows.concat(peds.map(function(p){return '<div class="row"><span>'+esc(p.detalhe||p.servico)+'</span><span class="k">'+(p.tipo==="orcamento"?"orçamento":"dúvida")+'</span></div>'}));
+  $("panelList").innerHTML=rows.join("")||'<p class="empty">Nada novo.</p>';
+}
+
+function bubble(text,who){
+  var b=document.createElement("div");b.className="b "+who;
+  b.innerHTML=esc(text).replace(/\n/g,"<br>")+'<span class="t">'+nowParts().hm+'</span>';
+  msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight;return b;
+}
+function typingOn(){var t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;$("cstatus").textContent="digitando…";return t;}
+
+function send(text){
+  if(busy||!text)return Promise.resolve();
+  busy=true;$("send").disabled=true;
+  bubble(text,"me");
+  var t=typingOn();var t0=performance.now();
+  return post(text).then(function(raw){
+    var secs=(performance.now()-t0)/1000;
+    var r=parse(raw);t.remove();$("cstatus").textContent="assistente virtual · online";
+    bubble(r.reply||"(sem resposta)","bot");
+    var tm=document.createElement("div");tm.className="timer";tm.innerHTML="resposta em <b>"+secs.toFixed(1).replace(".",",")+" s</b>";
+    msgs.appendChild(tm);msgs.scrollTop=msgs.scrollHeight;
+    renderAgenda(r.agenda);
+  }).catch(function(e){t.remove();$("cstatus").textContent="assistente virtual · online";bubble("Falha de conexão com o agente ("+e.message+").","bot");})
+  .then(function(){busy=false;$("send").disabled=false;});
+}
+
+$("form").addEventListener("submit",function(e){e.preventDefault();var v=$("inp").value.trim();$("inp").value="";send(v);});
+
+function loadAgenda(){return post(null).then(function(raw){renderAgenda(parse(raw).agenda)}).catch(function(){$("agendaDay").textContent="agenda indisponível"});}
+
+/* modo roteiro: digita e envia as mensagens sozinho, com a IA respondendo de verdade */
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function typeInto(text){
+  var inp=$("inp");inp.value="";var i=0;
+  return new Promise(function(res){(function step(){if(i>=text.length)return res();inp.value+=text[i++];setTimeout(step,38+Math.random()*40);})();});
+}
+var SCRIPT=[
+  qs.get("m1")||"Oi, tem horário amanhã para limpeza de pele?",
+  qs.get("m2")||"Pode ser às 10h. Meu nome é Mariana.",
+  qs.get("m3")||"E quanto custa a limpeza de pele?"
+];
+function runScript(){
+  $("start").classList.remove("on");
+  var lock=$("lock");lock.classList.remove("hide");
+  $("notifText").textContent=SCRIPT[0];
+  return wait(900).then(function(){$("notif").classList.add("show");return wait(2200);})
+  .then(function(){lock.classList.add("hide");return wait(600);})
+  .then(function(){return send(SCRIPT[0]);})
+  .then(function(){return wait(1800);}).then(function(){return typeInto(SCRIPT[1]);})
+  .then(function(){var v=$("inp").value;$("inp").value="";return send(v);})
+  .then(function(){return wait(2000);}).then(function(){return typeInto(SCRIPT[2]);})
+  .then(function(){var v=$("inp").value;$("inp").value="";return send(v);})
+  .then(function(){document.body.classList.add("fim");});
+}
+
+if(qs.has("painel")){document.body.classList.add("painel");}
+loadAgenda();
+if(qs.has("roteiro")){
+  document.body.classList.add("roteiro");
+  $("lock").classList.remove("hide");
+  if(qs.has("auto"))setTimeout(runScript,1500);
+  else{$("start").classList.add("on");$("start").addEventListener("click",runScript,{once:true});}
+}
+window.dasonDemo={send:send,runScript:runScript,loadAgenda:loadAgenda};
+})();
+</script>
+</body>
+</html>
