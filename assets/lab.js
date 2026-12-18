@@ -1,4 +1,4 @@
-/* Laboratório DASON: demonstrações práticas com IA real (Cloudflare Workers AI) e automação animada.
+/* Laboratório DASON (visual editorial e sem contador animado desde 18/12/2026): demonstrações práticas com IA real (Cloudflare Workers AI) e automação animada.
    Cada bloco <div class="lab" data-lab="home|triage|lead|plan|site|seo|content|video|kpi"> vira um laboratório.
    Mostra primeiro um exemplo pronto (identificado como exemplo); o visitante pode rodar o próprio caso com a IA. */
 (function () {
@@ -199,7 +199,7 @@
 
   // ---------------------------------------------------------------- montagem
   function build(box) {
-    var key = box.getAttribute("data-lab"), tasks = key === "home" ? HOME : [key];
+    var key = box.getAttribute("data-lab"), tasks = key === "home" ? HOME : key.split(",");
     if (!T[tasks[0]]) return;
     var card = document.createElement("div"); card.className = "lab-card";
     var tabs = tasks.length > 1 ? '<div class="lab-tabs" role="tablist">' + tasks.map(function (k, i) { return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-k="' + k + '"><span>0' + (i + 1) + "</span>" + e(t(TAB[k])) + "</button>"; }).join("") + "</div>" : "";
@@ -230,7 +230,7 @@
         steps("done");
         res.innerHTML = R[cur](data); res.classList.remove("lab-fade"); void res.offsetWidth; res.classList.add("lab-fade");
         var rp = res.querySelector(".lab-replay"); if (rp) rp.addEventListener("click", function () { res.classList.remove("lab-fade"); void res.offsetWidth; res.classList.add("lab-fade"); });
-        var num = res.querySelector(".lab-num"); if (num && !RM) { var to = +num.dataset.to, st = performance.now(); (function f(n) { var k = Math.min(1, (n - st) / 900); num.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(st); }
+        var num = null; if (num && !RM) { var to = +num.dataset.to, st = performance.now(); (function f(n) { var k = Math.min(1, (n - st) / 900); num.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(st); }
       };
       if (animate && !RM) { fake(draw); } else draw();
     }
@@ -263,21 +263,14 @@
     ta.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") go(); });
     card.querySelector(".lab-want").addEventListener("click", function () {
       var q = t(UI.ask).replace("%s", t(T[cur].name));
-      if (window.DASON) window.DASON.ask(q); else location.href = "index.html#contact";
+      if (window.DASON) window.DASON.ask(q); else location.href = "diagnostic.html";
     });
-    var NEED = { triage: "AI agent", plan: "AI agent", lead: "CRM", site: "Website", seo: "Content", content: "Design", video: "Video", kpi: "System" };
+    var NEED = { triage: "Operação", plan: "Operação", lead: "Vendas", site: "Presença", seo: "Presença", content: "Presença", video: "Presença", kpi: "Operação" };
     card.querySelector(".lab-prop").addEventListener("click", function () {
       if (window.DASON) window.DASON.count("lab-to-proposal-" + cur);
       var msg = t(UI.pmsg).replace("%s", t(T[cur].name)).replace("%t", ta.value.trim().slice(0, 400));
-      var f = document.getElementById("fMsg"), n = document.getElementById("fNeed");
-      if (f && n) {
-        n.value = NEED[cur] || ""; f.value = msg; var m = document.getElementById("fMore"); if (m) m.open = true;
-        var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
-        setTimeout(function () { var x = document.getElementById("fName"); if (x) x.focus({ preventScroll: true }); }, RM ? 0 : 600);
-      } else {
-        try { localStorage.setItem("dason-diag", JSON.stringify({ need: NEED[cur] || "", msg: msg })); } catch (x) {}
-        location.href = "index.html#contact";
-      }
+      try { localStorage.setItem("dason-diag", JSON.stringify({ need: NEED[cur] || "", msg: msg })); } catch (x) {}
+      location.href = "diagnostic.html";
     });
     card.querySelectorAll(".lab-tabs button").forEach(function (b) {
       b.addEventListener("click", function () {

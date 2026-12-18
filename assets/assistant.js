@@ -1,4 +1,4 @@
-/* Assistente DASON v2: atendimento por IA (Cloudflare Workers AI), com respostas em tempo real.
+/* Assistente DASON v3 (visual editorial, 18/12/2026; sem contagem de visitas e sem sugestão proativa): atendimento por IA (Cloudflare Workers AI), com respostas em tempo real.
    Também expõe window.DASON (sessão, API, pedidos) para o laboratório e a paleta de comandos. Textos em EN, PT, ES. */
 (function () {
   "use strict";
@@ -11,22 +11,19 @@
   var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function t(a) { return a[I]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function count(p) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, title: p, event: true }); } catch (e) {} }
+  function count() {}
 
   var PAGE = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
   var SVC = {
-    "website-design": ["Websites", "Sites", "Webs"],
-    "landing-pages-online-stores": ["Landing pages and online stores", "Landing pages e lojas virtuais", "Páginas de captación y tiendas online"],
-    "seo-geo-local-visibility": ["SEO, GEO and Google Business Profile", "SEO, GEO e Perfil no Google", "SEO, GEO y Perfil de Google"],
-    "brand-content-design": ["Brand and content", "Marca e conteúdo", "Marca y contenido"],
-    "video-editing-production": ["Video editing", "Edição de vídeos", "Edición de vídeo"],
-    "ai-customer-service": ["AI customer service", "Atendimento com IA", "Atención con IA"],
-    "crm-sales-management": ["CRM and sales copilot", "CRM e copiloto comercial", "CRM y copiloto comercial"],
-    "ai-agents-automation": ["Automation and AI agents", "Automação e agentes de IA", "Automatización y agentes de IA"],
-    "custom-software": ["Custom systems and dashboards", "Sistemas sob medida e painéis", "Sistemas a medida y paneles"]
+    "website-design": ["Websites, landing pages and online stores", "Sites, landing pages e lojas virtuais", "Sitios web, landing pages y tiendas online"],
+    "seo-geo-local-visibility": ["SEO, GEO and Google Business Profile", "SEO, GEO e Perfil da Empresa no Google", "SEO, GEO y Perfil de Empresa en Google"],
+    "crm-sales-management": ["CRMs", "CRMs", "CRMs"],
+    "sales-copilot": ["Sales copilot", "Copiloto comercial", "Copiloto comercial"],
+    "ai-agents-automation": ["Automations and AI agents", "Automações e agentes de IA", "Automatizaciones y agentes de IA"],
+    "custom-software": ["Systems and dashboards", "Sistemas e painéis", "Sistemas y paneles"]
   };
-  var NEED = { "website-design": "Website", "landing-pages-online-stores": "Website", "seo-geo-local-visibility": "Content", "brand-content-design": "Design", "video-editing-production": "Video", "ai-customer-service": "AI agent", "crm-sales-management": "CRM", "ai-agents-automation": "AI agent", "custom-software": "System" };
-  var FILES = Object.keys(SVC).concat(["index", "diagnostic", "payments", "contracting", "refunds", "privacy", "ai-use", "cookies", "terms", "legal"]);
+  var NEED = { "website-design": "Presença", "seo-geo-local-visibility": "Presença", "crm-sales-management": "Vendas", "sales-copilot": "Vendas", "ai-agents-automation": "Operação", "custom-software": "Operação" };
+  var FILES = Object.keys(SVC).concat(["index", "solutions", "how-we-work", "about", "diagnostic", "payments", "contracting", "changes", "refunds", "privacy", "ai-use", "cookies", "terms", "legal", "legal-notice", "intellectual-property"]);
 
   var TX = {
     name: ["DASON Assistant", "Assistente DASON", "Asistente DASON"],
@@ -45,13 +42,13 @@
     priv: ["Responsible AI", "IA responsável", "IA responsable"],
     lead: ["Send to the DASON team", "Enviar para a equipe DASON", "Enviar al equipo de DASON"],
     talk: ["Talk to the team", "Falar com a equipe", "Hablar con el equipo"],
-    busy: ["I'm handling a lot of conversations right now and couldn't answer this one. Leave your contact and the DASON team will reply in writing within 24 hours on business days.",
-      "Estou com muitas conversas agora e não consegui responder esta. Deixe seu contato e a equipe da DASON responde por escrito em até 24 horas, em dias úteis.",
-      "Estoy atendiendo muchas conversaciones ahora y no pude responder esta. Deja tu contacto y el equipo de DASON responde por escrito en un plazo de 24 horas, en días hábiles."],
+    busy: ["I'm handling a lot of conversations right now and couldn't answer this one. Leave your contact and the DASON team will reply in writing by email.",
+      "Estou com muitas conversas agora e não consegui responder esta. Deixe seu contato e a equipe da DASON responde por escrito, por e-mail.",
+      "Estoy atendiendo muchas conversaciones ahora y no pude responder esta. Deja tu contacto y el equipo de DASON responde por escrito, por email."],
     limit: ["We've covered a lot. To go further, the team can continue with you directly.", "Já conversamos bastante. Para avançar, a equipe pode continuar com você diretamente.", "Ya hemos hablado bastante. Para avanzar, el equipo puede seguir contigo directamente."],
-    f_intro: ["I'll send this conversation to the team. They reply in writing within 24 hours on business days. Sending a request starts no service and costs nothing.",
-      "Vou enviar esta conversa para a equipe. Ela responde por escrito em até 24 horas, em dias úteis. Enviar o pedido não inicia nenhum serviço e não tem custo.",
-      "Enviaré esta conversación al equipo. Responde por escrito en un plazo de 24 horas, en días hábiles. Enviar la solicitud no inicia ningún servicio y no tiene coste."],
+    f_intro: ["I'll send this conversation to the team, who will reply in writing by email. Sending a request starts no service and costs nothing.",
+      "Vou enviar esta conversa para a equipe, que responde por escrito, por e-mail. Enviar o pedido não inicia nenhum serviço e não tem custo.",
+      "Enviaré esta conversación al equipo, que responde por escrito, por email. Enviar la solicitud no inicia ningún servicio y no tiene coste."],
     f_name: ["Name", "Nome", "Nombre"], f_email: ["Email", "E-mail", "Email"], f_co: ["Company (optional)", "Empresa (opcional)", "Empresa (opcional)"],
     f_ck: ["I have read the <a href=\"privacy.html\">Privacy Policy</a> and agree that DASON uses these details and this conversation to answer my request.",
       "Li a <a href=\"privacy.html\">Política de Privacidade</a> e concordo que a DASON use estes dados e esta conversa para responder ao meu pedido.",
@@ -65,7 +62,7 @@
     s_brief: ["Summary written by AI for the team", "Resumo escrito por IA para a equipe", "Resumen escrito por IA para el equipo"],
     s_team: ["Team notified", "Equipe avisada", "Equipo avisado"],
     s_mail: ["Confirmation sent to your email", "Confirmação enviada para o seu e-mail", "Confirmación enviada a tu email"],
-    s_next: ["Written reply within 24 hours on business days", "Resposta por escrito em até 24 horas, em dias úteis", "Respuesta por escrito en 24 horas, en días hábiles"],
+    s_next: ["Written reply by email", "Resposta por escrito, por e-mail", "Respuesta por escrito, por email"],
     behind: ["Everything you just saw (conversation, CRM record, prioritisation and emails) is the same kind of system DASON builds for clients.", "Tudo o que você acabou de ver (conversa, registro no CRM, priorização e e-mails) é o mesmo tipo de sistema que a DASON constrói para clientes.", "Todo lo que acabas de ver (conversación, registro en el CRM, priorización y emails) es el mismo tipo de sistema que DASON construye para clientes."],
     pri: { "alta": ["high", "alta", "alta"], "média": ["medium", "média", "media"], "normal": ["normal", "normal", "normal"] },
     verify: ["Quick security check", "Verificação rápida de segurança", "Verificación rápida de seguridad"],
@@ -82,10 +79,10 @@
       ["What else does this connect with?", "Com o que mais isso se conecta?", "¿Con qué más se conecta esto?"]],
     other: [["Which DASON solution fits my business?", "Qual solução da DASON combina com o meu negócio?", "¿Qué solución de DASON encaja con mi negocio?"],
       ["How do payment and contract work?", "Como funcionam pagamento e contrato?", "¿Cómo funcionan el pago y el contrato?"],
-      ["Do you work with companies abroad?", "Vocês atendem empresas de outros países?", "¿Trabajáis con empresas de otros países?"]]
+      ["Do you work with companies in Portugal?", "Vocês atendem empresas em Portugal?", "¿Trabajáis con empresas en Portugal?"]]
   };
 
-  var LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 H48 A50,50 0 0 1 48,100 H0 Z M24,24 V76 H46 A26,26 0 0 0 46,24 Z" fill="currentColor" fill-rule="evenodd"/><rect x="34" y="38" width="16" height="24" fill="#6E6E75"/></svg>';
+  var LOGO = '<span class="dx-mono" aria-hidden="true"><i>D</i>.</span>';
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="none" stroke="currentColor" opacity=".35"/><path d="M4.5 8.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   var ICON = {
     send: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -210,10 +207,10 @@
   // ---------------------------------------------------------------- interface
   var root = document.createElement("div"); root.className = "dx";
   root.innerHTML =
-    '<button type="button" class="dx-fab" aria-haspopup="dialog" aria-expanded="false" aria-label="' + esc(t(TX.fab)) + '"><span class="dx-orb" aria-hidden="true"><i></i></span><span class="dx-fl">' + esc(t(TX.fab)) + '</span><span class="dx-fs">' + esc(t(TX.fab_s)) + "</span></button>" +
+    '<button type="button" class="dx-fab" aria-haspopup="dialog" aria-expanded="false" aria-label="' + esc(t(TX.fab)) + '">' + LOGO + '<span class="dx-fl">' + esc(t(TX.fab)) + '</span><span class="dx-fs">' + esc(t(TX.fab_s)) + "</span></button>" +
     '<div class="dx-nudge" hidden><button type="button" class="dx-nx" aria-label="' + esc(t(TX.close)) + '">' + ICON.x + '</button><button type="button" class="dx-nt"></button></div>' +
     '<section class="dx-panel" role="dialog" aria-modal="false" aria-label="' + esc(t(TX.name)) + '" hidden>' +
-    '<header class="dx-head"><span class="dx-av">' + LOGO + '<i class="dx-ring" aria-hidden="true"></i></span><div class="dx-ti"><b>' + esc(t(TX.name)) + '</b><small><i class="dx-live" aria-hidden="true"></i>' + esc(t(TX.status)) + "</small></div>" +
+    '<header class="dx-head"><span class="dx-av">' + LOGO + '</span><div class="dx-ti"><b>' + esc(t(TX.name)) + '</b><small><i class="dx-live" aria-hidden="true"></i>' + esc(t(TX.status)) + "</small></div>" +
     '<button type="button" class="dx-ib dx-team" title="' + esc(t(TX.talk)) + '" aria-label="' + esc(t(TX.talk)) + '">' + ICON.team + "</button>" +
     '<button type="button" class="dx-ib dx-reset" title="' + esc(t(TX.reset)) + '" aria-label="' + esc(t(TX.reset)) + '">' + ICON.reset + "</button>" +
     '<button type="button" class="dx-ib dx-x" aria-label="' + esc(t(TX.close)) + '">' + ICON.x + "</button></header>" +
@@ -355,7 +352,7 @@
       if (g("website")) return;
       er.hidden = true;
       var b = f.querySelector("button"); b.disabled = true; b.classList.add("dx-load");
-      var d = { name: g("name"), email: g("email"), company: g("company"), need: NEED[PAGE] || "Diagnosis", lang: lang, reply_language: lang, source: "assistant",
+      var d = { name: g("name"), email: g("email"), company: g("company"), need: NEED[PAGE] || "Ainda não sei", lang: lang, reply_language: lang, source: "assistant",
         page: location.pathname, website: "", consent: "Privacy Policy read and accepted, " + new Date().toISOString(),
         message: "Conversa com o Assistente DASON (" + location.pathname + "):\n" + (transcript() || "-"),
         _subject: "DASON | Pedido pelo assistente: " + g("name") };
@@ -422,7 +419,7 @@
   function hideNudge() { nudge.hidden = true; root.classList.remove("dx-nudging"); }
   nudge.querySelector(".dx-nx").addEventListener("click", function () { hideNudge(); S.nudged = true; save(); });
   nudge.querySelector(".dx-nt").addEventListener("click", function () { hideNudge(); open(); });
-  if (!S.nudged && !S.msgs.length) {
+  if (false) {
     setTimeout(function () {
       if (!panel.hidden || S.nudged || document.hidden || (window.DASONFX && window.DASONFX.overlay())) return;
       nudge.querySelector(".dx-nt").textContent = SVC[PAGE] ? t(TX.nudge_svc).replace("%s", svcName()) : t(TX.nudge_home);
