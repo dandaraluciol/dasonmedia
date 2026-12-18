@@ -24,7 +24,11 @@
   var KEY = "dason-market";
   function market() { try { return localStorage.getItem(KEY) === "pt" ? "pt" : "br"; } catch (e) { return "br"; } }
   function applyMarket(m) {
-    $$("[data-br]").forEach(function (el) { el.textContent = el.getAttribute("data-" + m); });
+    $$("[data-br]").forEach(function (el) {
+      var nv = el.getAttribute("data-" + m);
+      if (el.textContent !== nv && !RM && el.getBoundingClientRect().height) { el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); }
+      el.textContent = nv;
+    });
     $$(".mkt button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-m") === m)); });
   }
   if ($(".mkt")) {
@@ -47,6 +51,47 @@
       else if (timer) { clearInterval(timer); timer = null; }
     }, { threshold: .4 });
     io.observe(fig);
+  }
+
+
+  // ---------------------------------------------------------------- movimento: revelação ao rolar, título por palavras, progresso de leitura
+  if (!RM && "IntersectionObserver" in window) {
+    d.documentElement.classList.add("js-m");
+    // título por palavras (mantém o texto e o <em>)
+    function split(node, st) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/), f = d.createDocumentFragment();
+          parts.forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { f.appendChild(d.createTextNode(t)); return; }
+            var w = d.createElement("span"), i = d.createElement("span"); w.className = "w"; i.textContent = t;
+            i.style.setProperty("--d", (st.i++ * 0.06).toFixed(2) + "s"); w.appendChild(i); f.appendChild(w);
+          });
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) split(n, st);
+      });
+    }
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    $$(".hero h1, .page-hero h1, .sec-h h2").forEach(function (h) { split(h, { i: 0 }); io2.observe(h); });
+    var groups = [".sec", ".sec-h .tag, .sec-h p, .sec-h .lead", ".doors .door", ".front", ".packs .pack", ".steps li", ".rows .row", ".fig", ".hero .lead, .hero .actions, .page-hero .lead, .page-hero .actions, .crumb", ".sztable", ".ft-in, .final .wrap"];
+    groups.forEach(function (sel, gi) {
+      $$(sel).forEach(function (el, k) {
+        if (gi !== 0) { el.classList.add("rv"); el.style.setProperty("--d", Math.min(k % 4, 3) * 0.09 + "s"); }
+        io2.observe(el);
+      });
+    });
+    // progresso de leitura no cabeçalho
+    var hd = $(".hd");
+    if (hd) {
+      var bar = d.createElement("i"); bar.className = "prog"; bar.setAttribute("aria-hidden", "true"); hd.appendChild(bar);
+      var tk = false;
+      function upd() { var h = d.documentElement; var m = h.scrollHeight - h.clientHeight; bar.style.transform = "scaleX(" + (m > 0 ? Math.min(1, window.scrollY / m) : 0) + ")"; tk = false; }
+      window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+      upd();
+    }
   }
 
   // ---------------------------------------------------------------- formulário de diagnóstico
