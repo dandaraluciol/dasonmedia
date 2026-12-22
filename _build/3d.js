@@ -27,9 +27,9 @@ class World {
     this.pivot = new Group(); this.s.add(this.pivot); this.yaw = 0; this.pit = 0; this.ty = 0; this.tp = 0; this.slow = 0; this.cnt = 0; this.on = false; this.q = new Quaternion(); this.q2 = new Quaternion(); this.right = V(1, 0, 0); this.up = V(0, 1, 0);
   }
   view(pos, at, lens, W, H) { this.pos = pos; this.at = at; this.asp = W / H; this.cam.aspect = this.asp; this.cam.fov = MathUtils.radToDeg(2 * Math.atan(18 / lens / this.asp * Z)); this.cam.position.copy(pos); this.cam.lookAt(at); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld(); this.right.set(1, 0, 0).applyQuaternion(this.cam.quaternion); }
-  size() { const w = this.host.clientWidth; if (!w) return; const k = w + "|" + this.dpr; if (k === this.key) return; this.key = k; this.r.setPixelRatio(this.dpr); this.r.setSize(Math.round(w * Z), Math.round(w * Z / this.asp), false); }
+  size() { const w = this.host.clientWidth; if (!w || !this.asp) return; const k = w + "|" + this.dpr + "|" + this.asp; if (k === this.key) return; this.key = k; this.r.setPixelRatio(this.dpr); this.r.setSize(Math.round(w * Z), Math.round(w * Z / this.asp), false); }
   tilt(dt, k) { this.yaw = damp(this.yaw, this.ty, k, dt); this.pit = damp(this.pit, this.tp, k, dt); this.q.setFromAxisAngle(this.right, this.pit); this.q2.setFromAxisAngle(this.up, this.yaw); this.pivot.quaternion.copy(this.q).multiply(this.q2); }
-  perf(dt) { if (dt > .2) return; this.cnt++; if (this.cnt > 12) this.slow = this.slow * .92 + dt * .08; if (this.cnt > 50 && this.slow > .024 && this.dpr > .9) { this.dpr = Math.max(.85, this.dpr * .75); this.cnt = 0; this.slow = 0; } }
+  perf(dt) { if (dt > .12) return; this.cnt++; if (this.cnt > 12) this.slow = this.slow * .92 + dt * .08; if (this.cnt > 90 && this.slow > .03 && this.dpr > 1) { this.dpr = Math.max(1, this.dpr * .8); this.cnt = 0; this.slow = 0; } }
   mesh(g, m, p, l) { const o = new Mesh(g, m); if (l) o.position.copy(l); p.add(o); return o; }
   plate(w, h, r, d, m, p, x, y, z, bev) { const g = new ExtrudeGeometry(rr(w - bev * 2, h - bev * 2, Math.max(.001, r - bev)), { depth: d - bev * 2, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 14 }); g.translate(0, 0, -(d - bev * 2) / 2); return this.mesh(g, m, p, V(x, y, z)); }
   screen(n, w, h, r, p, x, y, z, em) { const g = new ShapeGeometry(rr(w, h, r), 14), a = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < a.count; i++) u.setXY(i, a.getX(i) / w + .5, a.getY(i) / h + .5); const m = new MeshStandardMaterial({ color: 0x010101, roughness: .12, metalness: 0, envMapIntensity: .4, emissive: new Color(em, em, em), emissiveMap: this.tex[n] }); return this.mesh(g, m, p, V(x, y, z)); }
@@ -77,28 +77,34 @@ function needs(w) {
   w.show = i => {
     const n = N[i]; w.view(B(...n.v[0]), B(...n.v[1]), n.v[2], 980, 843); const at = B(...n.v[1]); w.pivot.position.copy(at);
     if (!built[i]) { const o = w.grp(w.pivot, at.clone().negate()), r = w.grp(o, 0, 0, -6); built[i] = { o, r, c: n.f(w, r) }; }
-    built.forEach((b, k) => b && (b.o.visible = k === i)); C = built[i].c.filter(c => c && c.getPoint); pulses.forEach((b, k) => { b.visible = !RM && k < C.length; built[i].r.add(b); }); cur = i; w.yaw = RM ? 0 : -.62; w.pit = RM ? 0 : .12;
+    built.forEach((b, k) => b && (b.o.visible = k === i)); C = built[i].c.filter(c => c && c.getPoint); pulses.forEach((b, k) => { b.visible = !RM && k < C.length; built[i].r.add(b); }); cur = i; w.cnt = 0; w.slow = 0; w.yaw = RM ? 0 : -.62; w.pit = RM ? 0 : .12;
   };
   return (dt, now) => { C.forEach((c, k) => c.getPoint((now * .3 + k * .23) % 1, pulses[k].position)); };
 }
 // ---------- laço único: posição do cursor relativa ao objeto, amortecida pelo tempo real
 function start(o) {
-  const base = o.base + "t/", ld = new TextureLoader(), tex = {}, need = o.kind === "h" ? L.map(a => a[0]) : [], get = (w, n) => tex[n] ? 0 : new Promise((ok, no) => { tex[n] = ld.load(base + n + ".webp", t => { t.colorSpace = SRGBColorSpace; t.anisotropy = Math.min(8, w.r.capabilities.getMaxAnisotropy()); w.r.initTexture(t); ok(); }, undefined, no); });
+  const base = o.base + "t/", ld = new TextureLoader(), tex = {}, need = o.kind === "h" ? L.map(a => a[0]) : [], prom = {}, get = (w, n) => prom[n] || (prom[n] = new Promise((ok, no) => { const go = k => ld.load(base + n + ".webp", t => { t.colorSpace = SRGBColorSpace; t.anisotropy = Math.min(8, w.r.capabilities.getMaxAnisotropy()); tex[n] = t; w.r.initTexture(t); ok(); }, undefined, () => k ? setTimeout(() => go(k - 1), 700) : (prom[n] = 0, no())); go(2); }));
   const w = new World(o.host, tex), st = { p: 0, layer: 0, hx: .5, hy: .5 }; let step, vis = false, raf = 0, last = 0, mx = 0, my = 0, seen = false, tk = 0, dead = false;
-  const api = { state: st, world: w, vis(v) { vis = v; go(); }, dirty() { go(); }, async show(i) { const k = ++tk; await Promise.all(N[i].t.map(n => get(w, n))); if (k !== tk) return; w.show(i); o.host.classList.add("gl-on"); w.r.domElement.style.opacity = 1; go(); }, hide() { w.r.domElement.style.opacity = 0; } };
+  const api = { state: st, world: w, vis(v) { vis = v; go(); }, dirty() { go(); }, async show(i) { // a troca só acontece com a nova cena pronta e desenhada; se algo falhar, a imagem fixa continua visível
+      const k = ++tk; try { await Promise.all(N[i].t.map(n => get(w, n))); } catch (e) { if (k === tk) off(); return; }
+      if (k !== tk || dead) return; const c = w.r.domElement; if (o.host.classList.contains("gl-on")) { c.style.opacity = 0; await new Promise(f => setTimeout(f, 150)); if (k !== tk || dead) return; }
+      w.show(i); paint(); c.style.opacity = 1; go(); } };
   addEventListener("pointermove", e => { if (e.pointerType === "touch" && !o.host.contains(e.target)) return; const b = o.host.getBoundingClientRect(); mx = clamp((e.clientX - b.left - b.width / 2) / (innerWidth * .5), -1, 1); my = clamp((e.clientY - b.top - b.height / 2) / (innerHeight * .5), -1, 1); seen = true; if (e.pointerType === "touch") api.t = performance.now(); go(); }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { mx = my = 0; });
-  w.r.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); dead = true; o.host.classList.remove("gl-on"); });
+  w.r.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); dead = true; off(); });
+  w.r.domElement.addEventListener("webglcontextrestored", () => { dead = false; w.key = 0; if (step) { paint(); go(); } });
+  function off() { o.host.classList.remove("gl-on"); }
+  function paint() { w.size(); if (!w.key) return; w.tilt(.016, 7.5); step(.016, performance.now() / 1000, st); w.r.render(w.s, w.cam); if (o.after) o.after(st); o.host.classList.add("gl-on"); }
   function frame(now) {
-    raf = 0; if (!vis || dead || document.hidden) { last = 0; return; } const dt = last ? Math.min((now - last) / 1000, .1) : .016; if (last) w.perf((now - last) / 1000); last = now; now /= 1000;
+    raf = 0; if (!vis || dead || !w.asp || document.hidden) { last = 0; return; } const dt = last ? Math.min((now - last) / 1000, .1) : .016; if (last) w.perf((now - last) / 1000); last = now; now /= 1000;
     let x = mx, y = my; if (!FINE && !(api.t && performance.now() - api.t < 1200)) { const b = o.host.getBoundingClientRect(); x = Math.sin(now * .55) * .75; y = clamp((b.top + b.height / 2 - innerHeight / 2) / innerHeight, -1, 1) * -.9 + Math.sin(now * .8) * .3; }
     if (RM) x = y = 0; else if (FINE) { x += Math.sin(now * .5) * .035; y += Math.sin(now * .72) * .05; }
-    w.ty = x * R(o.kind === "h" ? (x < 0 ? 13 : 17) : 17); w.tp = y * R(o.kind === "h" ? (y < 0 ? 11 : 6.5) : 11); w.size(); w.tilt(dt, 7.5); step(dt, now, st); w.r.render(w.s, w.cam); if (o.after) o.after(st); if (!RM) go();
+    w.ty = x * R(o.kind === "h" ? (x < 0 ? 13 : 17) : 17); w.tp = y * R(o.kind === "h" ? (y < 0 ? 11 : 6.5) : 11); w.size(); w.tilt(dt, 7.5); step(dt, now, st); w.r.render(w.s, w.cam); if (o.after) o.after(st); if (!o.host.classList.contains("gl-on")) o.host.classList.add("gl-on"); if (!RM) go();
   }
   function go() { if (!raf && vis && step && !dead) raf = requestAnimationFrame(frame); }
-  document.addEventListener("visibilitychange", go); if (window.ResizeObserver) new ResizeObserver(() => { w.key = 0; go(); }).observe(o.host);
+  document.addEventListener("visibilitychange", go); if (window.ResizeObserver) new ResizeObserver(() => { w.key = 0; if (step && !dead && o.host.classList.contains("gl-on")) paint(); go(); }).observe(o.host);
   o.host.appendChild(w.r.domElement);
-  if (o.kind === "h") Promise.all(need.map(n => get(w, n))).then(() => { step = hero(w); w.size(); w.r.compile(w.s, w.cam); vis = o.vis(); go(); requestAnimationFrame(() => requestAnimationFrame(() => o.host.classList.add("gl-on"))); }).catch(() => { });
+  if (o.kind === "h") Promise.all(need.map(n => get(w, n))).then(() => { step = hero(w); vis = o.vis(); paint(); go(); }).catch(() => { });
   else { step = needs(w); api.show(o.first).catch(() => { }); }
   return api;
 }

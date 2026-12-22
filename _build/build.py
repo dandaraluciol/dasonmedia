@@ -12,7 +12,7 @@ OUT = os.path.abspath(sys.argv[sys.argv.index("--preview" if PREVIEW else "--clo
 LIVE = False      # felicitapilates.com.br no ar? Em 22/12/2026 o domínio não tinha DNS: links para o site do cliente ficam ocultos.
 GA4 = "G-KV01H1KR00"          # ID de medição (G-XXXXXXX). Vazio = sem medição e sem aviso de cookies.
 TIKTOK = "https://www.tiktok.com/@dasontech"
-SITE = "https://dasontech.dev"; VER = datetime.date.today().strftime("%Y%m%d")+"a"
+SITE = "https://dasontech.dev"; VER = __import__("hashlib").md5(b"".join(open(os.path.join(HERE,x),"rb").read() for x in ("site.css","site.js","3d.js","assistant.css","assistant.js"))+b"G").hexdigest()[:10]  # muda sempre que o código muda: o navegador nunca mistura versões
 LP = ["", "en/", "es/"]; HL = ["pt-BR","en","es"]; e = html.escape
 def strip(s): return html.unescape(re.sub(r"<[^>]+>","",s))
 def u(i, p=""): return "/"+LP[i]+("" if p in ("","index") else p+("" if CLEAN else ".html"))

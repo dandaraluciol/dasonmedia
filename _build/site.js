@@ -119,7 +119,7 @@
       if (y < hero.offsetHeight - 40) dark = p > .62;
     }
     if (mn && mn.classList.contains("open")) dark = true;
-    if (hd) { hd.classList.toggle("on-dark", dark); var inH = (hero && !RM && y < hero.offsetHeight - vh * .9) || (PAGE === "contact" && innerWidth > 820), mo = mn && mn.classList.contains("open"); hd.classList.toggle("blend", !!inH && !mo && !(db && db.getAttribute("aria-expanded") === "true")); hd.classList.toggle("solid", y > 24 && !inH && !mo); }
+    if (hd) hd.classList.toggle("solid", y > 24);
     if (steps) { r = steps.getBoundingClientRect(); var q = clamp((vh * .62 - r.top) / r.height, 0, 1); if (RM) q = 1; steps.style.setProperty("--p", q.toFixed(3)); sli.forEach(function (l) { l.classList.toggle("on", RM || l.getBoundingClientRect().top < vh * .62); }); }
     if (fin && !RM) { r = fin.getBoundingClientRect(); fin.style.setProperty("--fp", clamp((vh - r.top) / vh, 0, 1).toFixed(3)); }
     if (!RM) mob.forEach(function (m) { r = m.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) m.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) / vh * -46).toFixed(1) + "px"); });
@@ -162,8 +162,8 @@
   function in3d(el, m, mk) {
     var api = null, v = false, asked = false, base = $("img", el).getAttribute("src").replace(/[^/]+$/, "");
     function ask() { if (asked) return; asked = true; load3d(function () { try { api = mk(base, function () { return v; }); api.vis(v); } catch (e) { flat(el); } }); }
-    new IntersectionObserver(function (es) { v = es[0].isIntersecting; if (api) api.vis(v); }).observe(el);
-    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); if (d.readyState === "complete") setTimeout(ask, 60); else W.addEventListener("load", function () { setTimeout(ask, 150); }); } }, { rootMargin: m }).observe(el);
+    new IntersectionObserver(function (es) { v = es[es.length - 1].isIntersecting; if (api) api.vis(v); }, { rootMargin: "120px 0px" }).observe(el);
+    new IntersectionObserver(function (es, o) { if (es.some(function (x) { return x.isIntersecting; })) { o.disconnect(); if (d.readyState === "complete") setTimeout(ask, 60); else W.addEventListener("load", function () { setTimeout(ask, 150); }); } }, { rootMargin: m }).observe(el);
   }
   function flat(el) { if (!FINE || RM) return; el.classList.add("flat"); W.addEventListener("pointermove", function (e) { var b = el.getBoundingClientRect(); el.style.setProperty("--ry", clamp((e.clientX - b.left - b.width / 2) / innerWidth * 2, -1, 1) * 13 + "deg"); el.style.setProperty("--rx", clamp((e.clientY - b.top - b.height / 2) / innerHeight * 2, -1, 1) * -10 + "deg"); }, { passive: true }); }
   if (scn) in3d(scn, "0px", function (base, vis) {
@@ -177,11 +177,20 @@
     lay.forEach(function (b, k) { var f = function () { layU = true; story(k); }; b.addEventListener("click", f); if (FINE) b.addEventListener("mouseenter", f); });
     if (!RM) setInterval(function () { if (!layU && !d.hidden && W.scrollY < innerHeight * .8) story((layN + 1) % 4); }, 3400);
   }
+  if (!RM) $$(".shot").forEach(function (s) {
+    var a = 0, b = 0, x = 0, y = 0, on = false, raf = 0, last = 0;
+    function set() { s.style.setProperty("--tx", x.toFixed(2)); s.style.setProperty("--ty", y.toFixed(2)); }
+    function fr(t) {
+      raf = 0; var dt = last ? Math.min((t - last) / 1000, .1) : .016, k = 1 - Math.exp(-7 * dt); last = t;
+      if (!FINE) { var q = s.getBoundingClientRect(); a = Math.sin(t / 1700) * .55; b = clamp((q.top + q.height / 2 - innerHeight / 2) / innerHeight * 2, -1, 1) * -.8; }
+      x += (a - x) * k; y += (b - y) * k; set();
+      if (on && (!FINE || Math.abs(a - x) + Math.abs(b - y) > .004)) go(); else last = 0;
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(fr); }
+    new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; if (on) go(); }).observe(s);
+    if (FINE) W.addEventListener("pointermove", function (e) { if (!on) return; var q = s.getBoundingClientRect(); a = clamp((e.clientX - q.left - q.width / 2) / (innerWidth * .5), -1, 1); b = clamp((e.clientY - q.top - q.height / 2) / (innerHeight * .5), -1, 1); go(); }, { passive: true });
+  });
   if (FINE && !RM) {
-    $$(".shot").forEach(function (s) {
-      s.addEventListener("pointermove", function (e) { var r = s.getBoundingClientRect(); s.style.setProperty("--tx", ((e.clientX - r.left) / r.width - .5) * 7 + "deg"); s.style.setProperty("--ty", ((e.clientY - r.top) / r.height - .5) * -5 + "deg"); });
-      s.addEventListener("pointerleave", function () { s.style.setProperty("--tx", "0deg"); s.style.setProperty("--ty", "0deg"); });
-    });
     $$(".btn.mag").forEach(function (b) {
       b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .13).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .22).toFixed(1) + "px)"; });
       b.addEventListener("pointerleave", function () { b.style.transform = ""; });
@@ -220,7 +229,7 @@
   var nt = $(".need-t"), stg = $$(".stage .seq");
   if (nt) tabs(nt, function (i, b) {
     stg.forEach(function (x, k) { x.classList.toggle("gone", x.classList.contains("cur-s") && k !== i); x.classList.toggle("cur-s", k === i); });
-    if (i !== needI) { needI = i; if (N3) { N3.hide(); setTimeout(function () { N3.show(i); }, 170); } }
+    if (i !== needI) { needI = i; if (N3) N3.show(i); }
     track("need_selected", { need: b.getAttribute("data-need") });
   });
   $$(".tabs").forEach(function (t) { var s = tabs(t, function (i, b) { var p = d.getElementById(b.getAttribute("aria-controls")); start(p); }); var m = /^#demo-(\w+)/.exec(location.hash); if (m) $$("button", t).forEach(function (b, i) { if (b.getAttribute("aria-controls") === "d-" + m[1]) s(i); }); });
