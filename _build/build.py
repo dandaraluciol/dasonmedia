@@ -33,16 +33,23 @@ def crumbs(i, tr):
     return f'<nav class="bc" aria-label="{U["bc"][i]}"><ol>{li}</ol></nav>'
 def bcld(i, tr, slug): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":k+1,"name":n,"item":SITE+u(i,slug if s is None else s)} for k,(n,s) in enumerate(tr)]}
 def faqld(q, i): return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a[i],"acceptedAnswer":{"@type":"Answer","text":b[i]}} for a,b in q]}
-ORG = {"@type":"Organization","@id":SITE+"/#org","name":"DASON","legalName":"DASON LTDA","url":SITE+"/","email":"contato@dasontech.dev","taxID":"61.076.954/0001-72","logo":{"@type":"ImageObject","url":SITE+"/icon-512.png","width":512,"height":512},"image":SITE+"/og-image.png","sameAs":["https://www.instagram.com/dasontech/"],"address":{"@type":"PostalAddress","addressCountry":"BR"},"areaServed":[{"@type":"Country","name":"Brazil"},{"@type":"Country","name":"Portugal"}],"knowsLanguage":["pt","en","es"]}
-def org(i): return dict(ORG, description=X.A["d"][i], slogan=U["pos"][i], contactPoint={"@type":"ContactPoint","contactType":"sales","email":"contato@dasontech.dev","availableLanguage":["Portuguese","English","Spanish"]})
+ORG = {"@type":"Organization","@id":SITE+"/#org","name":"DASON","alternateName":["DASON Tech","DASON Soluções Digitais"],"legalName":"DASON LTDA","url":SITE+"/","email":"contato@dasontech.dev","taxID":"61.076.954/0001-72","logo":{"@type":"ImageObject","url":SITE+"/icon-512.png","width":512,"height":512},"image":SITE+"/og-image.png","sameAs":["https://www.instagram.com/dasontech/",TIKTOK],"address":{"@type":"PostalAddress","addressCountry":"BR"},"areaServed":[{"@type":"Country","name":"Brazil"},{"@type":"Country","name":"Portugal"}],"knowsLanguage":["pt","en","es"]}
+def org(i): return dict(ORG, description=X.A["d"][i], disambiguatingDescription=X.A["dis"][i], slogan=U["pos"][i], knowsAbout=[v["n"][i] for v in SVC.values()], hasOfferCatalog={"@type":"OfferCatalog","name":U["sol"][i],"itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":v["n"][i],"url":SITE+u(i,s)}} for s,v in SVC.items()]}, contactPoint={"@type":"ContactPoint","contactType":"sales","email":"contato@dasontech.dev","availableLanguage":["Portuguese","English","Spanish"]})
+def offers(keys):
+    num = lambda s: int(re.sub(r"[^0-9]","",s)); o = []
+    for k in keys:
+        n,a,z,c,d = PRICE[k]
+        for v,cur,mon in ((a,"BRL",0),(z,"EUR",0)) if a else ((c,"BRL",1),(d,"EUR",1)):
+            o.append({"@type":"Offer","name":n[0],"priceCurrency":cur,"eligibleRegion":{"@type":"Country","name":"BR" if cur=="BRL" else "PT"},"priceSpecification":dict({"@type":"UnitPriceSpecification" if mon else "PriceSpecification","minPrice":num(v),"priceCurrency":cur}, **({"unitCode":"MON"} if mon else {}))})
+    return o
 def page(i, slug, title, desc, body, ld=None, dark=False, index=True, final=True, bar=True, cur=None, txt=None, home=False, ig=True):
-    url = SITE+u(i,slug); g = [org(i), {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"DASON","inLanguage":["pt-BR","en","es"],"publisher":{"@id":SITE+"/#org"}}] + (ld or [])
+    url = SITE+u(i,slug); g = [org(i), {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"DASON","alternateName":["DASON Tech","dasontech.dev"],"inLanguage":["pt-BR","en","es"],"publisher":{"@id":SITE+"/#org"}}] + (ld or [])
     alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE+u(k,slug)}">' for h,k in [("pt",0),("en",1),("es",2),("x-default",0)]) if index else ""
     og = f'{SITE}/og-image{["","-en","-es"][i]}.png'
     head = f'''<!doctype html>
 <html lang="{HL[i]}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}<link rel="canonical" href="{url}">{alt}
-<link rel="icon" href="/favicon.ico?v={VER}" sizes="48x48"><link rel="icon" type="image/png" href="/icon-192.png?v={VER}" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v={VER}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="{'#0A0A0B' if dark else '#FFFFFF'}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="{'#0A0A0B' if dark else '#FFFFFF'}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DASON"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{['pt_BR','en_US','es_ES'][i]}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(U['pos'][i])}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VER}"><link rel="stylesheet" href="/assets/assistant.css?v={VER}">
@@ -139,19 +146,20 @@ for i in range(3):
         body = ph(i,tr,v["h1"][i],"","gk",f'<div class="acts">{cta(i,"service-hero")}</div>'.replace('contact.html"',f'contact.html?s={s}"')) + f'''<section class="sec" data-th="l"><div class="wrap"><h2 class="vh">{S["what"][i]}</h2><p class="def rv">{v["d"][i]}</p><div class="two" style="margin-top:clamp(50px,7vw,110px)"><div class="rv"><h3 style="margin-bottom:16px">{S["when"][i]}</h3><ul class="ticks no">{"".join(f"<li>{x}</li>" for x in v["fit"][i])}</ul></div><div class="rv" style="--d:.1s"><h3 style="margin-bottom:16px">{S["incl"][i]}</h3><ul class="ticks">{"".join(f"<li>{x}</li>" for x in v["inc"][i])}</ul></div></div></div></section>
 <section class="sec g100 sdemo" data-th="l" aria-labelledby="sd-h" style="padding-block:clamp(60px,8vw,120px)"><div class="wrap"><h2 id="sd-h" class="ln" style="margin-bottom:36px">{S["see"][i]}</h2>{demo(v["demo"],i,False)}</div></section>{pr}
 <section class="sec" data-th="l"><div class="wrap faqg"><div><h2 class="ln">{H["fh"][i]}</h2><h3 style="margin:44px 0 6px;font-size:1.5rem">{S["rel"][i]}</h3>{"".join(f'<div><a class="lnk" data-svc="{r}" href="{u(i,r)}">{SVC[r]["n"][i]} {ARR}</a></div>' for r in v["rel"])}</div>{faq(v["faq"],i)}</div></section>'''
-        page(i,s,v["title"][i],v["desc"][i],body,[bcld(i,tr,s),{"@type":"Service","name":v["n"][i],"description":v["d"][i],"serviceType":v["n"][i],"url":SITE+u(i,s),"provider":{"@id":SITE+"/#org"},"areaServed":ORG["areaServed"]},faqld(v["faq"],i)],dark=True,txt=dtxt(i))
+        page(i,s,v["title"][i],v["desc"][i],body,[bcld(i,tr,s),{"@type":"Service","name":v["n"][i],"description":v["d"][i],"serviceType":v["n"][i],"url":SITE+u(i,s),"provider":{"@id":SITE+"/#org"},"areaServed":ORG["areaServed"],**({"offers":offers(v["price"])} if v["price"] else {})},faqld(v["faq"],i)],dark=True,txt=dtxt(i))
     # ---- projetos
     Q = X.P; tr = [hm,(U["proj"][i],None)]
     body = ph(i,tr,H["ph"][i],Q["lead"][i],"g100") + f'''<section class="sec" data-th="l" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">{project(i,True)}</div></section>
-<section class="sec g900" data-th="d" aria-labelledby="ig-h"><div class="wrap ba"><div><h2 id="ig-h" class="ln" style="font-size:clamp(2.1rem,3.900vw,3.900rem)">{Q["bh"][i]}</h2><p class="lead rv" style="margin-top:24px">{Q["bp"][i]}</p></div><div class="rv"><div class="cmp"><img src="/assets/cases/ig-before.webp" width="640" height="1304" alt="{Q["b1"][i]}" loading="lazy"><img class="af" src="/assets/cases/ig-after.webp" width="640" height="811" alt="{Q["b2"][i]}" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="{Q["sl"][i]}"><span class="hd2" aria-hidden="true">↔</span></div><div class="cmpl" style="color:var(--n300)"><span>{Q["b1"][i]}</span><span>{Q["b2"][i]}</span></div></div></div></section>'''
+<section class="sec g900" data-th="d" aria-labelledby="ig-h"><div class="wrap ba"><div><h2 id="ig-h" class="ln">{Q["bh"][i]}</h2><p class="lead rv" style="margin-top:24px">{Q["bp"][i]}</p><div class="chips cmpb" role="group" aria-label="{Q["sl"][i]}"><button type="button" class="chip" data-x="100" aria-pressed="false">{Q["b1"][i]}</button><button type="button" class="chip" data-x="0" aria-pressed="true">{Q["b2"][i]}</button></div><p class="cap">{Q["bc"][i]}</p></div><div class="rv"><div class="cmp" style="--x:0%"><img src="/assets/cases/ig-before.webp" width="961" height="1622" alt="{Q["a1"][i]}" loading="lazy"><img class="af" src="/assets/cases/ig-after.webp" width="961" height="1622" alt="{Q["a2"][i]}" loading="lazy"><input type="range" min="0" max="100" value="0" aria-label="{Q["sl"][i]}"><span class="hd2" aria-hidden="true">↔</span></div></div></div></section>'''
     page(i,"projects",Q["title"][i],Q["desc"][i],body,[bcld(i,tr,"projects"),{"@type":"CreativeWork","name":Q["n"],"creator":{"@id":SITE+"/#org"},"description":Q["f"][1][1][i],"image":SITE+"/assets/cases/fel-d1.webp"}])
     # ---- sobre
     Z = X.A; tr = [hm,(U["about"][i],None)]
     body = ph(i,tr,Z["h1"][i],"","") + f'''<section class="sec" data-th="l" style="padding-top:0"><div class="wrap"><p class="def rv">{Z["d"][i]}</p></div></section>
 <section class="sec gk" data-th="d" aria-labelledby="c-h"><div class="wrap"><h2 id="c-h" class="ln">{Z["ch"][i]}</h2>{tri(Z["c"],i)}</div></section>
 <section class="sec g100" data-th="l" aria-labelledby="p-h"><div class="wrap"><h2 id="p-h" class="ln">{Z["ph"][i]}</h2>{tri(Z["p"],i)}</div></section>
-<section class="sec" data-th="l" aria-labelledby="e-h"><div class="wrap two"><h2 id="e-h" class="ln">{Z["eh"][i]}</h2><dl class="dl">{"".join(f"<div><dt>{a[i]}</dt><dd>{b[i]}</dd></div>" for a,b in Z["e"])}<div><dt>{C["email"][i]}</dt><dd><a href="mailto:contato@dasontech.dev">contato@dasontech.dev</a></dd></div></dl></div></section>'''
-    page(i,"about",Z["title"][i],Z["desc"][i],body,[bcld(i,tr,"about"),{"@type":"AboutPage","url":SITE+u(i,"about"),"about":{"@id":SITE+"/#org"}}])
+<section class="sec" data-th="l" aria-labelledby="e-h"><div class="wrap two"><h2 id="e-h" class="ln">{Z["eh"][i]}</h2><dl class="dl">{"".join(f"<div><dt>{a[i]}</dt><dd>{b[i]}</dd></div>" for a,b in Z["e"])}<div><dt>{C["email"][i]}</dt><dd><a href="mailto:contato@dasontech.dev">contato@dasontech.dev</a></dd></div></dl></div></section>
+<section class="sec g100" data-th="l" aria-labelledby="q-h"><div class="wrap faqg"><h2 id="q-h" class="ln">{Z["qh"][i]}</h2>{faq(Z["q"],i)}</div></section>'''
+    page(i,"about",Z["title"][i],Z["desc"][i],body,[bcld(i,tr,"about"),{"@type":"AboutPage","url":SITE+u(i,"about"),"mainEntity":{"@id":SITE+"/#org"},"about":{"@id":SITE+"/#org"}},faqld(Z["q"],i)])
     # ---- contato
     tr = [hm,(U["contact"][i],None)]; opt = f'<small>({C["opt"][i]})</small>'
     so = f'<option value="">{C["ch"][i]}</option><option value="unsure" data-front="Ainda não sei" data-pt="Ainda não sei">{C["un"][i]}</option>'
@@ -221,10 +229,16 @@ https://:projeto.:conta.workers.dev/*
 """)
     else:
         for a,z in RD.items(): redir(a+".html", z)
-    day = datetime.date.today().isoformat(); sm = ""
+    day = datetime.date.today().isoformat(); sm = ""; LMF = os.path.join(HERE,"lastmod.json"); LM = json.load(open(LMF)) if os.path.exists(LMF) else {}
+    def lm(i, s):
+        t = open(os.path.join(OUT,LP[i]+s+".html"),encoding="utf-8").read(); m = re.sub(r"<[^>]+>"," ",t[t.index("<title>"):t.index("</title>")]+t[t.index('<main id="main">'):t.index("</main>")]); k = LP[i]+s; h = __import__("hashlib").md5(re.sub(r"\s+"," ",m).encode()).hexdigest()
+        if LM.get(k,[0])[0] != h: LM[k] = [h,day]
+        return LM[k][1]
     for s in INDEXED:
-        for i in range(3): sm += f"<url><loc>{SITE+u(i,s)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE+u(k,s)}"/>' for h,k in [("pt",0),("en",1),("es",2),("x-default",0)]) + f"<lastmod>{day}</lastmod></url>\n"
+        for i in range(3): sm += f"<url><loc>{SITE+u(i,s)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE+u(k,s)}"/>' for h,k in [("pt",0),("en",1),("es",2),("x-default",0)]) + f"<lastmod>{lm(i,s)}</lastmod></url>\n"
     open(OUT+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+sm+"</urlset>\n")
+    json.dump(LM,open(LMF,"w"),indent=0,sort_keys=True)
+    open(OUT+"/llms.txt","w",encoding="utf-8").write(f"# DASON\n\n> {X.A['d'][0]}\n\n{X.A['dis'][0]}\n\n## Soluções\n\n" + "".join(f"- [{v['n'][0]}]({SITE+u(0,s)}): {strip(v['d'][0])}\n" for s,v in SVC.items()) + f"\n## Empresa\n\n- [Sobre a DASON]({SITE+u(0,'about')}): quem é, para quem trabalha e como decide\n- [Soluções e valores de partida]({SITE+u(0,'solutions')})\n- [Projetos realizados]({SITE+u(0,'projects')})\n- [Contato e diagnóstico gratuito]({SITE+u(0,'contact')})\n\n## Perguntas\n\n" + "".join(f"### {q[0]}\n\n{a[0]}\n\n" for q,a in X.A["q"]) + f"## Outros idiomas\n\n- [English]({SITE}/en/)\n- [Español]({SITE}/es/)\n")
     open(OUT+"/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /_build/\nSitemap: {SITE}/sitemap.xml\n")
     open(OUT+"/manifest.webmanifest","w").write(json.dumps({"name":"DASON","short_name":"DASON","lang":"pt-BR","start_url":"/","display":"browser","background_color":"#FFFFFF","theme_color":"#0A0A0B","icons":[{"src":f"/icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in (192,512)]},indent=1))
 A = os.path.join(OUT,"assets"); os.makedirs(A,exist_ok=True)

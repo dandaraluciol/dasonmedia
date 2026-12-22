@@ -302,7 +302,14 @@
 
   /* ---------- projetos ---------- */
   $$("[data-shots]").forEach(function (r) { var bs = $$(".chip", r), a = $(".dsk img", r), b = $(".mob img", r); bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); [[a, "data-d"], [b, "data-m"]].forEach(function (z) { z[0].src = x.getAttribute(z[1]); z[0].alt = x.getAttribute(z[1] + "alt"); z[0].classList.remove("sw-in"); void z[0].offsetWidth; z[0].classList.add("sw-in"); }); }); }); });
-  $$(".cmp input").forEach(function (i) { var f = function () { i.parentNode.style.setProperty("--x", i.value + "%"); }; i.addEventListener("input", f); f(); });
+  $$(".cmp").forEach(function (c) {
+    var r = $("input", c), bs = $$(".cmpb .chip", c.closest(".ba")), t;
+    function to(v, an) { clearTimeout(t); c.classList.toggle("mv", !!an && !RM); r.value = v; c.style.setProperty("--x", v + "%"); bs.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-x") === +v)); }); }
+    r.addEventListener("input", function () { to(r.value, false); });
+    bs.forEach(function (b) { b.addEventListener("click", function () { to(b.getAttribute("data-x"), true); }); });
+    /* ao entrar na tela, mostra o antes e revela o depois uma única vez */
+    if (!RM) { to(100, false); new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); t = setTimeout(function () { to(0, true); }, 1500); } }, { threshold: .55 }).observe(c); }
+  });
 
   /* ---------- moeda ---------- */
   var mk = $$(".mkt button");
