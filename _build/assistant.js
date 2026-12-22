@@ -81,7 +81,7 @@
       ["Do you work with companies in Portugal?", "Vocês atendem empresas em Portugal?", "¿Trabajáis con empresas en Portugal?"]]
   };
 
-  var LOGO = '<span class="dx-mono" aria-hidden="true"><i>D</i>.</span>';
+  var LOGO = '<span class="dx-mono" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M12.51 30Q12.12 30 12.12 29.72Q12.12 29.42 12.68 29.33L13.24 29.25Q13.85 29.17 14.08 28.96Q14.32 28.75 14.43 28.17L18.21 11.83Q18.35 11.25 18.21 11.06Q18.07 10.86 17.51 10.75L16.96 10.64Q16.6 10.56 16.6 10.33Q16.6 10 17.1 10H22.68Q25.07 10 26.47 11.76Q27.88 13.53 27.88 17Q27.88 19.56 27.07 21.9Q26.26 24.25 24.9 26.07Q23.54 27.89 21.81 28.94Q20.07 30 18.18 30ZM18.32 29.28Q19.9 29.28 21.29 28.11Q22.68 26.94 23.74 24.93Q24.79 22.92 25.39 20.39Q25.99 17.86 25.99 15.17Q25.99 12.94 25.07 11.83Q24.15 10.72 22.51 10.72Q20.43 10.72 19.96 12.75L16.62 27.25Q16.38 28.36 16.83 28.82Q17.29 29.28 18.32 29.28Z"/></svg></span>';
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="none" stroke="currentColor" opacity=".35"/><path d="M4.5 8.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   var ICON = {
     send: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -288,7 +288,7 @@
       S.msgs.push({ role: "assistant", content: text }); save();
       if (/\[\[pedido\]\]/i.test(text)) out.appendChild(leadBtn());
       scrollEnd();
-      if (panel.hidden === false) ta.focus({ preventScroll: true });
+      if (panel.hidden === false && window.innerWidth > 820) ta.focus({ preventScroll: true });
     }
     function fail(reason) {
       busy = false; sendBtn.disabled = false;
@@ -385,23 +385,27 @@
     if (panel.hidden) {
       lastFocus = document.activeElement;
       render();
-      panel.hidden = false; root.classList.add("dx-on"); fab.setAttribute("aria-expanded", "true");
+      panel.hidden = false; root.classList.add("dx-on"); document.documentElement.classList.add("dx-lock"); fab.setAttribute("aria-expanded", "true");
       S.open = true; save(); count("assistant-open");
       hideNudge();
       if (CFG.api && CFG.sitekey && !(S.tok && S.tokExp > Date.now())) session(log).catch(function () {});
     }
     if (opts.ask) ask(opts.ask);
     else if (opts.prefill) { ta.value = opts.prefill; grow(); }
-    setTimeout(function () { ta.focus({ preventScroll: true }); }, 60);
+    setTimeout(function () { if (!panel.hidden) (window.innerWidth > 820 ? ta : root.querySelector('.dx-x')).focus({ preventScroll: true }); }, 60);
   }
-  function close() {
+  function close(back) {
+    if (panel.hidden) return;
     panel.hidden = true; root.classList.remove("dx-on"); fab.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("dx-lock");
     S.open = false; save();
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); else fab.focus({ preventScroll: true });
+    if (back === false) return;
+    var f = lastFocus && lastFocus.isConnected && lastFocus !== document.body ? lastFocus : fab; f.focus({ preventScroll: true });
   }
   function grow() { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; }
   fab.addEventListener("click", function () { panel.hidden ? open() : close(); });
-  root.querySelector(".dx-x").addEventListener("click", close);
+  root.querySelector(".dx-x").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); close(); });
+  document.addEventListener("pointerdown", function (e) { if (!panel.hidden && window.innerWidth > 820 && !root.contains(e.target) && !e.target.closest(".ckb")) close(false); });
   root.querySelector(".dx-reset").addEventListener("click", function () { S.msgs = []; save(); render(); ta.focus(); });
   root.querySelector(".dx-team").addEventListener("click", function () { leadForm(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(ta.value); });
@@ -426,7 +430,7 @@
       setTimeout(hideNudge, 14000);
     }, SVC[PAGE] ? 18000 : 26000);
   }
-  if (S.open && window.innerWidth >= 900) open();
+  S.open = false; save();
 
   window.DASON = {
     lang: lang, I: I, t: t, esc: esc, md: md, cfg: CFG, page: PAGE, svc: SVC, count: count,

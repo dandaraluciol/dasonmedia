@@ -27,7 +27,7 @@ with sync_playwright() as p:
     c=b.new_context();c.route('**formspree**',lambda r:r.abort());c.route('**dason-api**',lambda r:r.abort());c.route('**challenges**',lambda r:r.abort());g=c.new_page();g.goto(B+'contact.html');g.select_option('#f-s','unsure');g.fill('#f-m','x');g.fill('#f-n','A');g.fill('#f-e','a@b.co');g.select_option('#f-p','Brasil');g.check('[name=consent]');g.click('button[type=submit]');g.wait_for_timeout(2500);ok('falha de envio avisa',g.is_visible('#ferr') and 'contato@' in g.inner_text('#ferr'));c.close()
     # redirecionamentos
     c=b.new_context();g=c.new_page()
-    for a,z in(('diagnostic.html','contact.html'),('sales-copilot.html','crm-sales-management.html'),('es/how-we-work.html','es/about.html'),('pt/video-editing-production.html','solutions.html')): g.goto(B+a+'?ref=x');g.wait_for_url('**/'+z+'*');ok('redireciona '+a,g.url.endswith(z+'?ref=x'))
+    for a,z in(('diagnostic.html','contact.html'),('sales-copilot.html','crm-sales-management.html'),('es/how-we-work.html','es/'),('pt/video-editing-production.html','solutions.html')): g.goto(B+a+'?ref=x');g.wait_for_url('**/'+z+'*');ok('redireciona '+a,g.url.endswith(z+'?ref=x'))
     # sem JS e movimento reduzido
     c=b.new_context(java_script_enabled=False);g=c.new_page();g.goto(B);ok('sem JS: conteudo visivel',g.is_visible('#proj-h') and not g.is_visible('.intro'))
     c=b.new_context(reduced_motion='reduce');g=c.new_page();g.goto(B);ok('mov. reduzido: sem abertura e sem cursor',not g.is_visible('.intro') and g.locator('.cur').count()==0)

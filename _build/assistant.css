@@ -7,7 +7,7 @@
 .dx-fab:hover{background:var(--dx-graph)}
 .dx-fab:focus-visible{outline:2px solid var(--dx-ink);outline-offset:3px}
 .dx-fab .dx-mono{display:inline-block;text-align:center;line-height:35px;width:36px;height:36px;border:.5px solid #5a5a5a;color:var(--dx-paper)}
-.dx-on .dx-fab{opacity:0;pointer-events:none}
+.dx-on .dx-fab{visibility:hidden}
 .dx-fs{display:none}
 .dx-nudge{display:none!important}
 body.menu-open .dx-fab{display:none}
@@ -83,10 +83,16 @@ body.menu-open .dx-fab{display:none}
 @media (prefers-reduced-motion:reduce){.dx-caret,.dx-dots i{animation:none}}
 @media print{.dx{display:none!important}}
 
-/* DASON 2027: cantos, celular e botão redondo */
+/* DASON 2027 */
+.dx{position:relative;z-index:140}
+.dx-mono{display:grid;place-items:center;letter-spacing:0;line-height:0}.dx-mono svg{width:100%;height:100%;display:block}
 .dx-fab{border-radius:99px;padding:5px 20px 5px 5px;border:1px solid #5A5A62;box-shadow:0 12px 34px rgba(10,10,11,.28)}
-.dx-fab .dx-mono{border-radius:50%;background:#fff;color:#0A0A0B;border:0}
-.dx-panel{border-radius:22px;border:0;box-shadow:0 30px 90px rgba(10,10,11,.35)}
-.dx-av{border-radius:50%}.dx-ti small{letter-spacing:0;text-transform:none;font-size:12.5px}
-@media(max-width:820px){.dx-fab{right:12px;bottom:max(14px,env(safe-area-inset-bottom));padding:0;width:52px;height:52px;justify-content:center}.dx-fab .dx-fl{display:none}.dx-fab .dx-mono{background:none;color:#fff;font-size:24px;line-height:36px}}
-@media(max-width:560px){.dx-panel{right:0;left:0;bottom:0;width:100%;max-width:none;height:calc(100svh - 40px);border-radius:22px 22px 0 0}}
+.dx-fab .dx-mono{display:grid;width:38px;height:38px;border-radius:50%;background:#fff;color:#0A0A0B;border:0}
+.dx-panel{z-index:141;border-radius:22px;border:0;box-shadow:0 30px 90px rgba(10,10,11,.35)}
+.dx-ti b{font:600 16px/1.2 "Instrument Sans",sans-serif;letter-spacing:-.02em}.dx-ti small{letter-spacing:0;text-transform:none;font-size:12.5px}
+.dx-av{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#0A0A0B;color:#fff;border:0;line-height:0}.dx-av .dx-mono{width:40px;height:40px}
+.dx-ib{width:44px;height:44px;border-radius:50%;touch-action:manipulation}.dx-ib svg{pointer-events:none}
+@media(max-width:820px){.dx-fab{right:12px;bottom:max(14px,env(safe-area-inset-bottom));padding:0;width:52px;height:52px;justify-content:center;background:#0A0A0B}.dx-fab .dx-fl{display:none}.dx-fab .dx-mono{width:52px;height:52px;background:none;color:#fff}
+.dx-panel{inset:0;width:100%;max-width:none;height:100dvh;border-radius:0}.dx-head{padding-top:max(12px,env(safe-area-inset-top))}html.dx-lock,html.dx-lock body{overflow:hidden}.dx-in textarea,.dx-form input{font-size:16px!important}}
+.dx-sug button,.dx-chip{border-radius:22px!important}.dx-in{border-radius:26px!important}.dx-in button{border-radius:50%!important}.dx-in:focus-within{outline-offset:1px}
+.dx-live{border-radius:50%}

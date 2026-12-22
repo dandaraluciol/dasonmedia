@@ -1,0 +1,23 @@
+# demonstrações, seção de necessidade e abertura
+from playwright.sync_api import sync_playwright
+B='http://localhost:8765/';ok=lambda n,c,x='':print(('OK   ' if c else 'FALHA'),n,'' if c else x)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+    for l in('','en/','es/'):
+        for w in(390,1280):
+            m=w<800;c=b.new_context(viewport={'width':w,'height':844},is_mobile=m,has_touch=m);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('response',lambda r:er.append(r.url) if r.status==404 else 0)
+            g.goto(B+l);g.wait_for_timeout(5500);n=f'{l or "pt/"} {w} '
+            ok(n+'abertura carregou a sequencia',g.locator('.scene .seq.on').count()==1)
+            if not m:
+                h=lambda:g.evaluate("document.querySelector('.scene canvas').toDataURL().length");g.mouse.move(60,400);g.wait_for_timeout(1300);a=h();g.mouse.move(1200,400);g.wait_for_timeout(1300);ok(n+'cursor gira o conjunto',a!=h())
+                g.click('.layers button >> nth=3');ok(n+'camada operacao',g.get_attribute('.layers button >> nth=3','aria-pressed')=='true')
+            for k in(1,2,0): g.click(f'.need-t [role=tab] >> nth={k}');g.wait_for_timeout(900);ok(n+f'necessidade {k}',g.locator('.stage .seq').nth(k).is_visible() and g.locator('.stage .seq.cur-s').count()==1)
+            T=g.locator('.tabs').first.locator('[role=tab]')
+            T.nth(0).click();d=g.locator('.demo:visible');d.locator('.sw').nth(2).click();g.wait_for_timeout(300);ok(n+'loja troca acabamento','ebano' in d.locator('.s-im img').get_attribute('src'));d.locator('.add').click();ok(n+'loja sacola',d.locator('.bagn').inner_text()=='1');d.locator('.demo-t .chip').nth(1).click();ok(n+'busca',d.locator('.s-srch').is_visible())
+            T.nth(1).click();g.wait_for_timeout(300);d.locator('.demo-t .chip').nth(2).click();g.wait_for_timeout(9000);ok(n+'agente conversa',d.locator('.msg').count()>=2 and d.locator('.lg2 li').count()>=1,d.locator('.msg').count())
+            T.nth(2).click();g.wait_for_timeout(200)
+            q=lambda:[int(x) for x in d.locator('.col h5 span').all_inner_texts()];a=q();d.locator('.go').click();g.wait_for_timeout(700);ok(n+'crm avanca',q()==[a[0],a[1]-1,a[2]+1,a[3]],q());d.locator('.use').click();ok(n+'copiloto rascunho',d.locator('.dr').is_visible() and '{' not in d.locator('.dr').inner_text())
+            T.nth(3).click();g.wait_for_timeout(200);d.locator('.demo-t .chip').nth(0).click();ok(n+'fluxo antes',d.locator('.run').is_disabled());d.locator('.demo-t .chip').nth(1).click();d.locator('.run').click();g.wait_for_timeout(4700);ok(n+'fluxo completo',d.locator('.fl li.dn').count()==6)
+            T.nth(4).click();g.wait_for_timeout(200);a=d.locator('.kp b').first.inner_text();d.locator('.win .chip').nth(2).click();ok(n+'painel filtra',a!=d.locator('.kp b').first.inner_text())
+            ok(n+'sem erros',not er,er[:3]);c.close()
+    b.close()
