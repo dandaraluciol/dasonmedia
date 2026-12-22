@@ -8,6 +8,7 @@
 - `python3 _build/build.py --preview PASTA` gera a prévia (caminhos relativos, formulário simulado).
 - `python3 _build/build.py --cloudflare PASTA` gera a versão para a Cloudflare: endereços sem `.html`, redirecionamentos 301 (`_redirects`) e cabeçalhos de segurança (`_headers`). Configuração em `_build/wrangler.jsonc`.
 - Textos e preços: `content.py`. Demonstrações: `demos.py`. Jurídico: `legal.py`. Estilo: `site.css`. Interações: `site.js`. Assistente: `assistant.js/.css`. Ícones: `make_icons.py` a partir de `d.svg`.
+- Publicar: gerar com `--cloudflare`, copiar para `site/` na branch `cloudflare` e enviar essa branch PRIMEIRO; depois enviar a `main` (é ela que dispara a publicação na Cloudflare).
 - Testes: `test_pages.py`, `test_flows.py`, `test_demos.py`.
 
 ## Decisões da 2ª revisão
@@ -32,7 +33,7 @@
 3. Depois que a Cloudflare marcar o domínio como ativo e emitir o certificado: ligar dasontech.dev e www ao projeto `dason-site`, conferir site, HTTPS, e-mail e formulário, e reenviar o sitemap (endereços sem `.html`). Não desligar o GitHub Pages antes. Para voltar atrás: devolver os nameservers da Hostinger.
 
 ## Pendências
-- Google Analytics: marcar `generate_lead` como evento principal (só aparece na lista até 24 h depois do primeiro envio).
+- Google Analytics: conta DASON (login dandaraluciol), ID G-KV01H1KR00, só mede após consentimento; recebendo dados. Falta marcar `generate_lead` como evento principal (em 23/12 ainda não aparecia na lista; o Google leva até 24 h). Compartilhamento de dados com o Google e medição automática de formulários desligados.
 - Perfil DASON TECH no Sortlist mostra Madrid e contradiz o posicionamento; só a dona da conta altera.
-- Confirmar chegada do e-mail de teste do formulário; número do endereço do Felicitá (03 no site, 04 na bio antiga); DNS de felicitapilates.com.br (depois, virar `LIVE=True` em `content.py`).
+- Confirmar chegada do e-mail de teste do formulário; número do endereço do Felicitá (03 no site, 04 na bio antiga); DNS de felicitapilates.com.br (depois, virar `LIVE=True` em `build.py`; em 22/12 não havia registro A nem www).
 - Dados e imagens dos outros dois projetos; endereço completo para o Aviso legal; revisão jurídica e tributária.
