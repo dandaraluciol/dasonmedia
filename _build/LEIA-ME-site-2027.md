@@ -1,6 +1,6 @@
 # LEIA-ME | Site DASON 2027 (atualizado em 23/12/2026, 3ª revisão)
 
-**Estado:** PUBLICADO em dasontech.dev em 22/12/2026 (GitHub Pages, branch main).
+**Estado:** PUBLICADO em dasontech.dev em 22/12/2026 (Cloudflare, projeto dason-site; reserva no GitHub Pages).
 
 ## Como funciona
 - Repositório: github.com/dandaraluciol/dasonmedia (branch main). O código-fonte fica em `_build/`. Nunca editar o HTML à mão.
@@ -27,13 +27,15 @@
 - Endereços da primeira versão do site redirecionam para a página equivalente (tabela OLD em `build.py`).
 - Google: reindexação de `/`, `/en/` e `/es/` pedida e sitemap reenviado em 23/12/2026.
 
-## Migração do domínio para a Cloudflare (falta 1 passo externo)
-1. Feito: projeto `dason-site` no ar em dason-site.dandaraluciol.workers.dev; domínio adicionado no plano Free; 18 registros DNS conferidos, todos em "DNS only".
-2. Falta: na conta Hostinger dona do domínio, desligar DNSSEC se estiver ligado e trocar os nameservers (hoje solar e lunar.dns-parking.com) por `archer.ns.cloudflare.com` e `cass.ns.cloudflare.com`. O conector Hostinger do Claude está em outra conta, sem domínios.
-3. Depois que a Cloudflare marcar o domínio como ativo e emitir o certificado: ligar dasontech.dev e www ao projeto `dason-site`, conferir site, HTTPS, e-mail e formulário, e reenviar o sitemap (endereços sem `.html`). Não desligar o GitHub Pages antes. Para voltar atrás: devolver os nameservers da Hostinger.
+## Hospedagem: Cloudflare desde 22/12/2026
+- dasontech.dev está na Cloudflare (plano Free). Nameservers na conta Hostinger da Dandara: `archer.ns.cloudflare.com` e `cass.ns.cloudflare.com`. O domínio continua registrado na Hostinger (vence em 20/11/2027).
+- O site é servido pelo projeto `dason-site`, pela rota `dasontech.dev/*`. Em falha, a rota segue para o GitHub Pages, que fica como reserva: não desligar.
+- Registros A e www em "Proxied"; registros de e-mail sempre em "DNS only". Regra de redirecionamento: www para o endereço principal.
+- Endereços sem `.html`; os antigos redirecionam.
+- Para voltar atrás: remover a rota ou devolver os nameservers `solar` e `lunar.dns-parking.com`.
 
 ## Pendências
 - Google Analytics: conta DASON (login dandaraluciol), ID G-KV01H1KR00, só mede após consentimento; recebendo dados. Falta marcar `generate_lead` como evento principal (em 23/12 ainda não aparecia na lista; o Google leva até 24 h). Compartilhamento de dados com o Google e medição automática de formulários desligados.
-- Perfil DASON TECH no Sortlist mostra Madrid e contradiz o posicionamento; só a dona da conta altera.
-- Confirmar chegada do e-mail de teste do formulário; número do endereço do Felicitá (03 no site, 04 na bio antiga); DNS de felicitapilates.com.br (depois, virar `LIVE=True` em `build.py`; em 22/12 não havia registro A nem www).
+- Perfil DASON TECH no Sortlist mostra Madrid. Dandara autorizou corrigir conforme o site; falta entrar com a conta que criou o perfil.
+- Formulário testado e e-mail recebido (confirmado pela Dandara). Endereço do Felicitá: número 03 (confirmado). Falta o DNS de felicitapilates.com.br (depois, virar `LIVE=True` em `build.py`; em 22/12 não havia registro A nem www).
 - Dados e imagens dos outros dois projetos; endereço completo para o Aviso legal; revisão jurídica e tributária.
