@@ -191,7 +191,9 @@ for i in range(3):
 INDEXED = ["index","solutions",*SVC,"projects","about","contact",*legal.SLUGS]
 def redir(path, target):
     write(path, f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>DASON</title><link rel="canonical" href="{SITE}{target.split("#")[0]}"><meta http-equiv="refresh" content="0; url={target}"><script>location.replace("{target}"+(location.search||""))</script></head><body><p><a href="{target}">DASON</a></p></body></html>')
-OLD = {"diagnostic":"contact","how-we-work":"index","sales-copilot":"crm-sales-management","ai-customer-service":"ai-agents-automation","landing-pages-online-stores":"website-design","brand-content-design":"solutions","video-editing-production":"solutions"}
+OLD = {"diagnostic":"contact","how-we-work":"index","sales-copilot":"crm-sales-management","ai-customer-service":"ai-agents-automation","landing-pages-online-stores":"website-design","brand-content-design":"solutions","video-editing-production":"solutions",
+ # endereços da primeira versão do site (o Google ainda os conhece)
+ "ai-sales-copilot":"crm-sales-management","lead-follow-up-automation":"crm-sales-management","automatic-appointment-booking":"ai-agents-automation","automatic-customer-replies":"ai-agents-automation","automatic-payment-reminders":"ai-agents-automation","order-management-automation":"ai-agents-automation","save-time-on-admin-work":"ai-agents-automation","blog-content-strategy":"seo-geo-local-visibility","data-dashboards-reporting":"custom-software","brand-identity-design":"solutions","social-media-design":"solutions","services":"solutions","link-in-bio-pages":"website-design","website-care-plans":"website-design"}
 if not PREVIEW:
     RD = {}
     for i in range(3):
