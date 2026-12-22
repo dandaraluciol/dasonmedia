@@ -40,5 +40,5 @@ with sync_playwright() as p:
     # assistente abre
     g.click('.dx-fab');g.wait_for_timeout(500);ok('assistente abre',g.is_visible('.dx-panel'));g.screenshot(path='shots/asst.png')
     # instagram depois de interesse
-    c=b.new_context(viewport={'width':1280,'height':800});g=c.new_page();g.clock.install();g.goto(B+'about.html');g.clock.run_for(45000);g.evaluate("scrollTo(0,document.body.scrollHeight*.7)");g.wait_for_timeout(500);g.clock.run_for(500);ok('convite instagram',g.is_visible('.ig'))
+    c=b.new_context(viewport={'width':1280,'height':800});g=c.new_page();g.clock.install();g.goto(B+'about.html');g.clock.run_for(3000);g.is_visible('#ck') and g.click('[data-ck=none] >> visible=true');g.clock.run_for(45000);g.evaluate("scrollTo(0,document.body.scrollHeight*.7)");g.wait_for_timeout(500);g.clock.run_for(500);ok('convite instagram',g.is_visible('.ig'))
     b.close()

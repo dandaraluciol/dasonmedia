@@ -115,7 +115,7 @@
     if (hero && !RM) {
       var p = clamp(y / (hero.offsetHeight - vh), 0, 1), e = p * p * (3 - 2 * p);
       orb.style.setProperty("--os", (1 + e * (innerWidth < 821 ? 3.4 : 2.7)).toFixed(3));
-      heroP = p; if (hero && innerWidth > 820) { var lp = clamp((p - .05) / .3, 0, 1); hero.style.setProperty('--lp', lp.toFixed(2)); }
+      heroP = p; if (H3) H3.state.p = clamp((p - .03) / .85, 0, 1); if (hero && innerWidth > 820) { var lp = clamp((p - .05) / .3, 0, 1); hero.style.setProperty('--lp', lp.toFixed(2)); }
       if (y < hero.offsetHeight - 40) dark = p > .62;
     }
     if (mn && mn.classList.contains("open")) dark = true;
@@ -153,47 +153,26 @@
   } else $$(".rv,.ln").forEach(function (el) { el.classList.add("in"); });
 
   /* ---------- cursor: inclinação, ímã, luz e anel (só com mouse) ---------- */
-  /* ---------- renders: sequências de quadros que respondem ao cursor, ao toque e à rolagem ---------- */
-  var mxn = 0, SAVE = (navigator.connection && navigator.connection.saveData) || RM;
-  W.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") mxn = clamp(e.clientX / innerWidth * 2 - 1, -1, 1); }, { passive: true });
-  function Seq(el) {
-    var me = this, n = +el.getAttribute("data-n"), ex = +el.getAttribute("data-ex"), key = el.getAttribute("data-seq"), src = $("img", el).getAttribute("src").replace(/[^/]+$/, "") + (innerWidth < 821 ? "s/" : ""), cv = $("canvas", el), cx = cv.getContext("2d"), fr = [], got = 0, asked = false;
-    me.el = el; me.pos = n >> 1; me.want = n >> 1; me.vis = false; me.last = -1; me.sweep = 0; me.n = n; me.key = key;
-    me.load = function () {
-      if (asked || SAVE) return; asked = true; var L = [], k;
-      for (k = 0; k < n; k++) L.push(k); L.sort(function (a, b) { return Math.abs(a - (n >> 1)) - Math.abs(b - (n >> 1)); });
-      for (k = 0; k < ex; k++) L.push(n + k);
-      var nx = function () { if (!L.length) return; var q = L.shift(), im = new Image(); im.onload = im.onerror = function () { if (im.naturalWidth) { fr[q] = im; got++; if (got === n) el.classList.add("on"), me.last = -1; } nx(); }; im.src = src + key + (q < n ? "_" : "x_") + ("0" + (q < n ? q : q - n)).slice(-2) + ".webp"; };
-      nx(); nx(); nx();
-    };
-    me.draw = function (q) { var im = fr[q]; if (!im || q === me.last || got < n) return; if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; } me.last = q; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0); };
-    me.has = function (q) { return !!fr[q]; };
+  /* ---------- 3D em tempo real (3d.js carrega depois da página; sem placa gráfica, fica a imagem com inclinação) ---------- */
+  var scn = $(".scene"), stage = $(".stage"), layN = 0, H3 = null, N3 = null, needI = 0, D3 = null;
+  function load3d(f) {
+    if (W.DASON3D) return f(); if (D3) { D3.push(f); return; } D3 = [f];
+    var me = $('script[src*="site.js"]').getAttribute("src"), x = d.createElement("script"); x.src = me.replace("site.js", "3d.js"); x.onload = function () { D3.forEach(function (g) { g(); }); }; d.head.appendChild(x);
   }
-  var seqs = $$(".seq").map(function (e) { return new Seq(e); }), sdx = 0, sraf = false, HR = TXT.hero, scn = $(".scene"), layN = 0;
-  function sIdle(t) {
-    sraf = false; var any = false;
-    seqs.forEach(function (q) {
-      if (!q.vis || (q.el.parentNode.classList.contains("stage") && !q.el.classList.contains("cur-s"))) return; any = true;
-      var c = (q.n - 1) / 2, w = FINE ? c + mxn * c : c + Math.sin(t / 2600) * c * .8, x;
-      if (q.key === "h" && heroP > .015) w = c;
-      q.pos += (w - q.pos) * (q.key === "h" && heroP > .015 ? .22 : .07); x = Math.round(q.pos);
-      if (q.key === "h") {
-        var arr = HR.yaw, z = x;
-        if (heroP > .03) { z = clamp(Math.round((heroP - .03) / .85 * 12) - 1, -1, 11); if (z >= 0 && q.has(q.n + z)) { q.draw(q.n + z); arr = HR.ex; } else { z = x; q.draw(x); } } else q.draw(x);
-        var a = (arr[z] || HR.yaw[7])[["shop", "chat", "crm", "dash"][layN]]; scn.style.setProperty("--hx", (a[0] * 100).toFixed(2) + "%"); scn.style.setProperty("--hy", (a[1] * 100).toFixed(2) + "%");
-      } else q.draw(x);
-    });
-    if (any) sGo();
+  function in3d(el, m, mk) {
+    var api = null, v = false, asked = false, base = $("img", el).getAttribute("src").replace(/[^/]+$/, "");
+    function ask() { if (asked) return; asked = true; load3d(function () { try { api = mk(base, function () { return v; }); api.vis(v); } catch (e) { flat(el); } }); }
+    new IntersectionObserver(function (es) { v = es[0].isIntersecting; if (api) api.vis(v); }).observe(el);
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); if (d.readyState === "complete") setTimeout(ask, 60); else W.addEventListener("load", function () { setTimeout(ask, 150); }); } }, { rootMargin: m }).observe(el);
   }
-  function sGo() { if (!sraf) { sraf = true; requestAnimationFrame(sIdle); } }
-  if (seqs.length) {
-    if (HR) { var a0 = HR.yaw[7].shop; scn.style.setProperty("--hx", a0[0] * 100 + "%"); scn.style.setProperty("--hy", a0[1] * 100 + "%"); }
-    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); seqs.forEach(function (q) { if (q.el === e.target || (q.el.parentNode === e.target.parentNode && q.el.parentNode.classList.contains("stage"))) { if (d.readyState === "complete") setTimeout(q.load, 60); else W.addEventListener("load", function () { setTimeout(q.load, 200); }); } }); } }); }, { rootMargin: "900px 0px" });
-    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { seqs.forEach(function (q) { if (q.el === e.target) q.vis = e.isIntersecting; }); }); if (!RM) sGo(); });
-    seqs.forEach(function (q) { near.observe(q.el); seen.observe(q.el); });
-  }
+  function flat(el) { if (!FINE || RM) return; el.classList.add("flat"); W.addEventListener("pointermove", function (e) { var b = el.getBoundingClientRect(); el.style.setProperty("--ry", clamp((e.clientX - b.left - b.width / 2) / innerWidth * 2, -1, 1) * 13 + "deg"); el.style.setProperty("--rx", clamp((e.clientY - b.top - b.height / 2) / innerHeight * 2, -1, 1) * -10 + "deg"); }, { passive: true }); }
+  if (scn) in3d(scn, "0px", function (base, vis) {
+    var q = $(".seq", scn), rg = $(".ring", scn);
+    return H3 = W.DASON3D.start({ host: q, base: base, kind: "h", vis: vis, after: function (s) { rg.style.left = s.hx * 100 + "%"; rg.style.top = s.hy * 100 + "%"; } });
+  });
+  if (stage) in3d(stage, "700px 0px", function (base, vis) { return N3 = W.DASON3D.start({ host: stage, base: base, kind: "n", first: needI, vis: vis }); });
   var lay = $$(".layers button"), layT = $(".layers p"), layU = false;
-  function story(k) { layN = k; lay.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === k)); }); layT.textContent = lay[k].getAttribute("data-t"); if (HR && RM) { var a = HR.yaw[7][["shop", "chat", "crm", "dash"][k]]; scn.style.setProperty("--hx", a[0] * 100 + "%"); scn.style.setProperty("--hy", a[1] * 100 + "%"); } }
+  function story(k) { layN = k; if (H3) { H3.state.layer = k; H3.dirty(); } lay.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === k)); }); layT.textContent = lay[k].getAttribute("data-t"); }
   if (lay.length) {
     lay.forEach(function (b, k) { var f = function () { layU = true; story(k); }; b.addEventListener("click", f); if (FINE) b.addEventListener("mouseenter", f); });
     if (!RM) setInterval(function () { if (!layU && !d.hidden && W.scrollY < innerHeight * .8) story((layN + 1) % 4); }, 3400);
@@ -240,8 +219,9 @@
   }
   var nt = $(".need-t"), stg = $$(".stage .seq");
   if (nt) tabs(nt, function (i, b) {
-    stg.forEach(function (x, k) { var was = x.classList.contains("cur-s"); x.classList.toggle("gone", was && k !== i); x.classList.toggle("cur-s", k === i); seqs.forEach(function (q) { if (q.el === x) { q.load(); if (k === i && !was) q.pos = 0; } }); });
-    sGo(); track("need_selected", { need: b.getAttribute("data-need") });
+    stg.forEach(function (x, k) { x.classList.toggle("gone", x.classList.contains("cur-s") && k !== i); x.classList.toggle("cur-s", k === i); });
+    if (i !== needI) { needI = i; if (N3) { N3.hide(); setTimeout(function () { N3.show(i); }, 170); } }
+    track("need_selected", { need: b.getAttribute("data-need") });
   });
   $$(".tabs").forEach(function (t) { var s = tabs(t, function (i, b) { var p = d.getElementById(b.getAttribute("aria-controls")); start(p); }); var m = /^#demo-(\w+)/.exec(location.hash); if (m) $$("button", t).forEach(function (b, i) { if (b.getAttribute("aria-controls") === "d-" + m[1]) s(i); }); });
 

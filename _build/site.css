@@ -110,9 +110,9 @@ html.intro-on .orb{animation:orb-in .9s var(--ease) 1.85s backwards}html.intro-s
 .hero .btn{background:var(--w);color:var(--k);border-color:var(--w)}.hero .btn::before{background:var(--k)}
 @media(hover:hover){.hero .btn:hover{color:var(--w)}}
 .scene{position:absolute;--orb:min(98svh,58vw);--s:calc(var(--orb)*1.06);width:var(--s);height:var(--s);right:calc(-4.6vw + var(--orb)*.5 - var(--s)*.5);top:50%;margin-top:calc(var(--s)*-.53);z-index:2;transform:translate(var(--sx,0),var(--sy,0))}
-.seq{position:relative}.seq img,.seq canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.seq canvas{opacity:0}.seq.on canvas{opacity:1}.seq.on img{opacity:0}
-.scene .seq{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 90%,transparent 99%);mask-image:linear-gradient(#000 90%,transparent 99%)}
-.scene .ring{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(10,10,11,.55);left:var(--hx,50%);top:var(--hy,50%);transition:left .7s var(--ease),top .7s var(--ease);pointer-events:none;mix-blend-mode:difference}
+.seq{position:relative}.seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}canvas.gl{position:absolute;left:-12%;top:-12%;width:124%;height:124%;opacity:0;transition:opacity .17s;touch-action:pan-y}.gl-on canvas.gl{opacity:1}.seq img{transition:opacity .25s .1s}.seq.gl-on img,.stage.gl-on .seq{opacity:0!important}.flat .seq img{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.scene .seq{width:100%;height:100%}
+.scene .ring{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(10,10,11,.55);left:var(--hx,50%);top:var(--hy,50%);pointer-events:none;mix-blend-mode:difference}
 .scene .ring::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid #fff;animation:ring 2.2s var(--ease) infinite}@keyframes ring{to{transform:scale(2.3);opacity:0}}
 .layers{position:absolute;z-index:3;--orb:min(98svh,58vw);right:calc(-3vw + var(--orb)*.5);bottom:calc(50% - var(--orb)*.415 - 14px);transform:translateX(50%);color:var(--w);text-align:center;width:calc(var(--orb)*.66)}
 .layers>div{display:flex;justify-content:center;white-space:nowrap}
@@ -360,3 +360,4 @@ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!importan
 main{overflow-x:clip}
 @media(max-width:360px){.kp{grid-template-columns:1fr 1.25fr 1fr;gap:5px}.kp div{padding:9px 7px}.kp b{font-size:.94rem}.kp span{font-size:.72rem}}
 .layers{opacity:calc(1 - var(--lp,0));transition:opacity .2s}
+.gl-on+.cap,.stage .cap{z-index:2}

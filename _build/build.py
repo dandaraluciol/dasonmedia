@@ -10,7 +10,7 @@ PREVIEW = "--preview" in sys.argv
 CLEAN = "--cloudflare" in sys.argv  # Cloudflare: endereços sem .html, 301 e cabeçalhos de segurança
 OUT = os.path.abspath(sys.argv[sys.argv.index("--preview" if PREVIEW else "--cloudflare")+1]) if PREVIEW or CLEAN else REPO
 LIVE = False      # felicitapilates.com.br no ar? Em 22/12/2026 o domínio não tinha DNS: links para o site do cliente ficam ocultos.
-GA4 = ""          # ID de medição (G-XXXXXXX). Vazio = sem medição e sem aviso de cookies.
+GA4 = "G-KV01H1KR00"          # ID de medição (G-XXXXXXX). Vazio = sem medição e sem aviso de cookies.
 TIKTOK = "https://www.tiktok.com/@dasontech"
 SITE = "https://dasontech.dev"; VER = datetime.date.today().strftime("%Y%m%d")+"a"
 LP = ["", "en/", "es/"]; HL = ["pt-BR","en","es"]; e = html.escape
@@ -84,8 +84,7 @@ def write(path, t):
 def demo(k, i, link=True): return demos.demo(k,i,u,U["know"][i],CONC[i],ARR,link)
 CONC = T("Demonstração com dados fictícios.","Demo with fictional data.","Demostración con datos ficticios.")
 def dtxt(i): return {"demo":demos.data(i)}
-R3 = json.load(open(os.path.join(HERE,"hero.json")))
-def seq(n, cnt, alt, eager=False, ex=0, w=960, h=960): return f'<div class="seq" data-seq="{n}" data-n="{cnt}" data-ex="{ex}"><img src="/assets/r/{n}_{cnt//2:02d}.webp" srcset="/assets/r/s/{n}_{cnt//2:02d}.webp 560w, /assets/r/{n}_{cnt//2:02d}.webp {w}w" sizes="(max-width:820px) 100vw, 60vw" width="{w}" height="{h}" alt="{e(alt)}"{" fetchpriority=high" if eager else " loading=lazy"} decoding="async"><canvas aria-hidden="true"></canvas></div>'
+def seq(n, alt, eager=False, w=960, h=960): return f'<div class="seq"><img src="/assets/r/{n}.webp" srcset="/assets/r/s/{n}.webp 560w, /assets/r/{n}.webp {w}w" sizes="(max-width:820px) 100vw, 60vw" width="{w}" height="{h}" alt="{e(alt)}"{" fetchpriority=high" if eager else " loading=lazy"} decoding="async"></div>'
 
 # ------------------------------------------------------------------ blocos
 def steps(i, h="h3"): return '<ol class="steps">' + "".join(f"<li><{h}>{a[i]}</{h}><p>{b[i]}</p></li>" for a,b in STEPS) + "</ol>"
@@ -116,14 +115,14 @@ for i in range(3):
     np = "".join(f'<div class="np" role="tabpanel" id="np-{k}" aria-labelledby="nt-{k}"{"" if n==0 else " hidden"}><p>{p[i]}</p><ul>' + "".join(f'<li><a data-svc="{s}" href="{u(i,s)}">{SVC[s]["n"][i]}<span aria-hidden="true">→</span></a></li>' for s in l) + f'</ul><div class="acts">{cta(i,"need-"+k,"",k)}</div></div>' for n,(k,_,p,l) in enumerate(H["needs"]))
     dt = "".join(f'<button type="button" role="tab" id="dt-{k}" aria-controls="d-{k}" aria-selected="{str(n==0).lower()}" tabindex="{0 if n==0 else -1}">{t[i]}</button>' for n,(k,t) in enumerate(demos.TABS))
     dp = "".join(f'<div role="tabpanel" id="d-{k}" aria-labelledby="dt-{k}"{"" if n==0 else " hidden"}>{demo(k,i)}</div>' for n,(k,_) in enumerate(demos.TABS))
-    stg = '<div class="stage">'+"".join(seq("n"+str(n+1),9,H["nalt"][n][i],False,0,980,843).replace('class="seq"','class="seq cur-s"' if n==0 else 'class="seq"') for n in range(3))+f'<p class="cap">{H["fict"][i]}</p></div>'
-    body = f'''<section class="hero" data-th="l"><div class="hero-s"><div class="orb" aria-hidden="true"></div><div class="wrap hero-in"><h1>{H["h1"][i]}</h1><p class="lead">{H["lead"][i]}</p><div class="acts">{cta(i,"hero")}<a class="lnk" href="{u(i,"solutions")}">{U["allsol"][i]} {ARR}</a></div></div><div class="scene">{seq("h",15,H["halt"][i],True,12)}<span class="ring" aria-hidden="true"></span></div><div class="layers"><div role="group" aria-label="{H["layl"][i]}">{"".join(f'<button type="button" data-k="{n}" data-t="{e(t[i])}" aria-pressed="{str(n==0).lower()}">{a[i]}</button>' for n,(a,t) in enumerate(H["layers"]))}</div><p>{H["layers"][0][1][i]}</p></div></div></section>
+    stg = '<div class="stage">'+"".join(seq("n"+str(n+1),H["nalt"][n][i],False,980,843).replace('class="seq"','class="seq cur-s"' if n==0 else 'class="seq"') for n in range(3))+f'<p class="cap">{H["fict"][i]}</p></div>'
+    body = f'''<section class="hero" data-th="l"><div class="hero-s"><div class="orb" aria-hidden="true"></div><div class="wrap hero-in"><h1>{H["h1"][i]}</h1><p class="lead">{H["lead"][i]}</p><div class="acts">{cta(i,"hero")}<a class="lnk" href="{u(i,"solutions")}">{U["allsol"][i]} {ARR}</a></div></div><div class="scene">{seq("h",H["halt"][i],True)}<span class="ring" aria-hidden="true"></span></div><div class="layers"><div role="group" aria-label="{H["layl"][i]}">{"".join(f'<button type="button" data-k="{n}" data-t="{e(t[i])}" aria-pressed="{str(n==0).lower()}">{a[i]}</button>' for n,(a,t) in enumerate(H["layers"]))}</div><p>{H["layers"][0][1][i]}</p></div></div></section>
 <section class="sec gk need" data-th="d" aria-labelledby="need-h"><div class="spot" aria-hidden="true"></div><div class="wrap"><div class="head"><h2 id="need-h" class="ln">{H["nh"][i]}</h2><p class="lead rv">{H["nl"][i]}</p></div><div class="need-g"><div><div class="need-t" role="tablist" aria-orientation="vertical" aria-labelledby="need-h">{nb}</div>{np}</div>{stg}</div></div></section>
 <section class="sec g100" id="demo" data-th="l" aria-labelledby="demo-h"><div class="wrap"><div class="head"><h2 id="demo-h" class="ln">{H["dh"][i]}</h2><p class="lead rv">{H["dl"][i]}</p></div><div class="tabs" role="tablist" aria-label="{demos.TL[i]}"><span class="ind" aria-hidden="true"></span>{dt}</div>{dp}</div></section>
 <section class="sec" data-th="l" aria-labelledby="proj-h"><div class="wrap"><div class="head"><h2 id="proj-h" class="ln">{H["ph"][i]}</h2><p class="lead rv">{H["pl"][i]}</p></div>{project(i)}</div></section>
 <section class="sec g900" id="metodo" data-th="d" aria-labelledby="mtd-h"><div class="wrap mtd"><div class="mtd-l"><h2 id="mtd-h" class="ln">{H["mh"][i]}</h2><p class="lead rv" style="margin-top:24px">{H["ml"][i]}</p></div>{steps(i)}</div></section>
 <section class="sec g100" data-th="l" aria-labelledby="faq-h"><div class="wrap faqg"><h2 id="faq-h" class="ln">{H["fh"][i]}</h2>{faq(H["faq"],i)}</div></section>'''
-    page(i,"index",H["title"][i],H["desc"][i],body,[faqld(H["faq"],i)],home=True,txt=dict(dtxt(i),hero=R3))
+    page(i,"index",H["title"][i],H["desc"][i],body,[faqld(H["faq"],i)],home=True,txt=dtxt(i))
     # ---- soluções
     S = X.SOL; tr = [hm,(U["sol"][i],None)]; fr = ""
     for n,(k,(nm,q,_)) in enumerate(FRONT.items()):
@@ -232,6 +231,8 @@ for f in ("site.css","site.js","assistant.css","assistant.js"):
     if os.path.exists(esb): t = subprocess.run([esb,"--minify","--loader="+f.split(".")[-1]],input=t,capture_output=True,text=True,check=True).stdout
     if PREVIEW: t = t.replace("url(/fonts/","url(../fonts/").replace('url("/fonts/','url("../fonts/')
     open(os.path.join(A,f),"w",encoding="utf-8").write(t)
+if os.path.exists(esb): subprocess.run([esb,os.path.join(HERE,"3d.js"),"--bundle","--minify","--format=iife","--log-level=error","--alias:three="+os.path.join(HERE,"..","..","esb","node_modules","three"),"--outfile="+os.path.join(A,"3d.js")],check=True)
+elif OUT != REPO: shutil.copy(os.path.join(REPO,"assets","3d.js"),A)
 cfg = {"api":"https://dason-api.dandaraluciol.workers.dev","sitekey":"0x4AAAAAAGi_FwOevJTuWXDX","ga4":GA4}
 if PREVIEW: cfg = {"api":"","sitekey":"","ga4":"G-PREVIA","preview":1}
 open(os.path.join(A,"config.js"),"w").write("window.DASON_CFG="+json.dumps(cfg)+";")
