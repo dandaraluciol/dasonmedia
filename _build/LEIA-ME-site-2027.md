@@ -1,4 +1,4 @@
-# LEIA-ME | Site DASON 2027 (atualizado em 22/12/2026, 2ª revisão)
+# LEIA-ME | Site DASON 2027 (atualizado em 23/12/2026, 3ª revisão)
 
 **Estado:** PUBLICADO em dasontech.dev em 22/12/2026 (GitHub Pages, branch main).
 
@@ -18,8 +18,21 @@
 - Preços aprovados pela Dandara em 22/12/2026 e incluídos na página Soluções. Qualquer valor novo exige aprovação por escrito.
 - `LIVE = False` em `build.py` oculta os links para felicitapilates.com.br enquanto o domínio estiver fora do ar. Trocar para `True` quando voltar.
 
+## 3ª revisão (23/12): portfólio, SEO e GEO
+- Projetos: caso Felicitá com telas do site mais recente e comparador do Instagram (`.cmp`, antes/depois, textos em `content.py`). O depois é uma representação do perfil proposto e mantém os 70 seguidores. No antes, o destaque com pessoa de terceiros está desfocado.
+- Favicon: endereço fixo, sem `?v=` (o número mudava a cada publicação e atrapalhava o Google). Não voltar a usar `?v=` nele.
+- Dados estruturados: nomes alternativos, redes, descrição que diferencia de empresas de nome parecido, catálogo de serviços com preço inicial, perguntas e respostas na página Sobre. `llms.txt` gerado pelo build.
+- `sitemap.xml`: a data de cada página só muda quando o conteúdo muda (`_build/lastmod.json`, versionar junto).
+- Endereços da primeira versão do site redirecionam para a página equivalente (tabela OLD em `build.py`).
+- Google: reindexação de `/`, `/en/` e `/es/` pedida e sitemap reenviado em 23/12/2026.
+
+## Migração do domínio para a Cloudflare (falta 1 passo externo)
+1. Feito: projeto `dason-site` no ar em dason-site.dandaraluciol.workers.dev; domínio adicionado no plano Free; 18 registros DNS conferidos, todos em "DNS only".
+2. Falta: na conta Hostinger dona do domínio, desligar DNSSEC se estiver ligado e trocar os nameservers (hoje solar e lunar.dns-parking.com) por `archer.ns.cloudflare.com` e `cass.ns.cloudflare.com`. O conector Hostinger do Claude está em outra conta, sem domínios.
+3. Depois que a Cloudflare marcar o domínio como ativo e emitir o certificado: ligar dasontech.dev e www ao projeto `dason-site`, conferir site, HTTPS, e-mail e formulário, e reenviar o sitemap (endereços sem `.html`). Não desligar o GitHub Pages antes. Para voltar atrás: devolver os nameservers da Hostinger.
+
 ## Pendências
-- Google Analytics: conta DASON criada em 22/12/2026 (login dandaraluciol), ID G-KV01H1KR00, só mede após consentimento; recebendo dados. Falta marcar `generate_lead` como evento principal depois do primeiro pedido real. Compartilhamento de dados com o Google desligado; medição automática de formulários desligada para não duplicar.
-- Hospedagem: versão pronta na branch `cloudflare`. Falta permitir o repositório dasonmedia no aplicativo da Cloudflare no GitHub, criar o projeto `dason-site`, testar, copiar o DNS e trocar os nameservers na conta Hostinger dona do domínio. Não desligar o GitHub antes.
-- felicitapilates.com.br sem registro A nem www no DNS (22/12/2026).
-- Dados e imagens dos outros dois projetos; antes e depois do Instagram do Felicitá; endereço completo para o Aviso legal; revisão jurídica e tributária.
+- Google Analytics: marcar `generate_lead` como evento principal (só aparece na lista até 24 h depois do primeiro envio).
+- Perfil DASON TECH no Sortlist mostra Madrid e contradiz o posicionamento; só a dona da conta altera.
+- Confirmar chegada do e-mail de teste do formulário; número do endereço do Felicitá (03 no site, 04 na bio antiga); DNS de felicitapilates.com.br (depois, virar `LIVE=True` em `content.py`).
+- Dados e imagens dos outros dois projetos; endereço completo para o Aviso legal; revisão jurídica e tributária.
