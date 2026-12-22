@@ -215,6 +215,9 @@ if not PREVIEW:
 
 /thanks
   X-Robots-Tag: noindex
+
+https://:projeto.:conta.workers.dev/*
+  X-Robots-Tag: noindex
 """)
     else:
         for a,z in RD.items(): redir(a+".html", z)
