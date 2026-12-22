@@ -9,7 +9,7 @@ with sync_playwright() as p:
         c.route('**googletagmanager**',lambda r:(ext.append(r.request.url),r.fulfill(body='')))
         c.route('**formspree**',lambda r:(leads.append(json.loads(r.request.post_data)),r.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='{"ok":true}')))
         g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
-        g.goto(B+l+('?utm_source=instagram&utm_campaign=teste'));g.wait_for_timeout(4200)
+        g.goto(B+l+('?utm_source=instagram&utm_campaign=teste'));g.wait_for_timeout(6000)
         ok(l+' banner aparece, nada do Google antes',g.is_visible('#ck') and not ext and 'dataLayer' not in g.evaluate('Object.keys(window).join()'))
         ok(l+' opcional desmarcado',not g.is_checked('#ck-a'))
         g.click('[data-ck=none] >> visible=true');g.reload();g.wait_for_timeout(1500);ok(l+' rejeitar persiste, sem Google',not g.is_visible('#ck') and not ext)

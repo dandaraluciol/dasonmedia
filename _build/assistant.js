@@ -162,7 +162,9 @@
   }
   // envio pelo servidor próprio; se ele falhar, ou se o e-mail para a equipe não sair, o pedido também vai pelo Formspree
   function submitLead(d, box) {
-    return withSession(box, function (tok) { d.token = tok; return api("/api/lead", d); })
+    // a verificação tem até 7 s; depois disso o pedido segue pelo Formspree e o visitante não fica esperando
+    var late = false, wait = new Promise(function (res, rej) { setTimeout(function () { if (!S.tok) { late = true; rej(new Error("ts-timeout")); } }, 7000); });
+    return Promise.race([withSession(box, function (tok) { if (late) return new Promise(function () {}); d.token = tok; return api("/api/lead", d); }), wait])
       .then(function (j) {
         if (!j.ok) throw new Error("lead");
         if (!j.mail_team) { var c = {}; for (var k in d) c[k] = d[k]; c.message = (d.message || "") + "\n\nID no CRM: " + j.id; fsPost(c).catch(function () {}); }
