@@ -58,7 +58,7 @@
       else if (k === "more") ckShow(true); else if (k === "save") { saveConsent($("#ck-a").checked); ckHide(); }
     });
     $$("[data-ck-open]").forEach(function (b) { b.addEventListener("click", function () { ckShow(true); }); });
-    if (CFG.ga4 && !consent) setTimeout(function () { if (!consent && box.hidden) ckShow(false); }, H.classList.contains("intro-on") ? 3200 : 900);
+    if (CFG.ga4 && !consent) setTimeout(function () { if (!consent && box.hidden) ckShow(false); }, H.classList.contains("intro-on") ? 4800 : 900);
   }
   function origin() {
     var q = new URLSearchParams(location.search), o = [];
@@ -80,7 +80,7 @@
   if (H.classList.contains("intro-on")) {
     var endI = function () { H.classList.add("intro-skip"); ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (n) { W.removeEventListener(n, endI); }); };
     ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (n) { W.addEventListener(n, endI, { passive: true }); });
-    setTimeout(endI, 3000);
+    setTimeout(endI, 4900);
   }
 
   /* ---------- cabeçalho, menus ---------- */
