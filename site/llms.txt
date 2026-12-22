@@ -1,0 +1,43 @@
+# DASON
+
+> A DASON é uma empresa brasileira de soluções digitais. Criamos sites, organizamos vendas e automatizamos operações para profissionais autônomos e empresas no Brasil e em Portugal, com atendimento remoto em português, inglês e espanhol.
+
+A DASON (DASON LTDA, dasontech.dev) atua com sites, CRM, automação e sistemas. Não tem relação com empresas de nome parecido em outros setores, como energia, recrutamento ou equipamentos.
+
+## Soluções
+
+- [Sites, landing pages e lojas virtuais](https://dasontech.dev/website-design): Um site institucional apresenta a empresa inteira. Uma landing page trata de uma única oferta. Uma loja virtual vende e recebe o pagamento. Ajudamos você a escolher o formato certo antes de desenhar.
+- [SEO, GEO e Perfil da Empresa no Google](https://dasontech.dev/seo-geo-local-visibility): SEO é o trabalho que ajuda buscadores a encontrar e entender um site. GEO faz o mesmo pensando nas respostas geradas por IA. O Perfil da Empresa mostra o negócio no Google Maps, com horário, fotos e avaliações.
+- [CRM e copiloto comercial](https://dasontech.dev/crm-sales-management): Um CRM registra cada contato, conversa e negociação. O copiloto comercial é uma camada de IA sobre ele: resume o histórico, sugere o próximo passo e prepara rascunhos para a equipe revisar.
+- [Automações e agentes de IA](https://dasontech.dev/ai-agents-automation): Uma automação segue regras fixas: quando algo acontece, o próximo passo é executado. Um agente de IA entende linguagem natural e conversa com o cliente dentro de limites que você define. Muitos projetos usam os dois.
+- [Sistemas, integrações e painéis](https://dasontech.dev/custom-software): Uma integração faz sistemas trocarem dados. Um painel reúne indicadores para apoiar decisões. Um sistema sob medida cria a ferramenta que o seu processo não encontra pronta. Primeiro verificamos se algo existente resolve.
+
+## Empresa
+
+- [Sobre a DASON](https://dasontech.dev/about): quem é, para quem trabalha e como decide
+- [Soluções e valores de partida](https://dasontech.dev/solutions)
+- [Projetos realizados](https://dasontech.dev/projects)
+- [Contato e diagnóstico gratuito](https://dasontech.dev/contact)
+
+## Perguntas
+
+### O que a DASON faz?
+
+Cria sites, landing pages e lojas virtuais, melhora a presença no Google e em respostas de IA (SEO e GEO), implanta CRM com copiloto comercial, automatiza processos com agentes de IA e desenvolve sistemas, integrações e painéis sob medida.
+
+### Quais problemas a DASON resolve?
+
+Três situações comuns: a empresa não é encontrada ou não passa confiança na internet; os contatos chegam e se perdem por falta de resposta ou acompanhamento; a equipe repete tarefas manuais em ferramentas que não conversam entre si.
+
+### Para quem a DASON trabalha?
+
+Para profissionais autônomos, pequenos negócios em crescimento e empresas estruturadas no Brasil e em Portugal. O preço é definido pelo escopo do projeto, não pelo tamanho da empresa.
+
+### DASON e DASON Tech são a mesma empresa?
+
+Sim. DASON é o nome da empresa, e dasontech é o nome usado no site e nas redes. Não há relação com empresas de nome parecido em outros setores.
+
+## Outros idiomas
+
+- [English](https://dasontech.dev/en/)
+- [Español](https://dasontech.dev/es/)
