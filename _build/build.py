@@ -9,7 +9,7 @@ from content import *; import content as X, legal, demos
 PREVIEW = "--preview" in sys.argv
 CLEAN = "--cloudflare" in sys.argv  # Cloudflare: endereços sem .html, 301 e cabeçalhos de segurança
 OUT = os.path.abspath(sys.argv[sys.argv.index("--preview" if PREVIEW else "--cloudflare")+1]) if PREVIEW or CLEAN else REPO
-LIVE = False      # felicitapilates.com.br no ar? Em 22/12/2026 o domínio não tinha DNS: links para o site do cliente ficam ocultos.
+LIVE = True       # felicitapilates.com.br no ar, conferido em 24/12/2026. False volta a ocultar os links para o site do cliente.
 GA4 = "G-KV01H1KR00"          # ID de medição (G-XXXXXXX). Vazio = sem medição e sem aviso de cookies.
 TIKTOK = "https://www.tiktok.com/@dasontech"
 SITE = "https://dasontech.dev"; VER = __import__("hashlib").md5(b"".join(open(os.path.join(HERE,x),"rb").read() for x in ("site.css","site.js","3d.js","assistant.css","assistant.js"))+b"G").hexdigest()[:10]  # muda sempre que o código muda: o navegador nunca mistura versões

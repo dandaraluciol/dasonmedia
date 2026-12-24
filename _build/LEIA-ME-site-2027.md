@@ -40,5 +40,5 @@
 ## Pendências
 - Google Analytics: conta DASON (login dandaraluciol), ID G-KV01H1KR00, só mede após consentimento; recebendo dados. Falta marcar `generate_lead` como evento principal (em 23/12 ainda não aparecia na lista; o Google leva até 24 h). Compartilhamento de dados com o Google e medição automática de formulários desligados.
 - Perfil DASON TECH no Sortlist mostra Madrid. Dandara autorizou corrigir conforme o site; falta entrar com a conta que criou o perfil.
-- Formulário testado e e-mail recebido (confirmado pela Dandara). Endereço do Felicitá: número 03 (confirmado). Falta o DNS de felicitapilates.com.br (depois, virar `LIVE=True` em `build.py`; em 22/12 não havia registro A nem www).
+- Formulário testado e e-mail recebido (confirmado pela Dandara). Endereço do Felicitá: número 03 (confirmado). felicitapilates.com.br no ar e links ativados em 24/12 (`LIVE=True` em `build.py`).
 - Dados e imagens dos outros dois projetos; endereço completo para o Aviso legal; revisão jurídica e tributária.
