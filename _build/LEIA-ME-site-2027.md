@@ -27,6 +27,9 @@
 - Endereços da primeira versão do site redirecionam para a página equivalente (tabela OLD em `build.py`).
 - Google: reindexação de `/`, `/en/` e `/es/` pedida e sitemap reenviado em 23/12/2026.
 
+## Processo em sete etapas (24/12)
+- Página inicial (PT, EN, ES): diagnóstico gratuito, proposta personalizada, contrato, pagamento, briefing, construção e operação (`STEPS` em `content.py`). Mesma sequência do destaque "Contratar" no Instagram: mudar os dois juntos.
+
 ## Hospedagem: Cloudflare desde 22/12/2026
 - dasontech.dev está na Cloudflare (plano Free). Nameservers na conta Hostinger da Dandara: `archer.ns.cloudflare.com` e `cass.ns.cloudflare.com`. O domínio continua registrado na Hostinger (vence em 20/11/2027).
 - O site é servido pelo projeto `dason-site`, pela rota `dasontech.dev/*`. Em falha, a rota segue para o GitHub Pages, que fica como reserva: não desligar.
