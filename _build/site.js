@@ -232,6 +232,7 @@
     if (i !== needI) { needI = i; if (N3) N3.show(i); }
     track("need_selected", { need: b.getAttribute("data-need") });
   });
+  var sct = $(".sct-t"); if (sct) tabs(sct, function (i, b) { track("sector_selected", { sector: b.getAttribute("data-sect") }); });
   $$(".tabs").forEach(function (t) { var s = tabs(t, function (i, b) { var p = d.getElementById(b.getAttribute("aria-controls")); start(p); }); var m = /^#demo-(\w+)/.exec(location.hash); if (m) $$("button", t).forEach(function (b, i) { if (b.getAttribute("aria-controls") === "d-" + m[1]) s(i); }); });
 
   /* ---------- demonstrações: empresa fictícia, tudo no navegador ---------- */
@@ -301,7 +302,7 @@
   if ("IntersectionObserver" in W) { var di = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { di.unobserve(e.target); if (e.target._start) e.target._start(); } }); }, { threshold: .45 }); $$("[data-demo]").forEach(function (r) { di.observe(r); }); }
 
   /* ---------- projetos ---------- */
-  $$("[data-shots]").forEach(function (r) { var bs = $$(".chip", r), a = $(".dsk img", r), b = $(".mob img", r); bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); [[a, "data-d"], [b, "data-m"]].forEach(function (z) { z[0].src = x.getAttribute(z[1]); z[0].alt = x.getAttribute(z[1] + "alt"); z[0].classList.remove("sw-in"); void z[0].offsetWidth; z[0].classList.add("sw-in"); }); }); }); });
+  $$("[data-shots]").forEach(function (r) { var bs = $$(".chip", r), a = $(".dsk img", r), b = $(".mob img", r); bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); [[a, "data-d"], [b, "data-m"]].forEach(function (z) { var u0 = x.getAttribute(z[1]); if (z[0].srcset) z[0].srcset = u0 + " 1280w, " + u0.replace(".webp", "-2x.webp") + " 2240w"; z[0].src = u0; z[0].alt = x.getAttribute(z[1] + "alt"); z[0].classList.remove("sw-in"); void z[0].offsetWidth; z[0].classList.add("sw-in"); }); }); }); });
   $$(".cmp").forEach(function (c) {
     var r = $("input", c), bs = $$(".cmpb .chip", c.closest(".ba")), t;
     function to(v, an) { clearTimeout(t); c.classList.toggle("mv", !!an && !RM); r.value = v; c.style.setProperty("--x", v + "%"); bs.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-x") === +v)); }); }
@@ -325,6 +326,7 @@
     var lang = (H.lang || "pt").slice(0, 2), el = f.elements, q = new URLSearchParams(location.search), started = false, sum = $("#ferr"), T = TXT.form;
     var nq = q.get("need"), sq = q.get("s");
     if (sq && $('option[value="' + CSS.escape(sq) + '"]', el.solution)) el.solution.value = sq; else if (nq && $('option[value="' + CSS.escape(nq) + '"]', el.solution)) el.solution.value = nq;
+    var sg = (TXT.seg || {})[q.get("seg")]; if (sg && !el.company.value) el.company.value = sg;
     f.addEventListener("focusin", function () { if (!started) { started = true; track("form_start", { form: "contact" }); } });
     var budget = function () { var e = el.country.value === "Portugal" ? "eur" : (el.country.value === "Brasil" ? "brl" : ""); $$("option[data-c]", el.budget).forEach(function (o) { o.hidden = o.disabled = !!e && o.getAttribute("data-c") !== e; }); var so = el.budget.selectedOptions[0]; if (so && so.disabled) el.budget.value = ""; };
     el.country.addEventListener("change", budget); budget();

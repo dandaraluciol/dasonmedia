@@ -1,11 +1,11 @@
 {
 "about": [
-"3b5088fc00920ddbfa951af8c213825c",
-"2026-12-23"
+"1a4db5f2d293a0cba772ff8800f11e0c",
+"2026-12-26"
 ],
 "ai-agents-automation": [
-"ab4a29055a19aa606a9d02cd96e13a51",
-"2026-12-23"
+"f401543589e5402cac8119e6db4bafed",
+"2026-12-26"
 ],
 "ai-use": [
 "082cc92739e25c08228541711625de1c",
@@ -16,8 +16,8 @@
 "2026-12-23"
 ],
 "contact": [
-"ae6b6e17a686d55a9430589183f31bb9",
-"2026-12-23"
+"2d60a3638216864a0134d882bce9fbc4",
+"2026-12-26"
 ],
 "contracting": [
 "5dfd1492563a3952ccd623eb0ccd3a21",
@@ -28,20 +28,20 @@
 "2026-12-23"
 ],
 "crm-sales-management": [
-"081c0e8547b183a11e5c7501ebedc9a1",
-"2026-12-23"
+"6547409f67e108dd23a49a65e6f685d0",
+"2026-12-26"
 ],
 "custom-software": [
-"3f0f9f8fd0a8f83ec33550c28f2d738a",
-"2026-12-23"
+"22805808d41ebe4b985ffc5c2ba7c25c",
+"2026-12-26"
 ],
 "en/about": [
-"0ca6ea39af1c0260691f8743bee16123",
-"2026-12-23"
+"149606e7b03c4781d03931cd77a698d6",
+"2026-12-26"
 ],
 "en/ai-agents-automation": [
-"331885f4edb34b1a76abbda389227e2b",
-"2026-12-23"
+"4a5cd00bf1fe54fe2b4b82c90ca323c1",
+"2026-12-26"
 ],
 "en/ai-use": [
 "3fc32e6b024c0a52e2ea3648132a883e",
@@ -52,8 +52,8 @@
 "2026-12-23"
 ],
 "en/contact": [
-"a10cb5340d914a0ab3cf930735c348b5",
-"2026-12-23"
+"e35913b5cefa115d39831c4038940957",
+"2026-12-26"
 ],
 "en/contracting": [
 "bfa1264e37e158e631dc29d61c52cc83",
@@ -64,16 +64,16 @@
 "2026-12-23"
 ],
 "en/crm-sales-management": [
-"9a58ce86f4f96cb8eabdda08fd7cbc8a",
-"2026-12-23"
+"34103a2d44bfeff08b6f836dc5350cdd",
+"2026-12-26"
 ],
 "en/custom-software": [
-"b0da05395fef4df9410c3f94da6ce1f9",
-"2026-12-23"
+"2e514faaa7df4c940584f869fd5b1b3b",
+"2026-12-26"
 ],
 "en/index": [
-"98c603e05376b4095c4bc330b16d7aa5",
-"2026-12-24"
+"130efce6048a39effb9fca1eea584c11",
+"2026-12-26"
 ],
 "en/intellectual-property": [
 "7f72ae22e3dd058dc0dbd9886c18bed9",
@@ -96,36 +96,36 @@
 "2026-12-23"
 ],
 "en/projects": [
-"066f3ffa6cc894f4084671e08ca924d4",
-"2026-12-24"
+"c81d8971c581190eff0989aab971b990",
+"2026-12-26"
 ],
 "en/refunds": [
 "411bfec02266b366ca87efbd22046052",
 "2026-12-23"
 ],
 "en/seo-geo-local-visibility": [
-"13cc06811d725c6b69cad33d35626a71",
-"2026-12-23"
+"330186a270200266a4136bbe80ba13a3",
+"2026-12-26"
 ],
 "en/solutions": [
-"3530399d1ab21ab23ddc6bacbe0bd0ee",
-"2026-12-23"
+"30bc03f6686f047fa7c4ac059148bfc3",
+"2026-12-26"
 ],
 "en/terms": [
 "d8007d51ceb9db8f7e213fc3ed6191a1",
 "2026-12-23"
 ],
 "en/website-design": [
-"3b524739544b434038de2f9a14be7d60",
-"2026-12-23"
+"a430b93b836f24cdb143810e191a80aa",
+"2026-12-26"
 ],
 "es/about": [
-"63812bffe25fa4844813fb97f5ca937f",
-"2026-12-23"
+"fc1ff49e8e3b1c16a0fb6f3295e67b91",
+"2026-12-26"
 ],
 "es/ai-agents-automation": [
-"6da4f66a79d126d980d203a475e69ae8",
-"2026-12-23"
+"c37e5f52bafbd99892f901768b690cdc",
+"2026-12-26"
 ],
 "es/ai-use": [
 "0b204231d23fc6c7cc1115536d237f7d",
@@ -136,8 +136,8 @@
 "2026-12-23"
 ],
 "es/contact": [
-"cfc9ed66637736f754147b6d7589f11a",
-"2026-12-23"
+"01ee9925347e9ea024757097c0e22fe8",
+"2026-12-26"
 ],
 "es/contracting": [
 "ffd2b6b241019e7e215dc41efaa34b31",
@@ -148,16 +148,16 @@
 "2026-12-23"
 ],
 "es/crm-sales-management": [
-"93a29df750fc33a31293552490fb2c93",
-"2026-12-23"
+"16e3e167360ce614bca9fcdea6902e52",
+"2026-12-26"
 ],
 "es/custom-software": [
-"81397c94228df2ab8cc2e0ea1920265e",
-"2026-12-23"
+"bfee7c252cd7d12eb6ab675a06493b6b",
+"2026-12-26"
 ],
 "es/index": [
-"cb1710cc542e4643a3f5b36d719b3067",
-"2026-12-24"
+"56ff8f270b4d88bededecb947200c602",
+"2026-12-26"
 ],
 "es/intellectual-property": [
 "c35d3611801ed150d72aad39b4f993d5",
@@ -180,32 +180,32 @@
 "2026-12-23"
 ],
 "es/projects": [
-"a1ae50480a6854eb48f5648c26d2ff5c",
-"2026-12-24"
+"74c5e84bf4adcaa383f4410f1c0bbfb1",
+"2026-12-26"
 ],
 "es/refunds": [
 "44e0eda348f2d14b0626b2d36fa55958",
 "2026-12-23"
 ],
 "es/seo-geo-local-visibility": [
-"24d1838d619f4726613c247ef0c7234a",
-"2026-12-23"
+"cc22dc527ed8b929e52a2300c2c20ca4",
+"2026-12-26"
 ],
 "es/solutions": [
-"6ffb068cfe9adcd21927755fcb43f03e",
-"2026-12-23"
+"c9e58eff110a498378e392cc4bd8c9d2",
+"2026-12-26"
 ],
 "es/terms": [
 "6fad5964166cfedbdb1fb98b979519f9",
 "2026-12-23"
 ],
 "es/website-design": [
-"2e122cdb6fe2b18646822c0dc71dca9f",
-"2026-12-23"
+"c24d36648d0586c5e963ec105b6a5e00",
+"2026-12-26"
 ],
 "index": [
-"6ac4802abfc236b17530cbbac94ac848",
-"2026-12-24"
+"6570e8302156a68f343d840af57f34ee",
+"2026-12-26"
 ],
 "intellectual-property": [
 "871e74f27b0755648035c3951a5a6bbd",
@@ -228,27 +228,27 @@
 "2026-12-23"
 ],
 "projects": [
-"d6a6d907a1e805f1df74c654920c88af",
-"2026-12-24"
+"f3bcd412505f1210cc4caaa94a3c66bc",
+"2026-12-26"
 ],
 "refunds": [
 "a6e66f21e529ce9e922e97581828b382",
 "2026-12-23"
 ],
 "seo-geo-local-visibility": [
-"877d795a1f73e985f9eb60180f8f8216",
-"2026-12-23"
+"d44afb5c5fa6e0056f917a02eb432278",
+"2026-12-26"
 ],
 "solutions": [
-"36cc33a4366caf166dc0216b846fbe5e",
-"2026-12-23"
+"f60cb74a2156185bbb1fbdb97d90cbd7",
+"2026-12-26"
 ],
 "terms": [
 "d64d6ba1d0a60c784c75f148be6461b5",
 "2026-12-23"
 ],
 "website-design": [
-"e070ae8c3214604a6b4c1f66f0141e58",
-"2026-12-23"
+"8137350792f64517f8f3dd252f0bc243",
+"2026-12-26"
 ]
 }

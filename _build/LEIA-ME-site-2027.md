@@ -27,6 +27,16 @@
 - Endereços da primeira versão do site redirecionam para a página equivalente (tabela OLD em `build.py`).
 - Google: reindexação de `/`, `/en/` e `/es/` pedida e sitemap reenviado em 23/12/2026.
 
+## Evolução de 26/12/2026 (aguardando "publicar")
+- Início: seção "O que muda na sua rotina" com sete setores (`SECT` em `content.py`). São exemplos de aplicação, nunca projetos realizados. O botão de cada setor preenche a solução e a atividade no formulário (`?s=` e `?seg=`).
+- Soluções: "O que cada valor cobre" (`cost`), "Mensalidade opcional" e custos de terceiros por solução (`EXT`). Preços não mudaram.
+- Sobre: "Segurança e responsabilidade" (`#seguranca`). Cada frase vem das Condições de Contratação, da Privacidade ou dos Direitos autorais: mudar os dois juntos.
+- Contato e confirmação: o que acontece depois do envio, "dias úteis" sem número de horas. No celular o formulário vem antes da explicação.
+- Decisão definitiva: sem fundadores, equipe, rostos ou biografias da DASON no site.
+- Etiquetas "Projeto real" e "Demonstração, dados fictícios".
+- Corrigido: na versão Cloudflare, o botão das páginas de solução perdia a solução escolhida.
+- Imagens fixas do 3D: geradas da própria cena por `make_stills.py` (640, 1280 e 1920 px). Telas do Felicitá em 1280 e 2240 px. Instagram em 1922 px: o "antes" é o print original ampliado, sem alterar conteúdo.
+
 ## Processo em sete etapas (24/12)
 - Página inicial (PT, EN, ES): diagnóstico gratuito, proposta personalizada, contrato, pagamento, briefing, construção e operação (`STEPS` em `content.py`). Mesma sequência do destaque "Contratar" no Instagram: mudar os dois juntos.
 
