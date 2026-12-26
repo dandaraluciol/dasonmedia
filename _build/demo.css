@@ -2,8 +2,8 @@
 .demo-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;margin-bottom:clamp(20px,2.2vw,32px)}
 .demo-t h3{font-size:clamp(1.45rem,2.1vw,2.1rem)}.demo-t p{color:var(--n300);margin-top:8px;max-width:58ch;font-size:1rem}
 .dc{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;justify-content:flex-end}
-.demo-v{perspective:2200px}
-.win{background:#fff;color:var(--k);border-radius:16px;overflow:hidden;font-size:.9rem;line-height:1.4;min-width:0;height:600px;transform:rotateX(var(--wy,0deg)) rotateY(var(--wx,0deg));transition:transform .6s var(--ease);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px #000}
+
+.win{background:#fff;color:var(--k);border-radius:16px;overflow:hidden;font-size:.9rem;line-height:1.4;min-width:0;height:600px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px #000}
 .win h4,.win h5{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.02em}.win h4{font-size:1.15rem}.win h5{font-size:.86rem;color:var(--n600);font-weight:500;letter-spacing:0}
 .win small{font-size:.8rem;color:var(--n600)}.win p{margin:0;max-width:none;color:inherit;font-size:inherit}
 .cap{font-size:.84rem;line-height:1.4;color:#a2a2aa;margin-top:18px}

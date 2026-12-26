@@ -35,7 +35,11 @@
 - Decisão definitiva: sem fundadores, equipe, rostos ou biografias da DASON no site.
 - Etiquetas "Projeto real" e "Demonstração, dados fictícios".
 - Corrigido: na versão Cloudflare, o botão das páginas de solução perdia a solução escolhida.
-- Imagens fixas do 3D: geradas da própria cena por `make_stills.py` (640, 1280 e 1920 px). Telas do Felicitá em 1280 e 2240 px. Instagram em 1922 px: o "antes" é o print original ampliado, sem alterar conteúdo.
+- Imagens fixas do 3D: geradas da própria cena por `make_stills.py` (640, 1280, 1920 e 2560 px).
+- Telas do Felicitá: sempre fotografadas por `make_case_shots.py` (versão `v3`), nunca ampliadas. Três famílias: `-d-` computador, `-t-` tela de computador vista no celular (letras maiores) e `-m-` celular. O navegador escolhe o tamanho certo.
+- Instagram: `instagram-antes.webp` é o print original (961 px), sem ampliação nem filtro. O "depois" é uma representação.
+- Não usar rotação 3D em CSS (perspective, rotateX, rotateY) sobre telas ou demonstrações: o navegador redesenha a imagem e ela perde nitidez. O movimento das molduras anda em pixels inteiros.
+- Nunca ampliar, recriar ou filtrar imagem real para esconder baixa qualidade: pedir o arquivo original.
 
 - Hospedagem dos sites incluída na mensalidade (confirmado pela Dandara em 26/12/2026). Sem mensalidade, é contratada à parte. Domínio, licenças e consumo: custo de terceiros.
 - Privacidade e Aviso legal: hospedagem corrigida para Cloudflare, com reserva no GitHub Pages.
@@ -64,6 +68,6 @@
 ## Cases (27/12/2026, aguardando envio)
 - `projects` virou a página principal de cases: um card por case (mockup, segmento, uma linha, soluções e "Ver projeto completo"). Com menos de 3 cases aparece o card "O próximo case pode ser o seu", que leva ao contato. Nunca preencher com projetos inventados.
 - Cada case tem página própria em `projects/<slug>` (PT, EN, ES): contexto, "Implementado no negócio" (etiqueta "Projeto real"), Instagram como bônus, "Demonstrações do ecossistema" em abas (etiqueta "Demonstração, dados fictícios") e "Todos os cases".
-- Novo case: acrescentar um dicionário em `_build/cases.py` (textos em T(pt,en,es)) e as imagens em `assets/cases/` (1280 px, -2x 2240 px e celular 540 x 1169). Vídeos: preencher `videos` com src, poster e título; a seção só aparece quando houver vídeo.
+- Novo case: acrescentar um dicionário em `_build/cases.py` (textos em T(pt,en,es)) e as imagens em `assets/cases/`, geradas por `make_case_shots.py` (no dicionário vai só o nome base, como `felicita-site`). Vídeos: preencher `videos` com src, poster e título; a seção só aparece quando houver vídeo.
 - Demonstrações interativas do Felicitá em `demo/felicita/` (sistema, `aluna/` e `raio-x/`), com noindex. Fora do Claude usam respostas roteirizadas. O build copia `demo/` para a prévia e para a Cloudflare.
 - A página inicial mostra até 3 cards de cases e o link "Todos os cases".

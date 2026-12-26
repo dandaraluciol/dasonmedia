@@ -122,7 +122,7 @@
     if (hd) hd.classList.toggle("solid", y > 24);
     if (steps) { r = steps.getBoundingClientRect(); var q = clamp((vh * .62 - r.top) / r.height, 0, 1); if (RM) q = 1; steps.style.setProperty("--p", q.toFixed(3)); sli.forEach(function (l) { l.classList.toggle("on", RM || l.getBoundingClientRect().top < vh * .62); }); }
     if (fin && !RM) { r = fin.getBoundingClientRect(); fin.style.setProperty("--fp", clamp((vh - r.top) / vh, 0, 1).toFixed(3)); }
-    if (!RM) mob.forEach(function (m) { r = m.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) m.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) / vh * -46).toFixed(1) + "px"); });
+    if (!RM) mob.forEach(function (m) { r = m.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) m._py = (r.top + r.height / 2 - vh / 2) / vh * (innerWidth < 821 ? -23 : -46); if (m._mv) m._mv(); });
     if (top) top.classList.toggle("on", y > vh * 1.6);
     if (bar) { var ft = $(".ft"), fr = ft ? ft.getBoundingClientRect().top : 9e9; var see = ctas.some(function (c) { var q = c.getBoundingClientRect(); return q.width && q.bottom > 70 && q.top < vh; }), bo = y > vh * .75 && fr > vh * .8 && !see; bar.classList.toggle("on", bo); d.body.classList.toggle("bar-on", bo && innerWidth < 821); }
   }
@@ -179,7 +179,10 @@
   }
   if (!RM) $$(".shot").forEach(function (s) {
     var a = 0, b = 0, x = 0, y = 0, on = false, raf = 0, last = 0;
-    function set() { s.style.setProperty("--tx", x.toFixed(2)); s.style.setProperty("--ty", y.toFixed(2)); }
+    /* só pixels inteiros da tela: posição fracionada ou rotação borra a imagem */
+    var m = $(".mob", s), px = function (v) { var r = W.devicePixelRatio || 1; return Math.round(v * r) / r + "px"; };
+    function set() { var k = innerWidth < 821 ? .5 : 1; m.style.setProperty("--mvx", px(x * 20 * k)); m.style.setProperty("--mvy", px((m._py || 0) + y * 16 * k)); }
+    m._mv = set;
     function fr(t) {
       raf = 0; var dt = last ? Math.min((t - last) / 1000, .1) : .016, k = 1 - Math.exp(-7 * dt); last = t;
       if (!FINE) { var q = s.getBoundingClientRect(); a = Math.sin(t / 1700) * .55; b = clamp((q.top + q.height / 2 - innerHeight / 2) / innerHeight * 2, -1, 1) * -.8; }
@@ -239,7 +242,6 @@
   var D = TXT.demo || {};
   function press(bs, b) { bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }
   function li(ul, t) { var l = d.createElement("li"); l.textContent = t; ul.appendChild(l); return l; }
-  if (FINE && !RM) $$(".demo-v").forEach(function (v) { var w = $(".win", v); v.addEventListener("pointermove", function (e) { var r = v.getBoundingClientRect(); w.style.setProperty("--wx", ((e.clientX - r.left) / r.width - .5) * 2.6 + "deg"); w.style.setProperty("--wy", ((e.clientY - r.top) / r.height - .5) * -2 + "deg"); }); v.addEventListener("pointerleave", function () { w.style.setProperty("--wx", "0deg"); w.style.setProperty("--wy", "0deg"); }); });
   $$(".js-site").forEach(function (r) {
     var w = $(".store", r), vb = $$(".demo-t .chip", r), sw = $$(".sw", r), im = $(".s-im img", r), base = im.getAttribute("src").replace(/poltrona_.*$/, ""), bag = 0;
     vb.forEach(function (b) { b.addEventListener("click", function () { press(vb, b); w.setAttribute("data-v", b.getAttribute("data-v")); }); });
@@ -302,7 +304,7 @@
   if ("IntersectionObserver" in W) { var di = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { di.unobserve(e.target); if (e.target._start) e.target._start(); } }); }, { threshold: .45 }); $$("[data-demo]").forEach(function (r) { di.observe(r); }); }
 
   /* ---------- projetos ---------- */
-  $$("[data-shots]").forEach(function (r) { var bs = $$(".chip", r), a = $(".dsk img", r), b = $(".mob img", r); bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); [[a, "data-d"], [b, "data-m"]].forEach(function (z) { var u0 = x.getAttribute(z[1]); if (z[0].srcset) z[0].srcset = u0 + " 1280w, " + u0.replace(".webp", "-2x.webp") + " 2240w"; z[0].src = u0; z[0].alt = x.getAttribute(z[1] + "alt"); z[0].classList.remove("sw-in"); void z[0].offsetWidth; z[0].classList.add("sw-in"); }); }); }); });
+  $$("[data-shots]").forEach(function (r) { var bs = $$(".chip", r), a = $(".dsk img", r), b = $(".mob img", r); bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); [[a, "data-d"], [b, "data-m"]].forEach(function (z) { var sw = function (el, k) { ["srcset", "src"].forEach(function (p) { if (el[p]) el.setAttribute(p, el.getAttribute(p).replace(/\S+(?=-\d+\.webp)/g, x.getAttribute(k))); }); }; if (z[1] === "data-d") sw($(".dsk source", r), "data-t"); sw(z[0], z[1]); z[0].alt = x.getAttribute(z[1] + "alt"); z[0].classList.remove("sw-in"); void z[0].offsetWidth; z[0].classList.add("sw-in"); }); }); }); });
   $$(".cmp").forEach(function (c) {
     var r = $("input", c), bs = $$(".cmpb .chip", c.closest(".ba")), t;
     function to(v, an) { clearTimeout(t); c.classList.toggle("mv", !!an && !RM); r.value = v; c.style.setProperty("--x", v + "%"); bs.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-x") === +v)); }); }

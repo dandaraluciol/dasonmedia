@@ -19,7 +19,7 @@ with sync_playwright() as p:
           const t=setInterval(()=>{if(!h.classList.contains('gl-on'))return;clearInterval(t);setTimeout(()=>{const w=a.world;w.r.render(w.s,w.cam);ok(w.r.domElement.toDataURL('image/png'))},600)},200)})""", [kind, i, W, H])
         im = Image.open(io.BytesIO(base64.b64decode(d.split(",")[1]))).convert("RGBA"); fw, fh = im.size; cw, ch = round(fw/Z), round(fh/Z)
         im = im.crop(((fw-cw)//2, (fh-ch)//2, (fw-cw)//2+cw, (fh-ch)//2+ch)).convert("RGBa")
-        for s in ((640,1280) if name == "hm" else (640,1280,1920)):
+        for s in ((640,1280) if name == "hm" else (640,1280,1920,2560)):
             o = im.resize((s, round(s*H/W)), Image.LANCZOS).convert("RGBA"); f = f"{R}/{name}-{s}.webp"; o.save(f, quality=86, alpha_quality=95, method=6); print(os.path.basename(f), o.size, os.path.getsize(f)//1024, "KB")
         c.close()
     b.close()
