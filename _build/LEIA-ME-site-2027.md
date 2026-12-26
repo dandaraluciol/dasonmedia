@@ -71,3 +71,10 @@
 - Novo case: acrescentar um dicionário em `_build/cases.py` (textos em T(pt,en,es)) e as imagens em `assets/cases/`, geradas por `make_case_shots.py` (no dicionário vai só o nome base, como `felicita-site`). Vídeos: preencher `videos` com src, poster e título; a seção só aparece quando houver vídeo.
 - Demonstrações interativas do Felicitá em `demo/felicita/` (sistema, `aluna/` e `raio-x/`), com noindex. Fora do Claude usam respostas roteirizadas. O build copia `demo/` para a prévia e para a Cloudflare.
 - A página inicial mostra até 3 cards de cases e o link "Todos os cases".
+
+## Três momentos e Site Essencial (aprovado pela Dandara em 26/12/2026)
+- Começar, Crescer e Escalar: faixa "Por onde começar" na página Soluções (`MOM` em `content.py`). Os preços anteriores não mudaram.
+- Site Essencial (`ESS` e `PRICE["ess"]`): R$ 1.190 / 240 €, mensalidade opcional R$ 120 / 25 €. Página adicional R$ 350 / 70 € (até 3 no total), agenda R$ 490 / 100 €. Perfil da Empresa no Google (`PRICE["gbp"]`): R$ 590 / 120 €.
+- Escopo fechado: textos do cliente, estrutura padronizada, 1 rodada de ajustes (também em Contratação e em Alterações e Revisões), 30 dias para falhas.
+- Crédito de R$ 500 no site completo em até 6 meses depois da entrega: só no Brasil. Valor em euros não aprovado.
+- Formulário: opção "Site Essencial" (`?s=essential`) e faixas "Até R$ 2 mil" e "Até 400 €".

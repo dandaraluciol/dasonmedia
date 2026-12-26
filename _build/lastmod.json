@@ -12,16 +12,16 @@
 "2026-12-23"
 ],
 "changes": [
-"e99038c90e49c81f480a07e92b7c9254",
-"2026-12-23"
+"cbcfac320586d65dc2d3fa8641b19b85",
+"2026-12-26"
 ],
 "contact": [
-"2d60a3638216864a0134d882bce9fbc4",
+"5ab1faefbdd171ecbfb9cfb106bf1983",
 "2026-12-26"
 ],
 "contracting": [
-"5dfd1492563a3952ccd623eb0ccd3a21",
-"2026-12-23"
+"bc3ea6e6da6d8c8104fc6e43c1f15fde",
+"2026-12-26"
 ],
 "cookies": [
 "6e58dbff2242b41daabf66f78458590e",
@@ -48,16 +48,16 @@
 "2026-12-23"
 ],
 "en/changes": [
-"a4c44899ee5a0c2cf5fce8cdb68946db",
-"2026-12-23"
+"516889aea8fcf8950179fe6add53afb3",
+"2026-12-26"
 ],
 "en/contact": [
-"e35913b5cefa115d39831c4038940957",
+"83c6db0e9e47f31a81c4aa4e8cd85bb2",
 "2026-12-26"
 ],
 "en/contracting": [
-"bfa1264e37e158e631dc29d61c52cc83",
-"2026-12-23"
+"59fc71e4195bd13bb2e2a30754caf88d",
+"2026-12-26"
 ],
 "en/cookies": [
 "f5a243da43673fb3591803efafffffcc",
@@ -72,7 +72,7 @@
 "2026-12-26"
 ],
 "en/index": [
-"a32b578069044b6fd45f9233fe440408",
+"9948038f287b5e60e2c58493ee49cc3d",
 "2026-12-26"
 ],
 "en/intellectual-property": [
@@ -108,11 +108,11 @@
 "2026-12-23"
 ],
 "en/seo-geo-local-visibility": [
-"330186a270200266a4136bbe80ba13a3",
+"e3d7fc006a6656ea610d3b1b469a60f9",
 "2026-12-26"
 ],
 "en/solutions": [
-"a2262152cdf5f732b858be3a9340900b",
+"1ec3cee0dad8dea790e222a15a5b664b",
 "2026-12-26"
 ],
 "en/terms": [
@@ -120,7 +120,7 @@
 "2026-12-23"
 ],
 "en/website-design": [
-"38d9a6006f7bd84fdd8c6fbfc2607ae9",
+"d159be2b2b4f0ad639f631bc207bfe21",
 "2026-12-26"
 ],
 "es/about": [
@@ -136,16 +136,16 @@
 "2026-12-23"
 ],
 "es/changes": [
-"29216e58f3cf0dcf48a3472ce1c5ab2d",
-"2026-12-23"
+"bb7824625d827212326c972102ac6e75",
+"2026-12-26"
 ],
 "es/contact": [
-"01ee9925347e9ea024757097c0e22fe8",
+"8a2aec228e519447a1e77555b56a5bf5",
 "2026-12-26"
 ],
 "es/contracting": [
-"ffd2b6b241019e7e215dc41efaa34b31",
-"2026-12-23"
+"97b0fd80e05b4f48489957e6a6ce2cd3",
+"2026-12-26"
 ],
 "es/cookies": [
 "77da922cf660d33d44aa71459c4f09b2",
@@ -160,7 +160,7 @@
 "2026-12-26"
 ],
 "es/index": [
-"13e960717cda5497304e0ecf41e643c7",
+"296256cb8b0d0d44a3d4fd0b18be8d2e",
 "2026-12-26"
 ],
 "es/intellectual-property": [
@@ -196,11 +196,11 @@
 "2026-12-23"
 ],
 "es/seo-geo-local-visibility": [
-"cc22dc527ed8b929e52a2300c2c20ca4",
+"b05b8031a17b3269421eab1be94cd714",
 "2026-12-26"
 ],
 "es/solutions": [
-"c9166fa01f8b38c313b970e55fcf485a",
+"6424a313c83cb076220d42c616bb2f82",
 "2026-12-26"
 ],
 "es/terms": [
@@ -208,11 +208,11 @@
 "2026-12-23"
 ],
 "es/website-design": [
-"ff3affe1118abe6742bb159abc72750f",
+"ff99fb94ed55b670ae6bdede3d13a6f5",
 "2026-12-26"
 ],
 "index": [
-"1cef516382f68e3015e4a453da411890",
+"2ef2f34f7fb618651c324d5c257c9439",
 "2026-12-26"
 ],
 "intellectual-property": [
@@ -248,11 +248,11 @@
 "2026-12-23"
 ],
 "seo-geo-local-visibility": [
-"d44afb5c5fa6e0056f917a02eb432278",
+"30375a9ebf2082485ee1e31b748a8e95",
 "2026-12-26"
 ],
 "solutions": [
-"15aa88d922dba201123130b0e6129750",
+"d24e4c4a8f2784527cba679fe643ce00",
 "2026-12-26"
 ],
 "terms": [
@@ -260,7 +260,7 @@
 "2026-12-23"
 ],
 "website-design": [
-"32b429d8492162a33bb4f334408be5e1",
+"8d6281c035d688c161b16e990e0640bb",
 "2026-12-26"
 ]
 }

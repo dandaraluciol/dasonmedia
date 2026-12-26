@@ -407,3 +407,12 @@ main{overflow-x:clip}
 .shot picture{display:block}
 /* 26/12/2026: molduras e demonstrações sem rotação 3D. Em telas de 125% e no iPhone ela redesenha a imagem e tira ~30% da nitidez.
    O movimento é só deslocamento em pixels inteiros (site.js, função set). */
+
+/* Por onde começar: ponto, linha, estrutura */
+.mom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:50px;border-top:1px solid var(--k)}
+.mom li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:40px clamp(18px,3vw,44px) 8px 0}.mom li+li{padding-left:clamp(18px,3vw,44px)}
+.mom li::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--k);transform:translateY(-50%)}.mom li+li::before{left:clamp(18px,3vw,44px)}.mom li:nth-child(2)::before{width:20px;height:20px}.mom li:nth-child(3)::before{width:30px;height:30px}
+.mom h3{font-size:clamp(1.5rem,2vw,2rem)}.mom p{line-height:1.5}.mom .mw{color:var(--n600)}.mom .ppr{margin-top:auto;padding-top:10px}
+.esp{margin:34px 0 44px}.inv.esx li{grid-template-columns:1.2fr 1.6fr .6fr}
+#essencial,#comecar,#combinacoes,#investment{scroll-margin-top:70px}
+@media(max-width:820px){.mom{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--k);margin-left:14px}.mom li,.mom li+li{padding:0 0 46px 30px}.mom li:last-child{padding-bottom:0}.mom li::before,.mom li+li::before{left:0;top:14px;transform:translate(-50%,-50%)}.inv.esx li{grid-template-columns:1fr auto}.inv.esx li b{grid-column:1/-1}}
