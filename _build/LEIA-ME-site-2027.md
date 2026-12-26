@@ -60,3 +60,10 @@
 - Perfil DASON TECH no Sortlist mostra Madrid. Dandara autorizou corrigir conforme o site; falta entrar com a conta que criou o perfil.
 - Formulário testado e e-mail recebido (confirmado pela Dandara). Endereço do Felicitá: número 03 (confirmado). felicitapilates.com.br no ar e links ativados em 24/12 (`LIVE=True` em `build.py`).
 - Dados e imagens dos outros dois projetos; endereço completo para o Aviso legal; revisão jurídica e tributária.
+
+## Cases (27/12/2026, aguardando envio)
+- `projects` virou a página principal de cases: um card por case (mockup, segmento, uma linha, soluções e "Ver projeto completo"). Com menos de 3 cases aparece o card "O próximo case pode ser o seu", que leva ao contato. Nunca preencher com projetos inventados.
+- Cada case tem página própria em `projects/<slug>` (PT, EN, ES): contexto, "Implementado no negócio" (etiqueta "Projeto real"), Instagram como bônus, "Demonstrações do ecossistema" em abas (etiqueta "Demonstração, dados fictícios") e "Todos os cases".
+- Novo case: acrescentar um dicionário em `_build/cases.py` (textos em T(pt,en,es)) e as imagens em `assets/cases/` (1280 px, -2x 2240 px e celular 540 x 1169). Vídeos: preencher `videos` com src, poster e título; a seção só aparece quando houver vídeo.
+- Demonstrações interativas do Felicitá em `demo/felicita/` (sistema, `aluna/` e `raio-x/`), com noindex. Fora do Claude usam respostas roteirizadas. O build copia `demo/` para a prévia e para a Cloudflare.
+- A página inicial mostra até 3 cards de cases e o link "Todos os cases".
