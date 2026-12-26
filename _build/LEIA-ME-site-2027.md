@@ -43,7 +43,7 @@
 
 ## Assistente de IA (Cloudflare Worker `dason-api`)
 - O texto que ele conhece fica na constante `KB` do Worker (painel da Cloudflare, Edit code). Cópia em `_build/assistente-base.txt`. Preço, mensalidade ou processo mudou no site? Mudar os dois.
-- 26/12/2026: versão 1f933511. Trocada a tabela antiga por porte pelos preços aprovados em 22/12; hospedagem incluída na mensalidade dos sites; licenças e consumo como custo de terceiros; sete etapas. Para voltar atrás: versão e2874ad8, em Deployments.
+- 26/12/2026: versão 4a56bd37. Plano anual retirado a pedido da Dandara. Trocada a tabela antiga por porte pelos preços aprovados em 22/12; hospedagem incluída na mensalidade dos sites; licenças e consumo como custo de terceiros; sete etapas. Para voltar atrás: versão e2874ad8, em Deployments.
 
 ## Processo em sete etapas (24/12)
 - Página inicial (PT, EN, ES): diagnóstico gratuito, proposta personalizada, contrato, pagamento, briefing, construção e operação (`STEPS` em `content.py`). Mesma sequência do destaque "Contratar" no Instagram: mudar os dois juntos.
