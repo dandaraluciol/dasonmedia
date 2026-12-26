@@ -37,6 +37,7 @@
 - Corrigido: na versão Cloudflare, o botão das páginas de solução perdia a solução escolhida.
 - Imagens fixas do 3D: geradas da própria cena por `make_stills.py` (640, 1280 e 1920 px). Telas do Felicitá em 1280 e 2240 px. Instagram em 1922 px: o "antes" é o print original ampliado, sem alterar conteúdo.
 
+- Hospedagem dos sites incluída na mensalidade (confirmado pela Dandara em 26/12/2026). Sem mensalidade, é contratada à parte. Domínio, licenças e consumo: custo de terceiros.
 - Privacidade e Aviso legal: hospedagem corrigida para Cloudflare, com reserva no GitHub Pages.
 - Ao trocar uma imagem de `assets/r/` ou `assets/cases/`, mudar também o nome do arquivo: o navegador guarda as imagens por 30 dias.
 
