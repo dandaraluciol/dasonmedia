@@ -142,6 +142,8 @@
 /pt/custom-software.html /custom-software 301
 /pt/projects /projects 301
 /pt/projects.html /projects 301
+/pt/projects/felicita /projects/felicita 301
+/pt/projects/felicita.html /projects/felicita 301
 /pt/about /about 301
 /pt/about.html /about 301
 /pt/contact /contact 301
@@ -236,6 +238,9 @@
 /projects.html /projects 301
 /en/projects.html /en/projects 301
 /es/projects.html /es/projects 301
+/projects/felicita.html /projects/felicita 301
+/en/projects/felicita.html /en/projects/felicita 301
+/es/projects/felicita.html /es/projects/felicita 301
 /about.html /about 301
 /en/about.html /en/about 301
 /es/about.html /es/about 301
