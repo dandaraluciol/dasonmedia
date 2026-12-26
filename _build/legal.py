@@ -59,7 +59,15 @@ COOK = [
  + "<h2>3. Lo que depende de tu permiso</h2><p>La base legal es tu consentimiento (LGPD art. 7, I; RGPD art. 6(1)(a)).</p>"
  + tbl(["Nombre","Para qué sirve","Duración","Proveedor"],[["_ga","Distinguir visitantes para contar visitas","13 meses","Google"],["_ga_*","Mantener el estado de la sesión de medición","13 meses","Google"],["dason-utm","Recordar la campaña de origen hasta el envío del formulario","Hasta cerrar la pestaña","DASON"]])
  + '<p>Las funciones de publicidad de Google Analytics están desactivadas. Google puede tratar los datos fuera de Brasil y del Espacio Económico Europeo, como explica nuestra <a href="/es/privacy.html">Política de Privacidad</a>.</p><h2>4. Cómo cambiar de opinión</h2><p>Usa "Preferencias de cookies", en el pie de cualquier página. Si retiras el permiso, la medición se detiene y las cookies _ga se eliminan. También puedes borrar todo en la configuración del navegador. Volvemos a preguntar después de 180 días.</p><h2>5. Contacto</h2><p>Dudas sobre esta política: <a href="mailto:contato@dasontech.dev">contato@dasontech.dev</a>.</p>']
+# Hospedagem: Cloudflare desde 22/12/2026, com o GitHub Pages como reserva (correção autorizada pela Dandara em 26/12/2026)
+UPD2 = ["Última atualização: 26 de dezembro de 2026","Last updated: 26 December 2026","Última actualización: 26 de diciembre de 2026"]
+HOST = {"privacy":[("hospedagem do site (GitHub Pages)","hospedagem do site (Cloudflare, com reserva no GitHub Pages)"),("website hosting (GitHub Pages)","website hosting (Cloudflare, with GitHub Pages as a backup)"),("alojamiento web (GitHub Pages)","alojamiento web (Cloudflare, con GitHub Pages como respaldo)")],
+ "legal-notice":[("O site fica hospedado no GitHub Pages,","O site fica hospedado na Cloudflare, com reserva no GitHub Pages;"),("The site is hosted on GitHub Pages,","The site is hosted on Cloudflare, with GitHub Pages as a backup;"),("El sitio está alojado en GitHub Pages,","El sitio está alojado en Cloudflare, con GitHub Pages como respaldo;")]}
 def doc(i, slug, repo):
+    h1, desc, a = _doc(i, slug, repo)
+    if slug in HOST: a = re.sub(r'(<p class="upd">).*?(</p>)', r'\g<1>'+UPD2[i]+r'\2', sub(a, *HOST[slug][i]), count=1)
+    return h1, desc, a
+def _doc(i, slug, repo):
     h1, desc, a = base(i, slug, repo)
     if slug == "privacy":
         for x, y in PRIV[i]: a = sub(a, x, y)
