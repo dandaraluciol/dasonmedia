@@ -72,8 +72,8 @@
 "2026-12-26"
 ],
 "en/index": [
-"9948038f287b5e60e2c58493ee49cc3d",
-"2026-12-26"
+"4b394efd6c7938741c058c9298ce7202",
+"2026-12-28"
 ],
 "en/intellectual-property": [
 "7f72ae22e3dd058dc0dbd9886c18bed9",
@@ -96,12 +96,20 @@
 "2026-12-26"
 ],
 "en/projects": [
-"d40987525e98276c968c5a7361a9a9af",
-"2026-12-26"
+"afa18812a6f830a47efd5261654891de",
+"2026-12-28"
+],
+"en/projects/beatriz-galdino": [
+"5afab0c2b501285d8a10fe9a33636964",
+"2026-12-28"
+],
+"en/projects/dr-alvaro-cabral": [
+"6afabae8dc22f6d4f28e5a9836d8c6d0",
+"2026-12-28"
 ],
 "en/projects/felicita": [
-"5170e2384ee1f2f9b2fd72e2e24ed4f7",
-"2026-12-26"
+"0aa2858d25fe229233537e46683c6b31",
+"2026-12-28"
 ],
 "en/refunds": [
 "411bfec02266b366ca87efbd22046052",
@@ -160,8 +168,8 @@
 "2026-12-26"
 ],
 "es/index": [
-"296256cb8b0d0d44a3d4fd0b18be8d2e",
-"2026-12-26"
+"0be0c8a042cd7dc7b3fb317a8bb0c585",
+"2026-12-28"
 ],
 "es/intellectual-property": [
 "c35d3611801ed150d72aad39b4f993d5",
@@ -184,12 +192,20 @@
 "2026-12-26"
 ],
 "es/projects": [
-"bc34e2ca0fa894bb5ccb727fcdc3496e",
-"2026-12-26"
+"e400aa3f926f127cd9902db03292cdce",
+"2026-12-28"
+],
+"es/projects/beatriz-galdino": [
+"ddc001f12331a7da8caac06303eb2276",
+"2026-12-28"
+],
+"es/projects/dr-alvaro-cabral": [
+"e798ed0482eac9a3b7123f926def46d6",
+"2026-12-28"
 ],
 "es/projects/felicita": [
-"36a027cc75c211df03baf05ece6b8b0d",
-"2026-12-26"
+"fc9cc071053d004b5303d84224e4950d",
+"2026-12-28"
 ],
 "es/refunds": [
 "44e0eda348f2d14b0626b2d36fa55958",
@@ -212,8 +228,8 @@
 "2026-12-26"
 ],
 "index": [
-"2ef2f34f7fb618651c324d5c257c9439",
-"2026-12-26"
+"cf1bccb78ac7487c35a90fb4fe06e10b",
+"2026-12-28"
 ],
 "intellectual-property": [
 "871e74f27b0755648035c3951a5a6bbd",
@@ -236,12 +252,20 @@
 "2026-12-26"
 ],
 "projects": [
-"2a5599020662d1219231f1e1a9d1e21d",
-"2026-12-26"
+"2e7ccace79956ca3392c984fb191f8dd",
+"2026-12-28"
+],
+"projects/beatriz-galdino": [
+"3b2aa4f8758e4d33e5772fc5fc7a5c3a",
+"2026-12-28"
+],
+"projects/dr-alvaro-cabral": [
+"b6638fc79aef9bd8fc429628535c3b1c",
+"2026-12-28"
 ],
 "projects/felicita": [
-"d6e9f1284371a3d3e0e52da2272c3a00",
-"2026-12-26"
+"66c4b9e04c4d4e529735934fa239e173",
+"2026-12-28"
 ],
 "refunds": [
 "a6e66f21e529ce9e922e97581828b382",

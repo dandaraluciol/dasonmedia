@@ -305,6 +305,45 @@
 
   /* ---------- projetos ---------- */
   $$("[data-shots]").forEach(function (r) { var bs = $$(".chip", r), a = $(".dsk img", r), b = $(".mob img", r); bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); [[a, "data-d"], [b, "data-m"]].forEach(function (z) { var sw = function (el, k) { ["srcset", "src"].forEach(function (p) { if (el[p]) el.setAttribute(p, el.getAttribute(p).replace(/\S+(?=-\d+\.webp)/g, x.getAttribute(k))); }); }; if (z[1] === "data-d") sw($(".dsk source", r), "data-t"); sw(z[0], z[1]); z[0].alt = x.getAttribute(z[1] + "alt"); z[0].classList.remove("sw-in"); void z[0].offsetWidth; z[0].classList.add("sw-in"); }); }); }); });
+  /* vídeos dos cases: só baixam quando aparecem, param fora da tela e têm botão de pausa */
+  $$("[data-vids]").forEach(function (r) {
+    var vs = $$("video", r), b = $(".kb", r), stop = RM || !("IntersectionObserver" in W);
+    function ui() { r.classList.toggle("on", !stop); b.setAttribute("aria-label", b.getAttribute(stop ? "data-b" : "data-a")); }
+    function run(v) { if (!v.src) v.src = v.getAttribute("data-src"); var p = v.play(); if (p) p.catch(function () { if (v.paused && v._in) { stop = true; ui(); } }); }
+    function all() { vs.forEach(function (v) { if (v._in && !stop) run(v); else v.pause(); }); }
+    if ("IntersectionObserver" in W) { var io3 = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._in = e.isIntersecting; }); all(); }, { threshold: .25 }); vs.forEach(function (v) { io3.observe(v); }); }
+    else vs.forEach(function (v) { v._in = v.offsetWidth > 0; });
+    b.addEventListener("click", function () { stop = !stop; ui(); all(); }); ui();
+  });
+  $$("[data-prato]").forEach(function (r) {
+    var bs = $$(".lv-l button", r), g = $$(".pt [class^=g]", r);
+    function up(n) { g.forEach(function (x, k) { x.classList.toggle("up", k === n); }); }
+    bs.forEach(function (b, n) { b.addEventListener("click", function () { press(bs, b); up(n); }); });
+    if (RM || !("IntersectionObserver" in W)) { r.classList.add("in"); up(0); }
+    else new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); r.classList.add("in"); setTimeout(function () { up(0); }, 900); } }, { threshold: .35 }).observe($(".pt", r));
+  });
+  $$("[data-live]").forEach(function (r) {
+    var b = $(".lv-b", r), c = $("canvas", r), w = r.closest(".lv"), ch = $(".chips", w), tx = $(".lv-x", w), hint = $(".lv-d", r), bs = $$(".chip", ch), s, vis = true, last = 0, n = 0, sum = 0;
+    var V = { corpo: { y: .05, d: 4.7, rot: -.35, fib: .45, ner: .2, scan: 1, pet: .9 }, nervos: { y: .42, d: 2.9, rot: 2.65, ner: 1.35, corpo: .4, curvas: .3, nuvem: .06, pet: 1 }, fibras: { y: .42, d: 2.8, rot: 2.55, fib: 1, ner: .5 }, meridianos: { y: .45, d: 3.1, rot: -.42, mer: 1, pts: .8 }, agulha: { x: .33, y: .19, d: .82, rot: .6, mer: 1, foco: "PC", pts: .9, ag: 1, agPonto: "PC6", ner: .18 }, sinal: { x: .12, y: .45, d: 2.5, rot: .6, ner: 1, corpo: .42, curvas: .3, sig: 1, sigVolta: 1, pet: 1 } };
+    function fail() { s = null; r.classList.remove("go"); b.hidden = true; ch.hidden = true; hint.hidden = true; tx.hidden = false; tx.textContent = r.getAttribute("data-err"); }
+    function loop(t) {
+      if (!s) return; requestAnimationFrame(loop); var dt = Math.min(.1, (t - last) / 1e3); last = t; if (!vis || d.hidden) { n = Math.min(n, 1); return; }
+      if (n < 40) { n++; if (n > 4) sum += dt; if (n === 40) { var m = sum / 36; if (m > .098 && !W.DASON_FORCE3D) return fail(); if (m > .042) { s.leve = true; s.dpr = 1; s.modo(s.movel); } } }
+      s.quadro(dt);
+    }
+    b.addEventListener("click", function () {
+      b.disabled = true; b.textContent = b.getAttribute("data-w");
+      import(new URL(r.getAttribute("data-js"), d.baseURI).href).then(function (M) {
+        if (!M.Corpo3D.suportado()) throw 0; var x = new M.Corpo3D(c, { reduzido: RM, movel: false });
+        return x.carregar(new URL(r.getAttribute("data-bin"), d.baseURI).href).then(function () { s = x; });
+      }).then(function () {
+        s.topoPx = 10; s.redimensionar(); s.ir(V.corpo, true); s.emergir(true); r.classList.add("go"); ch.hidden = tx.hidden = hint.hidden = false; bs[0].focus({ preventScroll: true });
+        last = performance.now(); requestAnimationFrame(loop); new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; }).observe(r); W.addEventListener("resize", function () { if (s) s.redimensionar(); });
+      }).catch(fail);
+    });
+    bs.forEach(function (x) { x.addEventListener("click", function () { press(bs, x); tx.textContent = x.getAttribute("data-tx"); if (s) { s.apressar(); s.ir(V[x.getAttribute("data-k")]); } }); });
+    var x0 = null, g0; c.addEventListener("pointerdown", function (e) { if (!s) return; x0 = e.clientX; g0 = s.giroA || 0; c.setPointerCapture(e.pointerId); }); c.addEventListener("pointermove", function (e) { if (x0 !== null && s) s.giroA = g0 + (e.clientX - x0) * .009; }); ["pointerup", "pointercancel"].forEach(function (k) { c.addEventListener(k, function () { x0 = null; }); });
+  });
   $$(".cmp").forEach(function (c) {
     var r = $("input", c), bs = $$(".cmpb .chip", c.closest(".ba")), t;
     function to(v, an) { clearTimeout(t); c.classList.toggle("mv", !!an && !RM); r.value = v; c.style.setProperty("--x", v + "%"); bs.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-x") === +v)); }); }

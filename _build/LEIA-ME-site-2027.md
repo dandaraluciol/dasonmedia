@@ -78,3 +78,12 @@
 - Escopo fechado: textos do cliente, estrutura padronizada, 1 rodada de ajustes (também em Contratação e em Alterações e Revisões), 30 dias para falhas.
 - Crédito de R$ 500 no site completo em até 6 meses depois da entrega: só no Brasil. Valor em euros não aprovado.
 - Formulário: opção "Site Essencial" (`?s=essential`) e faixas "Até R$ 2 mil" e "Até 400 €".
+
+## Portfólio com três cases (28/12/2026, pronto e AGUARDANDO "publicar")
+- Cases: `felicita`, `beatriz-galdino` e `dr-alvaro-cabral`, em PT, EN e ES. Conteúdo em `_build/cases.py`.
+- Quando o domínio de um cliente estiver no ar: em `cases.py`, preencher `site="https://..."` do case e trocar `kinds=["dev"]` por `["real"]`. O botão "Visitar o site" aparece sozinho no lugar de "endereço em breve".
+- Case com `film` usa a página nova (`case_page2`): filme, direção visual, em funcionamento, parte interativa (`LIVE`), estrutura, processo e "no seu negócio". `th` guarda as cores do cliente; a moldura continua DASON.
+- Vídeos: gravados dos próprios sites com `make_case_records.py` (relógio controlado, sem alterar os sites), comprimidos por `make_case_films.py`. Só baixam ao aparecer na tela, têm botão de pausa e não tocam sozinhos para quem pede menos movimento. Trocou um vídeo? Subir `VID_V`.
+- Corpo 3D do Dr. Álvaro ao vivo no case: motor em `assets/cases/alvaro/`, carregado só ao tocar em "Explorar em 3D".
+- Privacidade: registro profissional, cidade, endereço, telefone e preços ficam ocultos na captura. Não usar telas com esses dados.
+- Antes de publicar: autorização por escrito da Beatriz e do Dr. Álvaro (o próprio site da DASON promete isso na página Sobre).
