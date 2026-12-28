@@ -17,6 +17,9 @@ A DASON (DASON LTDA, dasontech.dev) atua com sites, CRM, automação e sistemas.
 - [Sobre a DASON](https://dasontech.dev/about): quem é, para quem trabalha e como decide
 - [Soluções e valores de partida](https://dasontech.dev/solutions)
 - [Projetos realizados](https://dasontech.dev/projects)
+- [Case Felicitá Studio Pilates](https://dasontech.dev/projects/felicita): O que a DASON entregou ao Felicitá Studio Pilates e o que demonstrou com o estúdio: agente de IA, CRM, copiloto, automações, painéis e app da aluna.
+- [Case Beatriz Galdino](https://dasontech.dev/projects/beatriz-galdino): Como a DASON criou o site da nutricionista Beatriz Galdino: abertura com frutas em 3D, páginas por fase de vida e mensagem que se escreve sozinha.
+- [Case Dr. Álvaro Cabral](https://dasontech.dev/projects/dr-alvaro-cabral): Como a DASON criou o site médico do Dr. Álvaro Cabral: corpo humano em 3D, atlas interativo, artigos e agendamento, sem expor pacientes.
 - [Contato e diagnóstico gratuito](https://dasontech.dev/contact)
 
 ## Perguntas
