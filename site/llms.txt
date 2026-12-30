@@ -6,18 +6,21 @@ A DASON (DASON LTDA, dasontech.dev) atua com sites, CRM, automação e sistemas.
 
 ## Soluções
 
-- [Sites, landing pages e lojas virtuais](https://dasontech.dev/website-design): Um site institucional apresenta a empresa inteira. Uma landing page trata de uma única oferta. Uma loja virtual vende e recebe o pagamento. Ajudamos você a escolher o formato certo antes de desenhar.
-- [SEO, GEO e Perfil da Empresa no Google](https://dasontech.dev/seo-geo-local-visibility): SEO é o trabalho que ajuda buscadores a encontrar e entender um site. GEO faz o mesmo pensando nas respostas geradas por IA. O Perfil da Empresa mostra o negócio no Google Maps, com horário, fotos e avaliações.
-- [CRM e copiloto comercial](https://dasontech.dev/crm-sales-management): Um CRM registra cada contato, conversa e negociação. O copiloto comercial é uma camada de IA sobre ele: resume o histórico, sugere o próximo passo e prepara rascunhos para a equipe revisar.
-- [Automações e agentes de IA](https://dasontech.dev/ai-agents-automation): Uma automação segue regras fixas: quando algo acontece, o próximo passo é executado. Um agente de IA entende linguagem natural e conversa com o cliente dentro de limites que você define. Muitos projetos usam os dois.
-- [Sistemas, integrações e painéis](https://dasontech.dev/custom-software): Uma integração faz sistemas trocarem dados. Um painel reúne indicadores para apoiar decisões. Um sistema sob medida cria a ferramenta que o seu processo não encontra pronta. Primeiro verificamos se algo existente resolve.
+- [Sites institucionais](https://dasontech.dev/website-design): Quem procura você na internet decide em poucos segundos se continua ou sai. Criamos o site que responde às dúvidas dessa pessoa e mostra o próximo passo.
+- [Landing pages](https://dasontech.dev/landing-pages): Uma landing page é uma página com um objetivo específico: apresentar uma oferta e incentivar o visitante a agir, como pedir um orçamento, agendar uma consulta ou comprar um produto.
+- [Lojas virtuais](https://dasontech.dev/online-stores): Criamos lojas virtuais para empresas que querem mostrar os seus produtos, receber pedidos e vender pela internet. O cliente escolhe, paga e recebe a confirmação sem depender de mensagem.
+- [Ser encontrado no Google e nas IAs](https://dasontech.dev/seo-geo-local-visibility): Muita gente procura no Google ou pergunta a uma IA antes de escolher onde comprar. Organizamos as informações do seu negócio para que ele seja encontrado e compreendido nesses lugares.
+- [Clientes e vendas organizados](https://dasontech.dev/crm-sales-management): Venda perdida quase nunca avisa: é o orçamento sem retorno, o contato anotado em um papel. Reunimos clientes, conversas e propostas em um só lugar, e você sabe quem precisa de resposta hoje.
+- [Atendimento e tarefas automáticas](https://dasontech.dev/ai-agents-automation): Tarefas que você repete todo dia podem acontecer sozinhas. E um assistente de IA pode responder aos seus clientes, dentro dos limites que você define, e chamar você quando for preciso.
+- [Sistemas e painéis para a gestão](https://dasontech.dev/custom-software): Quando o controle depende de várias planilhas, cada pessoa tem um número diferente. Reunimos as informações, ligamos as ferramentas que você já usa e, se nada pronto servir, construímos a sua.
 
 ## Empresa
 
 - [Sobre a DASON](https://dasontech.dev/about): quem é, para quem trabalha e como decide
 - [Soluções e valores de partida](https://dasontech.dev/solutions)
+- [Quanto custa: calculadora de estimativa](https://dasontech.dev/calculator)
 - [Projetos realizados](https://dasontech.dev/projects)
-- [Case Felicitá Studio Pilates](https://dasontech.dev/projects/felicita): O que a DASON entregou ao Felicitá Studio Pilates e o que demonstrou com o estúdio: agente de IA, CRM, copiloto, automações, painéis e app da aluna.
+- [Case Felicitá Studio Pilates](https://dasontech.dev/projects/felicita): Como a DASON levou o Felicitá Studio Pilates do Instagram a um site próprio, com corpo em 3D, Google local e perfil organizado. Veja o antes e o depois.
 - [Case Beatriz Galdino](https://dasontech.dev/projects/beatriz-galdino): Como a DASON criou o site da nutricionista Beatriz Galdino: abertura com frutas em 3D, páginas por fase de vida e mensagem que se escreve sozinha.
 - [Case Dr. Álvaro Cabral](https://dasontech.dev/projects/dr-alvaro-cabral): Como a DASON criou o site médico do Dr. Álvaro Cabral: corpo humano em 3D, atlas interativo, artigos e agendamento, sem expor pacientes.
 - [Contato e diagnóstico gratuito](https://dasontech.dev/contact)
@@ -26,7 +29,7 @@ A DASON (DASON LTDA, dasontech.dev) atua com sites, CRM, automação e sistemas.
 
 ### O que a DASON faz?
 
-Cria sites, landing pages e lojas virtuais, melhora a presença no Google e em respostas de IA (SEO e GEO), implanta CRM com copiloto comercial, automatiza processos com agentes de IA e desenvolve sistemas, integrações e painéis sob medida.
+Cria sites, landing pages e lojas virtuais. Prepara a empresa para ser encontrada no Google e em ferramentas de IA. Organiza clientes e vendas em um só lugar. Automatiza tarefas repetidas e o atendimento. E desenvolve sistemas e painéis para a gestão.
 
 ### Quais problemas a DASON resolve?
 
@@ -35,6 +38,10 @@ Três situações comuns: a empresa não é encontrada ou não passa confiança 
 ### Para quem a DASON trabalha?
 
 Para profissionais autônomos, pequenos negócios em crescimento e empresas estruturadas no Brasil e em Portugal. O preço é definido pelo escopo do projeto, não pelo tamanho da empresa.
+
+### As soluções são personalizadas?
+
+Sim, em medidas diferentes conforme o projeto. O público, a oferta, a ordem das informações e o próximo passo do cliente são sempre pensados para o seu negócio. Nas opções de entrada, partimos de estruturas nossas já testadas, e isso reduz o valor.
 
 ### DASON e DASON Tech são a mesma empresa?
 
