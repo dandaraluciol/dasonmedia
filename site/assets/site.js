@@ -330,6 +330,8 @@
   });
 
   /* ---------- moeda ---------- */
+  // no computador, as listas completas abrem e fecham juntas, para comparar os níveis lado a lado
+  $$(".pl-f summary").forEach(function (m) { m.addEventListener("click", function (e) { if (!matchMedia("(min-width:901px)").matches) return; e.preventDefault(); var o = !m.parentNode.open; $$(".pl-f details").forEach(function (x) { x.open = o; }); }); });
   var mk = $$(".mkt button");
   if (mk.length) {
     var apply = function (m) { $$("[data-br]").forEach(function (x) { x.textContent = x.getAttribute("data-" + m); }); mk.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-m") === m)); }); d.dispatchEvent(new CustomEvent("dason:market", { detail: m })); };
