@@ -22,7 +22,7 @@
     "custom-software": ["Systems, integrations and dashboards", "Sistemas, integrações e painéis", "Sistemas, integraciones y paneles"]
   };
   var NEED = { "website-design": "Presença", "seo-geo-local-visibility": "Presença", "crm-sales-management": "Vendas", "ai-agents-automation": "Operação", "custom-software": "Operação" };
-  var FILES = Object.keys(SVC).concat(["index", "solutions", "projects", "how-we-work", "sales-copilot", "about", "contact", "diagnostic", "payments", "contracting", "changes", "refunds", "privacy", "ai-use", "cookies", "terms", "legal", "legal-notice", "intellectual-property"]);
+  var FILES = Object.keys(SVC).concat(["index", "solutions", "calculator", "landing-pages", "online-stores", "projects", "how-we-work", "sales-copilot", "about", "contact", "diagnostic", "payments", "contracting", "changes", "refunds", "privacy", "ai-use", "cookies", "terms", "legal", "legal-notice", "intellectual-property"]);
 
   var TX = {
     name: ["DASON Assistant", "Assistente DASON", "Asistente DASON"],

@@ -1,83 +1,95 @@
 {
 "about": [
-"1a4db5f2d293a0cba772ff8800f11e0c",
-"2026-12-26"
+"a91c61729aa52ef7fb2af6d60cddc335",
+"2026-12-30"
 ],
 "ai-agents-automation": [
-"f401543589e5402cac8119e6db4bafed",
-"2026-12-26"
+"97c2e68850b24a8cfe6961432b738cf4",
+"2026-12-30"
 ],
 "ai-use": [
 "082cc92739e25c08228541711625de1c",
 "2026-12-23"
 ],
+"calculator": [
+"d379c0beb3e5999c56a5f93deb79801d",
+"2026-12-30"
+],
 "changes": [
-"cbcfac320586d65dc2d3fa8641b19b85",
-"2026-12-26"
+"eea28b500b5474b2482aa38db8fe2977",
+"2026-12-30"
 ],
 "contact": [
-"5ab1faefbdd171ecbfb9cfb106bf1983",
-"2026-12-26"
+"ffe071e66fed78bb0867b3405352081e",
+"2026-12-30"
 ],
 "contracting": [
-"bc3ea6e6da6d8c8104fc6e43c1f15fde",
-"2026-12-26"
+"e27c076c601b18096991e3bdf7696077",
+"2026-12-30"
 ],
 "cookies": [
-"6e58dbff2242b41daabf66f78458590e",
-"2026-12-23"
+"2e6d533e53f14dded8df14524f7570c5",
+"2026-12-30"
 ],
 "crm-sales-management": [
-"6547409f67e108dd23a49a65e6f685d0",
-"2026-12-26"
+"437de6b57bef3b75324bbfb3671ee9a6",
+"2026-12-30"
 ],
 "custom-software": [
-"22805808d41ebe4b985ffc5c2ba7c25c",
-"2026-12-26"
+"cc2b45f66613416c7a5cda53b2aa166a",
+"2026-12-30"
 ],
 "en/about": [
-"149606e7b03c4781d03931cd77a698d6",
-"2026-12-26"
+"60ee64320c56992f05f726c1b1aa1774",
+"2026-12-30"
 ],
 "en/ai-agents-automation": [
-"4a5cd00bf1fe54fe2b4b82c90ca323c1",
-"2026-12-26"
+"47d316df840f4836931f2cdc6313dcfc",
+"2026-12-30"
 ],
 "en/ai-use": [
 "3fc32e6b024c0a52e2ea3648132a883e",
 "2026-12-23"
 ],
+"en/calculator": [
+"56bd84a9da014b04ba2d13bf4b421c1c",
+"2026-12-30"
+],
 "en/changes": [
-"516889aea8fcf8950179fe6add53afb3",
-"2026-12-26"
+"8dd31f22eab3349e62751880d416754d",
+"2026-12-30"
 ],
 "en/contact": [
-"83c6db0e9e47f31a81c4aa4e8cd85bb2",
-"2026-12-26"
+"5c1e4c2385ed92336f3da9b1afd34207",
+"2026-12-30"
 ],
 "en/contracting": [
-"59fc71e4195bd13bb2e2a30754caf88d",
-"2026-12-26"
+"7e508da4da208acf5541f051789583b5",
+"2026-12-30"
 ],
 "en/cookies": [
-"f5a243da43673fb3591803efafffffcc",
-"2026-12-23"
+"6e8dd2222b8a2fd1086c4ce7824a5c59",
+"2026-12-30"
 ],
 "en/crm-sales-management": [
-"34103a2d44bfeff08b6f836dc5350cdd",
-"2026-12-26"
+"75da20565d14bda7d86882ef8a24c345",
+"2026-12-30"
 ],
 "en/custom-software": [
-"2e514faaa7df4c940584f869fd5b1b3b",
-"2026-12-26"
+"3412fcc2ad8bc48760d2185c896c6871",
+"2026-12-30"
 ],
 "en/index": [
-"4b394efd6c7938741c058c9298ce7202",
-"2026-12-28"
+"db50050f39b8e0fb6f24fb24487f0d27",
+"2026-12-30"
 ],
 "en/intellectual-property": [
 "7f72ae22e3dd058dc0dbd9886c18bed9",
 "2026-12-23"
+],
+"en/landing-pages": [
+"ddcf05508157aa5b6cbd94031d774ead",
+"2026-12-30"
 ],
 "en/legal": [
 "8a59e7990662db4d67838b92dc6c562e",
@@ -87,93 +99,105 @@
 "ac0162fc2a9066345683dc4010192758",
 "2026-12-26"
 ],
+"en/online-stores": [
+"07b450b4d0d9163e1d888e8da7d5363e",
+"2026-12-30"
+],
 "en/payments": [
-"d6e24708d1da6e8d1b32b047315152cc",
-"2026-12-23"
+"42b56e72140d0a0f46707fc67744eb26",
+"2026-12-30"
 ],
 "en/privacy": [
 "7f795be50293236a80b61e32eb64774e",
 "2026-12-26"
 ],
 "en/projects": [
-"afa18812a6f830a47efd5261654891de",
-"2026-12-28"
+"46e5125d73d24964dc5a6f641fa74f0d",
+"2026-12-30"
 ],
 "en/projects/beatriz-galdino": [
-"5afab0c2b501285d8a10fe9a33636964",
-"2026-12-28"
+"ca956c86c0385f921e3ea346e32e5e2b",
+"2026-12-30"
 ],
 "en/projects/dr-alvaro-cabral": [
-"6afabae8dc22f6d4f28e5a9836d8c6d0",
-"2026-12-28"
+"52a70c1b2e4277e8aee16f0aafe52fcf",
+"2026-12-30"
 ],
 "en/projects/felicita": [
-"0aa2858d25fe229233537e46683c6b31",
-"2026-12-28"
+"15f3776a3724bb3576b60a9025e4a313",
+"2026-12-30"
 ],
 "en/refunds": [
 "411bfec02266b366ca87efbd22046052",
 "2026-12-23"
 ],
 "en/seo-geo-local-visibility": [
-"e3d7fc006a6656ea610d3b1b469a60f9",
-"2026-12-26"
+"b04427e10feceb4a1e050766d8d78229",
+"2026-12-30"
 ],
 "en/solutions": [
-"1ec3cee0dad8dea790e222a15a5b664b",
-"2026-12-26"
+"bcf742f51807adab2b877a5ec8adf8f1",
+"2026-12-30"
 ],
 "en/terms": [
 "d8007d51ceb9db8f7e213fc3ed6191a1",
 "2026-12-23"
 ],
 "en/website-design": [
-"d159be2b2b4f0ad639f631bc207bfe21",
-"2026-12-26"
+"75d190a399c34d5f83b491cd3799c7a2",
+"2026-12-30"
 ],
 "es/about": [
-"fc1ff49e8e3b1c16a0fb6f3295e67b91",
-"2026-12-26"
+"4e85d06279a222362b39b7507b62c19d",
+"2026-12-30"
 ],
 "es/ai-agents-automation": [
-"c37e5f52bafbd99892f901768b690cdc",
-"2026-12-26"
+"2242c58578dc547598de25fabf57f80f",
+"2026-12-30"
 ],
 "es/ai-use": [
 "0b204231d23fc6c7cc1115536d237f7d",
 "2026-12-23"
 ],
+"es/calculator": [
+"be6a0fdc90910656dd458a5be9ea8d58",
+"2026-12-30"
+],
 "es/changes": [
-"bb7824625d827212326c972102ac6e75",
-"2026-12-26"
+"15d999aa345e9e64f8b265e7401bd98f",
+"2026-12-30"
 ],
 "es/contact": [
-"8a2aec228e519447a1e77555b56a5bf5",
-"2026-12-26"
+"082cf9a962539ca8d01dfb1756488102",
+"2026-12-30"
 ],
 "es/contracting": [
-"97b0fd80e05b4f48489957e6a6ce2cd3",
-"2026-12-26"
+"f5c18cdd6b9869483d44e83687aa68a8",
+"2026-12-30"
 ],
 "es/cookies": [
-"77da922cf660d33d44aa71459c4f09b2",
-"2026-12-23"
+"4ae932a90024b21f7329864413b4ed79",
+"2026-12-30"
 ],
 "es/crm-sales-management": [
-"16e3e167360ce614bca9fcdea6902e52",
-"2026-12-26"
+"0642529cbf21bf64eaef5d83b98a24c8",
+"2026-12-30"
 ],
 "es/custom-software": [
-"bfee7c252cd7d12eb6ab675a06493b6b",
-"2026-12-26"
+"4b83ac597cbeae3fdbc9c582ef61000a",
+"2026-12-30"
 ],
 "es/index": [
-"0be0c8a042cd7dc7b3fb317a8bb0c585",
-"2026-12-28"
+"9286ed55798db90c3795117957370b5d",
+"2026-12-30"
 ],
 "es/intellectual-property": [
 "c35d3611801ed150d72aad39b4f993d5",
 "2026-12-23"
+],
+"es/landing-pages": [
+"fcea3e80f65fb215c4778e2e1e125444",
+"2026-12-30"
 ],
 "es/legal": [
 "11c8a2b238d604048092a94d1913930e",
@@ -183,57 +207,65 @@
 "fa7697004f137b01d10257af717145c0",
 "2026-12-26"
 ],
+"es/online-stores": [
+"a058ef9fbe4210138ec50a4b86a5b9a4",
+"2026-12-30"
+],
 "es/payments": [
-"02c8f3d5418df1307b74d8af258ab81a",
-"2026-12-23"
+"8911aafd89181d3452cb84cdee7d4d38",
+"2026-12-30"
 ],
 "es/privacy": [
 "137a737a2dfec999dd58fca3a0929c07",
 "2026-12-26"
 ],
 "es/projects": [
-"e400aa3f926f127cd9902db03292cdce",
-"2026-12-28"
+"c6d300795b8bbf5eda886c27b2a6d325",
+"2026-12-30"
 ],
 "es/projects/beatriz-galdino": [
-"ddc001f12331a7da8caac06303eb2276",
-"2026-12-28"
+"be5fc76d8b3fcb9f96d95523bce55476",
+"2026-12-30"
 ],
 "es/projects/dr-alvaro-cabral": [
-"e798ed0482eac9a3b7123f926def46d6",
-"2026-12-28"
+"f1c8030edc717623740d855040d82610",
+"2026-12-30"
 ],
 "es/projects/felicita": [
-"fc9cc071053d004b5303d84224e4950d",
-"2026-12-28"
+"956ca2ccdbfc352bcb53555b9b6dfd86",
+"2026-12-30"
 ],
 "es/refunds": [
 "44e0eda348f2d14b0626b2d36fa55958",
 "2026-12-23"
 ],
 "es/seo-geo-local-visibility": [
-"b05b8031a17b3269421eab1be94cd714",
-"2026-12-26"
+"0d91d3cc4e25f8c6439b7f77378402c5",
+"2026-12-30"
 ],
 "es/solutions": [
-"6424a313c83cb076220d42c616bb2f82",
-"2026-12-26"
+"2b0f4e174cd8892fee2b3887a96305be",
+"2026-12-30"
 ],
 "es/terms": [
 "6fad5964166cfedbdb1fb98b979519f9",
 "2026-12-23"
 ],
 "es/website-design": [
-"ff99fb94ed55b670ae6bdede3d13a6f5",
-"2026-12-26"
+"1e0ee8885315a4e1ed063c68ba3773fb",
+"2026-12-30"
 ],
 "index": [
-"cf1bccb78ac7487c35a90fb4fe06e10b",
-"2026-12-28"
+"f8b9e1f4f8000a83d012520790e288eb",
+"2026-12-30"
 ],
 "intellectual-property": [
 "871e74f27b0755648035c3951a5a6bbd",
 "2026-12-23"
+],
+"landing-pages": [
+"702b33aac3f127c35fb0bd08a354171e",
+"2026-12-30"
 ],
 "legal": [
 "8551e5f8ef1b70c839684d7e96325d5e",
@@ -243,48 +275,52 @@
 "cdf4b317c385d4239e023efad47d2de5",
 "2026-12-26"
 ],
+"online-stores": [
+"a4d88118ac0b74466c3c18d67713ac83",
+"2026-12-30"
+],
 "payments": [
-"1caa98fbe4516a21f5d18fb224de94e4",
-"2026-12-23"
+"9cc721669774485582fb55e4168f51e9",
+"2026-12-30"
 ],
 "privacy": [
 "30ab4a4f22fef1b5bb525f00fc8abce5",
 "2026-12-26"
 ],
 "projects": [
-"2e7ccace79956ca3392c984fb191f8dd",
-"2026-12-28"
+"09ae72e4d9f16bdc96d6dbde99d0c184",
+"2026-12-30"
 ],
 "projects/beatriz-galdino": [
-"3b2aa4f8758e4d33e5772fc5fc7a5c3a",
-"2026-12-28"
+"d97c7f553c0e843f8d98ded35be20f03",
+"2026-12-30"
 ],
 "projects/dr-alvaro-cabral": [
-"b6638fc79aef9bd8fc429628535c3b1c",
-"2026-12-28"
+"f33611aa6815fc8d02468b781f4202f3",
+"2026-12-30"
 ],
 "projects/felicita": [
-"66c4b9e04c4d4e529735934fa239e173",
-"2026-12-28"
+"9d9c177a9ee2bd3cd93ad13a871adc76",
+"2026-12-30"
 ],
 "refunds": [
 "a6e66f21e529ce9e922e97581828b382",
 "2026-12-23"
 ],
 "seo-geo-local-visibility": [
-"30375a9ebf2082485ee1e31b748a8e95",
-"2026-12-26"
+"cff56c8c3aab7ed13a6010c50f6de6b4",
+"2026-12-30"
 ],
 "solutions": [
-"d24e4c4a8f2784527cba679fe643ce00",
-"2026-12-26"
+"32848aec9d799fdf64f7072ddad9f0b4",
+"2026-12-30"
 ],
 "terms": [
 "d64d6ba1d0a60c784c75f148be6461b5",
 "2026-12-23"
 ],
 "website-design": [
-"8d6281c035d688c161b16e990e0640bb",
-"2026-12-26"
+"633ab93f6b4f0fb04a4f48d72ee9a73f",
+"2026-12-30"
 ]
 }

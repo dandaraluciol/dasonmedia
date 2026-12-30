@@ -2,7 +2,7 @@
 import html, json
 def T(*a): assert len(a)==3,a; return a
 e=html.escape
-TABS=[("site",T("Loja virtual","Online store","Tienda online")),("chat",T("Agente de IA","AI agent","Agente de IA")),("crm",T("CRM","CRM","CRM")),("proc",T("Automação","Automation","Automatización")),("dash",T("Indicadores","Indicators","Indicadores"))]
+TABS=[("site",T("Loja virtual","Online store","Tienda online")),("chat",T("Atendimento com IA","AI service","Atención con IA")),("crm",T("Clientes e vendas","Clients and sales","Clientes y ventas")),("proc",T("Tarefa automática","Automatic task","Tarea automática")),("dash",T("Números do negócio","Business numbers","Números del negocio"))]
 TL=T("Escolha uma demonstração","Choose a demo","Elige una demostración")
 IC={"home":'<path d="M3 10l8-7 8 7v9H3z"/>',"us":'<circle cx="9" cy="7" r="3.5"/><path d="M2.5 18c.6-4 3-6 6.500-6s6 2 6.500 6M14 4a3.500 3.500 0 010 6.500M16.500 13c2 .8 3 2.500 3.300 5"/>',"ch":'<path d="M3 4h15v10H9l-4 4v-4H3z"/>',"ca":'<rect x="3" y="4" width="15" height="14" rx="2"/><path d="M3 8.500h15M7 2v4M14 2v4"/>',"ba":'<path d="M3 18h16M6 15V9M10.500 15V4M15 15v-4"/>',"bo":'<path d="M3 6l8-3.500L19 6v9l-8 4-8-4zM3 6l8 4 8-4M11 10v9"/>',"ai":'<path d="M11 3l1.700 5.300L18 10l-5.300 1.700L11 17l-1.700-5.300L4 10l5.300-1.700z"/>',"fi":'<rect x="3" y="5" width="16" height="12" rx="2"/><path d="M3 9h16M6 13.500h4"/>',"ok":'<circle cx="8" cy="7" r="3.500"/><path d="M2 18c.5-4 2.700-6 6-6 1.300 0 2.500.3 3.400 1M13 15.500l2.200 2.200L19.500 13"/>'}
 def ic(k): return f'<svg class="ii" viewBox="0 0 22 22" aria-hidden="true">{IC[k]}</svg>'
