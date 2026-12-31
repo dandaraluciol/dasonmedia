@@ -1,7 +1,12 @@
 /pt / 301
 /pt/ / 301
-/demo/felicita/* /projects/felicita 301
 /demo/felicita /projects/felicita 301
+/demo/felicita/ /projects/felicita 301
+/demo/felicita/index.html /projects/felicita 301
+/demo/felicita/aluna /projects/felicita 301
+/demo/felicita/aluna/ /projects/felicita 301
+/demo/felicita/raio-x /projects/felicita 301
+/demo/felicita/raio-x/ /projects/felicita 301
 /diagnostic /contact 301
 /diagnostic.html /contact 301
 /how-we-work / 301
