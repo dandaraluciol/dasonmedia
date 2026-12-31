@@ -1,4 +1,7 @@
 """Cases do portfólio. Para incluir um novo case, acrescente um dicionário em CASES seguindo o mesmo formato.
+   O build cria sozinho o cartão na página Projetos, a página completa (PT, EN, ES), o sitemap e o llms.txt. A ordem da lista é a
+   ordem na tela: a Home mostra os primeiros (HOME_N em build.py), então o que merece destaque vai no começo. Nunca escrever quantos
+   projetos existem nos textos.
    Regras: só fatos confirmados. Cada bloco diz o que é: "real" (em uso pelo cliente), "demo" (protótipo com dados
    fictícios) ou "sim" (simulação). Imagens: só o nome-base ("felicita-crm"); as larguras e os recortes (computador, computador visto no
    celular, celular) são gerados por make_case_shots.py. Ao refazer as fotos, suba a versão lá e em SHOT_V (build.py)."""
@@ -8,10 +11,10 @@ KIND = dict(real=T("Projeto real","Real project","Proyecto real"), demo=T("Demon
 
 UI = dict(
  h1=T("Projetos que mostram o que <em>construímos</em>","Projects that show what we <em>build</em>","Proyectos que muestran lo que <em>construimos</em>"),
- lead=T("Três negócios, três identidades. Em cada case, o desafio, as escolhas de design e o site em funcionamento.","Three businesses, three identities. In each case, the challenge, the design choices and the website at work.","Tres negocios, tres identidades. En cada caso, el reto, las decisiones de diseño y el sitio en funcionamiento."),
+ lead=T("Cada negócio pede um caminho próprio. Abra um projeto para ver o desafio, as escolhas de design e tudo o que foi construído.","Every business calls for its own path. Open a project to see the challenge, the design choices and everything that was built.","Cada negocio pide su propio camino. Abre un proyecto para ver el reto, las decisiones de diseño y todo lo que se construyó."),
  note=T("Projeto real: em uso pelo cliente. Endereço em breve: site desenvolvido, à espera do domínio. Demonstração: protótipo com dados fictícios.","Real project: in use by the client. Address coming soon: website built, waiting for its domain. Demo: prototype with fictional data.","Proyecto real: en uso por el cliente. Dirección próximamente: sitio desarrollado, a la espera del dominio. Demostración: prototipo con datos ficticios."),
- full=T("Ver projeto completo","See full project","Ver proyecto completo"),
- all=T("Todos os cases","All cases","Todos los casos"),
+ full=T("Ver completo","See full project","Ver completo"),
+ all=T("Todos os projetos","All projects","Todos los proyectos"),
  next_h=T("O próximo case pode ser o seu","The next case could be yours","El próximo caso puede ser el tuyo"),
  next_p=T("Conte o desafio do seu negócio. O diagnóstico é gratuito.","Tell us your business challenge. The diagnosis is free.","Cuéntanos el reto de tu negocio. El diagnóstico es gratuito."),
  next_a=T("Pedir diagnóstico","Request a diagnosis","Pedir diagnóstico"),
@@ -39,7 +42,7 @@ UI = dict(
  proc_h=T("Como foi <em>construído</em>","How it was <em>built</em>","Cómo se <em>construyó</em>"),
  you_h=T("O que este projeto pode virar no <em>seu negócio</em>","What this project could become in <em>your business</em>","Lo que este proyecto puede ser en <em>tu negocio</em>"),
  you_s=T("Ver a solução","See the solution","Ver la solución"),
- nextc=T("Próximo case","Next case","Siguiente caso"),
+ nextc=T("Próximo projeto","Next project","Siguiente proyecto"),
 )
 
 CASES = [dict(

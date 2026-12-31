@@ -131,13 +131,12 @@ def mock(i, d, m, alt, href=None, eager=False, sizes="48vw", cur=None, label="")
     S = lambda n,k,L: ", ".join(f"/assets/cases/{n}-{k}-{SHOT_V}-{w}.webp {w}w" for w in L)
     return f'''<{tg} class="shot"{at}{ex}><div class="dsk"><picture><source media="(max-width:820px)" srcset="{S(d,"t",(640,960,1280,1720))}" sizes="82vw"><img src="/assets/cases/{d}-d-{SHOT_V}-1280.webp" srcset="{S(d,"d",(640,800,960,1280,1600,2240))}" sizes="{sizes}" width="1280" height="800" alt="{e(alt)}" loading="{"eager" if eager else "lazy"}" decoding="async"></picture></div><div class="mob"><img src="/assets/cases/{m}-m-{SHOT_V}-320.webp" srcset="{S(m,"m",(180,240,320,480))}" sizes="(max-width:820px) 21vw, 10.7vw" width="320" height="692" alt="" loading="lazy" decoding="async"></div></{tg}>'''
 def kinds(i, c, cls="lt"): return "".join(f'<span class="tag {cls}{" dm" if k!="real" else ""}">{CS.KIND[k][i]}</span>' for k in c["kinds"])
-def ccard(i, c, n=0):
-    href = u(i,"projects/"+c["slug"]); d,m = c["cover"]
-    return f'''<article class="cc rv" style="--d:{n*.08:.2f}s">{mock(i,d,m,c["n"],href,False,"39.5vw",U["explore"][i],c["n"]+": "+CU["full"][i])}<div class="cc-b"><div class="cc-k">{kinds(i,c)}</div><h3><a href="{href}">{c["n"]}</a></h3><p class="small cc-s">{c["seg"][i]}</p><p class="cc-o">{c["one"][i]}</p><ul class="cc-t">{"".join(f"<li>{t[i]}</li>" for t in c["tags"])}</ul><a class="lnk" href="{href}">{CU["full"][i]} {ARR}</a></div></article>'''
-def cgrid(i, lim=None):
-    L = CS.CASES[:lim] if lim else CS.CASES
-    nx = f'<article class="cc cc-n rv"><div class="cc-b"><span class="tag lt">DASON</span><h3>{CU["next_h"][i]}</h3><p class="cc-o">{CU["next_p"][i]}</p><a class="lnk" data-cta="cases-next" href="{u(i,"contact")}">{CU["next_a"][i]} {ARR}</a></div></article>' if len(L) < 3 else ""
-    return f'<div class="ccg{" cc3" if len(L)>2 else ""}">' + "".join(ccard(i,c,n) for n,c in enumerate(L)) + nx + "</div>"
+HOME_N = 3  # quantos projetos a Home mostra; a página Projetos mostra todos
+def pcard(i, c, n=0, h="h3", full=False):
+    """Cartão compacto do portfólio. Usado na Home, em Sites e na página Projetos."""
+    more = f'<p class="pj-o">{c["one"][i]}</p>' if full else ""
+    return f'''<li class="pj rv" style="{KTH(c)};--d:{n%3*.08:.2f}s"><div class="pj-i">{mock(i,c["cover"][0],c["cover"][0],"",None,full and n<3,"(max-width:1080px) 40vw, 26vw")}</div><div class="pj-t">{f"""<div class="cc-k">{kinds(i,c)}</div>""" if full else ""}<{h}>{c["n"]}</{h}><p class="pj-s">{c["seg"][i]}</p>{more}<a class="lnk" href="{u(i,"projects/"+c["slug"])}" aria-label="{CU["full"][i]}: {c["n"]}">{CU["full"][i]} {ARR}</a></div></li>'''
+def pgrid(i, L, h="h3", full=False): return f'<ul class="pjs">{"".join(pcard(i,c,n,h,full) for n,c in enumerate(L))}</ul>'
 def bigshot(i, c, eager=False, lazyjs=False, home=False):
     """Tela grande do site de um cliente sobre a cor dele. Usada na abertura e no topo do case."""
     d,m = c["cover"][0], c["cover"][0]; S = lambda n,k,L: ", ".join(f"/assets/cases/{n}-{k}-{SHOT_V}-{w}.webp {w}w" for w in L)
@@ -157,9 +156,8 @@ def fronts(i):
         r += f'<li class="nd rv"><h3>{FRONT[k][0][i]}</h3><p>{p[i]}</p><ul>' + "".join(f'<li><a data-svc="{s}" href="{u(i,s)}">{(n or SVC[s]["n"])[i]} {ARR}</a></li>' for s,n in l) + '</ul></li>'
     return f'<section class="sec" id="solucoes" data-th="l" aria-labelledby="nd-h"><div class="wrap"><h2 id="nd-h" class="ln ndh">{Q["h"][i]}</h2><p class="lead rv">{Q["l"][i]}</p><ul class="nds">{r}</ul></div></section>'
 def works(i):
-    H = X.HOME; F,*O = CS.CASES; href = u(i,"projects/"+F["slug"])
-    small = "".join(f'<article class="wk2 rv{" dk" if c["th"]["dark"] else ""}" style="{KTH(c)};--d:{n*.08:.2f}s"><a href="{u(i,"projects/"+c["slug"])}" aria-label="{CU["full"][i]}: {c["n"]}"><span class="wk-i">{mock(i,c["cover"][0],c["cover"][1],"",None,False,"44vw")}</span><span class="wk-t"><small>{" · ".join(CS.KIND[k][i] for k in c["kinds"])}</small><b>{c["n"]}</b><span>{c["one"][i]}</span><em>{CU["full"][i]} {ARR}</em></span></a></article>' for n,c in enumerate(O))
-    return f'<section class="sec" id="projetos" data-th="l" aria-labelledby="proj-h"><div class="wrap"><div class="head"><h2 id="proj-h" class="ln">{H["ph"][i]}</h2><p class="lead rv">{H["pl"][i]}</p></div><article class="wk1 rv" style="{KTH(F)}"><a class="wk-i" href="{href}" aria-label="{CU["full"][i]}: {F["n"]}">{mock(i,F["cover"][0],F["cover"][0],"",None,False,"52vw")}</a><div class="wk-t"><span class="tag">{CS.KIND["real"][i]}</span><h3>{F["n"]}</h3><p>{F["one"][i]}</p><dl>{"".join(f"<div><dt>{F[chr(98)+chr(97)+chr(95)+chr(107)][z][i]}</dt><dd>{F[chr(98)+chr(97)][1][z][i]}</dd></div>" for z in (0,1))}</dl><a class="lnk" href="{href}">{CU["full"][i]} {ARR}</a></div></article><div class="wks">{small}</div></div></section>'
+    H = X.HOME
+    return f'<section class="sec" id="projetos" data-th="l" aria-labelledby="proj-h"><div class="wrap"><div class="head pj-h"><h2 id="proj-h" class="ln">{H["ph"][i]}</h2><a class="lnk" href="{u(i,"projects")}">{H["pa"][i]} {ARR}</a></div>{pgrid(i,CS.CASES[:HOME_N])}</div></section>'
 def trynow(i):
     Q = X.LIVE; a = Q["a"]; b = Q["b"]; S = lambda k,L: ", ".join(f"/assets/cases/felicita-crm-{k}-{SHOT_V}-{w}.webp {w}w" for w in L)
     qs = "".join(f'<li><button type="button" data-ask="{e(q[i])}">{q[i]}</button></li>' for q in a["q"])
@@ -201,10 +199,6 @@ KTH = lambda c: f'--kb:{c["th"]["bg"]};--ki:{c["th"]["ink"]};--ka:{c["th"]["ac"]
 def vids(i, v, alt, mob=True):
     f = lambda k,w,h,a: f'<div class="k{k}"><video muted loop playsinline preload="none" width="{w}" height="{h}" poster="/assets/cases/{v}-{k}-{VID_V}.webp" data-src="/assets/cases/{v}-{k}-{VID_V}.mp4"{a}></video></div>'
     return f'<div class="kv" data-vids>{f("d",1280,800,f' aria-label="{e(alt)}"')}{f("m",390,844,' aria-hidden="true"') if mob else ""}<button type="button" class="kb" data-a="{CU["pause"][i]}" data-b="{CU["play"][i]}" aria-label="{CU["play"][i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.500v13l11-6.500z"/><path class="pa" d="M7.500 5.500h3v13h-3zM13.500 5.500h3v13h-3z"/></svg></button></div>'
-def crow(i, c, n):
-    """Linha grande da página de projetos, na cor de cada cliente."""
-    href = u(i,"projects/"+c["slug"]); d,m = c["cover"]
-    return f'''<article class="kr rv{" kdk" if c["th"]["dark"] else ""}{" kr2" if n%2 else ""}" style="{KTH(c)}"><div class="kr-m">{mock(i,d,m,c["n"],href,n==0,"48vw",U["explore"][i],c["n"]+": "+CU["full"][i])}</div><div class="kr-t"><div class="cc-k">{kinds(i,c)}</div><h2><a href="{href}">{c["n"]}</a></h2><p class="kr-s">{c["seg"][i]}</p><p class="kr-o">{c["one"][i]}</p><ul class="cc-t">{"".join(f"<li>{t[i]}</li>" for t in c["tags"][:5])}</ul><a class="lnk" href="{href}">{CU["full"][i]} {ARR}</a></div></article>'''
 def moves(i, c):
     r = "".join(f'''<li class="mv rv"><div class="mv-m">{vids(i,m["v"],m["h"][i])}</div><div class="mv-t"><h3>{m["h"][i]}</h3><dl><div><dt>{CU["need"][i]}</dt><dd>{m["n"][i]}</dd></div><div><dt>{CU["sol"][i]}</dt><dd>{m["s"][i]}</dd></div></dl></div></li>''' for m in c["moves"])
     return f'''<section class="sec" data-th="l" aria-labelledby="mv-h" style="{KTH(c)}"><div class="wrap"><div class="head"><h2 id="mv-h" class="ln">{CU["mv_h"][i]}</h2><p class="lead rv">{CU["mv_l"][i]}</p></div><ul class="mvs">{r}</ul></div></section>'''
@@ -311,9 +305,6 @@ def wizard(i, crumb=""):
     rows = "".join(f'<li><a href="{u(i,s)}#monte" data-go="{s}"><b>{g[i]}</b><span>{(info(s) if pg else SVC[s])["n"][i]}</span>{ARR}</a></li>' for s,g in GO.items())
     st = "".join(f'<li><span>{x[i]}</span></li>' for x in W["w"])
     return f'<section class="sec gk wz" id="monte" data-th="d" aria-labelledby="wz-h"><div class="wrap">{crumb}<div class="head"><{"h1" if crumb else "h2"} id="wz-h" class="ln">{W["wh"][i]}</{"h1" if crumb else "h2"}><p class="lead rv">{W["wl"][i]}</p></div><ol class="wz-p" aria-hidden="true">{st}</ol><p class="vh wz-l" aria-live="polite" data-l="{W["stp"][i]}"></p><div class="wz-m"><div class="wz-s"><div class="wz-b1" data-st="1"><{"h2" if crumb else "h3"} class="wq" tabindex="-1">{W["w1"][i]}</{"h2" if crumb else "h3"}><ul class="wz-g">{rows}<li class="un"><a href="{u(i,"contact")}?s=unsure" data-cta="calc-unsure"><b>{W["unsure"][i]}</b>{ARR}</a></li></ul></div>{"".join(cform(i,s,True,pg) for s in GO)}<div class="wz-n" hidden><button type="button" class="tb" data-w="-1">{W["back"][i]}</button><span class="wz-t" aria-hidden="true"></span><button type="button" class="btn sm" data-w="1" data-l="{W["next"][i]}" data-f="{W["fin"][i]}">{W["next"][i]}</button></div></div><aside class="wz-v" aria-hidden="true"><p class="vz">{X.CALC["v0"][i]}</p><ol class="vn"></ol><p class="vt"><small>{W["est"][i]}</small><b></b></p></aside></div></div></section>'
-def why(i):
-    Z = X.WHY
-    return f'<section class="sec g50" id="por-que" data-th="l" aria-labelledby="why-h"><div class="wrap"><div class="head"><h2 id="why-h" class="ln">{Z["h"][i]}</h2><p class="lead rv">{Z["l"][i]}</p></div><ul class="whyl">{"".join(f"""<li class="rv" style="--d:{n*.07:.2f}s"><h3>{a[i]}</h3><p>{b[i]}</p></li>""" for n,(a,b) in enumerate(Z["i"]))}</ul><a class="lnk" style="margin-top:30px" href="{u(i,"about")}">{Z["a"][i]} {ARR}</a></div></section>'
 # explicações: a primeira vez que um termo aparece em cada seção, fora de links, botões e títulos
 NOG = {"a","button","label","summary","h1","h2","h3","h4","select","option","script","style","svg","noscript","legend","nav"}
 def gloss(i, h):
@@ -345,6 +336,11 @@ def custom(i, s=""):
 def payment(i, bg=""):
     Z = PR.PAY; x = Z["pix"]; c = Z["card"]
     return f'<section class="sec {bg}" id="pagamento" data-th="l" aria-labelledby="py-h"><div class="wrap"><div class="head"><h2 id="py-h" class="ln">{Z["h"][i]}</h2><p class="lead rv">{Z["l"][i]}</p></div><div class="payb rv"><div><small>{Z["tag"][i]}</small><p class="pn">{x[0][i]}</p><p>{x[1][i]}</p></div><div><small>{Z["tag"][i]}</small><p class="pn">{c[0][i]}</p><p>{c[1][i]}</p></div></div><div class="payn"><p>{Z["n"][i]}</p><p>{Z["pt"][i]} <a href="{u(i,"payments")}">{Z["a"][i]}</a></p></div></div></section>'
+def paystrip(i):
+    """Faixa compacta da Home: o que cada mercado usa para pagar."""
+    Z = PR.PAYH
+    col = "".join(f'<div><h3>{a[i]} <span>{b[i]}</span></h3><ul>{"".join(f"<li><b>{x[i]}</b><span>{y[i]}</span></li>" for x,y in l)}</ul></div>' for a,b,l in Z["m"])
+    return f'<section class="sec pys" id="pagamento" data-th="l" aria-labelledby="ps-h"><div class="wrap"><div class="pys-g rv"><div><h2 id="ps-h">{Z["h"][i]}</h2><p>{Z["l"][i]}</p></div>{col}</div><p class="small">{Z["n"][i]} <a href="{u(i,"payments")}">{PR.PAY["a"][i]}</a></p></div></section>'
 def switch3(i, s):
     return f'<nav class="sw3" aria-label="{PR.TX["sw"][i]}">' + "".join(f'<a href="{u(i,k)}"{" aria-current=page" if k==s else ""}><b>{v["n"][i]}</b><span>{v["s"][i]}</span></a>' for k,v in PR.INFO.items()) + "</nav>"
 def bundles(i):
@@ -402,7 +398,7 @@ def ph(i, tr, h1, lead="", cls="", after=""): return f'<section class="ph {cls}"
 for i in range(3):
     H = X.HOME; hm = (U["home"][i],"")
     # ---- início
-    body = "\n".join([hero(i),fronts(i),wizard(i),works(i),trynow(i),why(i),process(i),f'''<section class="sec g100" data-th="l" aria-labelledby="faq-h"><div class="wrap faqg"><h2 id="faq-h" class="ln">{H["fh"][i]}</h2>{faq(H["faq"],i)}</div></section>'''])
+    body = "\n".join([hero(i),fronts(i),wizard(i),works(i),trynow(i),process(i),paystrip(i),f'''<section class="sec g100" data-th="l" aria-labelledby="faq-h"><div class="wrap faqg"><h2 id="faq-h" class="ln">{H["fh"][i]}</h2>{faq(H["faq"],i)}</div></section>'''])
     page(i,"index",H["title"][i],H["desc"][i],body,[faqld(H["faq"],i)],home=True,txt={"calcs":[calc(i,s,True) for s in [*PR.GOAL2,*[k for k in OX.GOAL if k not in PR.GOAL2]]]})
     # ---- quanto custa: a calculadora em página própria
     Q = X.CALC; tr = [hm,(Q["nav"][i],None)]
@@ -427,7 +423,7 @@ for i in range(3):
         page(i,s,v["title"][i],v["desc"][i],body,[bcld(i,tr,s),{"@type":"Service","name":v["n"][i],"alternateName":v["tec"][i],"description":v["d"][i],"serviceType":v["n"][i],"url":SITE+u(i,s),"provider":{"@id":SITE+"/#org"},"areaServed":ORG["areaServed"],**({"offers":offers(pk_)} if pk_ else {})},faqld(fq,i)],dark=True,txt={**dtxt(i),"calc":calc(i,s,True)})
     # ---- projetos (página principal de cases) e uma página por case
     Q = X.P; tr = [hm,(U["proj"][i],None)]
-    body = ph(i,tr,CU["h1"][i],CU["lead"][i],"g100",f'<p class="small" style="margin-top:14px;max-width:62ch">{CU["note"][i]}</p>') + f'''<section class="sec" data-th="l" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap krs">{"".join(crow(i,c,n) for n,c in enumerate(CS.CASES))}</div></section>'''
+    body = ph(i,tr,CU["h1"][i],CU["lead"][i],"g100",f'<p class="small" style="margin-top:14px;max-width:62ch">{CU["note"][i]}</p>') + f'''<section class="sec" data-th="l" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">{pgrid(i,CS.CASES,"h2",True)}</div></section>'''
     page(i,"projects",Q["title"][i],Q["desc"][i],body,[bcld(i,tr,"projects"),{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n+1,"url":SITE+u(i,"projects/"+c["slug"]),"name":c["n"]} for n,c in enumerate(CS.CASES)]}])
     for c in CS.CASES: (case_page2 if c.get("film") else case_page)(i,c,hm)
     # ---- sobre

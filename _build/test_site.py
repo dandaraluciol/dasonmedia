@@ -39,6 +39,7 @@ for f in P:
     v=html.unescape(re.sub(r'<script.*?</script>|<[^>]+>',' ',t[t.index('<body'):],flags=re.S))
     for w in ('agência','estúdio digital','Madrid','Bizum','—','undefined','None'):
         if re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',v): bad.append((f,'termo',w))
+    if re.search(r'(?i)\b18 ?x\b|\b18 (vezes|instal|cuotas|plazos|parcelas)|(três|three|tres) (clientes|clients|identidades|identities|negócios|businesses|negocios)',v+t): bad.append((f,'parcelamento ou contagem de projetos'))
 bad+=[('título repetido',v) for v in T.values() if len(v)>1]+[('descrição repetida',v) for v in DS.values() if len(v)>1]
 sm=open(D+'sitemap.xml').read(); 
 for u in re.findall(r'<loc>https://dasontech.dev(.*?)</loc>',sm):

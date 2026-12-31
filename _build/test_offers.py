@@ -25,7 +25,7 @@ with sync_playwright() as p:
         plus("page",3); plus("lang"); tk("crm"); tk("anim"); tk("form"); ok(l+"sugestão do Premium",g.is_visible(".c-h")); g.click(".c-h button"); ok(l+"Premium já inclui integração",val(g)=="R$ 12.900" and g.is_disabled('[data-a=crm] input') and g.is_disabled('[data-a=spec] input'),val(g))
         g.click(".c-r"); ok(l+"recomeçar",val(g)=="R$ 4.900")
         g.click('.pl:nth-child(3) .btn'); g.wait_for_timeout(700); ok(l+"cartão escolhe a base",val(g)=="R$ 12.900")
-        ok(l+"Pix ou cartão no resumo","18" in g.inner_text(".c-pay"))
+        ok(l+"Pix ou cartão no resumo","12" in g.inner_text(".c-pay"))
         # projeto montado na Home com landing page abre na página certa
         g.evaluate("sessionStorage.setItem('dason-quote',JSON.stringify({s:'website-design',st:{b:'lp',a:{cat:1},m:false}}))"); g.goto(B+l+"landing-pages.html"); g.wait_for_timeout(400); ok(l+"landing page",val(g)=="R$ 2.500",val(g)); g.click('[data-pick=lpp]'); ok(l+"landing Premium",val(g)=="R$ 6.900" and g.is_disabled('[data-a=ads] input'),val(g)); g.click('[data-pick=lpe]'); ok(l+"landing Essencial",val(g)=="R$ 1.390",val(g)); tk("book"); g.click('[data-pick=lp]'); 
         g.click('.pl:nth-child(1) .pl-f summary'); ok(l+"lista completa abre",g.is_visible('.pl:nth-child(1) .pl-f ul') and g.is_visible('.pl:nth-child(2) .pl-f ul'))

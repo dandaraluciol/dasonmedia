@@ -124,7 +124,7 @@
 - PREÇOS PENDENTES (nunca inventar): Landing page Essencial e Premium, Loja Essencial e Premium. Aparecem como "Sob proposta". Para ativar: trocar `PEND` por `(reais, euros)` em `presence.py`, a mensalidade em `m`, e atualizar `assistente-base.txt`. Os escopos desses quatro níveis também aguardam validação dela.
 - Já aprovados e mantidos: landing R$ 2.500 / 490 € (agora "Profissional"); loja R$ 7.900 / 1.490 € (agora "Profissional", com até 50 produtos).
 - Sistemas e painéis: nunca teve preço (`noprice` em `offers.py`, decisão de 22/12); o campo saía vazio. Agora mostra "Sob proposta" e do que o valor depende (`WHYQ`).
-- Pagamento: Pix ou cartão em até 18x (era 12x), por pedido da Dandara em 30/12; atualizado também em Pagamentos (`legal.py`) e no assistente.
+- Pagamento: Pix ou cartão em até 12x (limite correto, confirmado pela Dandara em 31/12); atualizado também em Pagamentos (`legal.py`) e no assistente.
 - Calculadora das páginas: `calc2` em `build.py`; grade única (subgrid); linha de pontos no lugar das folhas (`.c-d.lin`). Mesma lógica de soma em `site.js`. Projeto montado na Home com landing page ou loja abre na página certa.
 - Teste: `test_offers.py` (126 verificações) e `test_site.py` (85 páginas).
 
@@ -133,10 +133,15 @@
 - Onde mudar: Home em `offers.py`; páginas de Soluções e "Quanto custa" em `presence.py` (`PG`, `V2`). Combinações e "Escalar" são calculadas (`COMBO`). `test_prices.py PASTA` confere todas as páginas e o assistente.
 - Home sincronizada em 30/12 com aprovação da Dandara: calculadora com os 7 objetivos e os mesmos preços das outras páginas; menu com Sites, Landing pages e Lojas separados. Visual igual.
 - Cartões: cada nível tem um papel (apresentar, convencer, participar da venda). Regra: a opção de entrada nunca é tratada como inferior.
-- Jurídico: 18 vezes também em Condições de Contratação; frase do plano anual retirada de Pagamentos e de Contratação (não é oferecido); 1 rodada de ajustes em todas as opções Essenciais.
+- Jurídico: frase do plano anual retirada de Pagamentos e de Contratação (não é oferecido); 1 rodada de ajustes em todas as opções Essenciais.
 - Assistente: texto novo testado com a IA real (11 perguntas, PT/EN/ES) e gravado na Cloudflare como versão NÃO ATIVA do Worker `dason-api`: `6a120120-b608-48cc-a584-5d2897962f76`. A versão no ar continua `4a56bd37` (de 26/12, sem o Site Essencial). AO PUBLICAR o site, ativar a versão nova: Workers, dason-api, Deployments, "Deploy version" (100%). Para voltar atrás, ativar a 4a56bd37. Cada resposta gasta cerca de 55 neurons (cota gratuita: 10.000 por dia).
 - Preços APROVADOS pela Dandara em 30/12/2026, incluindo Estrutura Comercial R$ 17.200 / 3.120 €.
 - Anotações internas (custos, horas, impostos, margem) NUNCA ficam neste repositório, que é público: só na pasta do Projeto, em `claude/LEIA-ME-site-2027.md`.
 
 ## Entregáveis e pacotes
 `_build/deliver.py` é a fonte dos entregáveis: `_K` (os 5 primeiros aparecem no cartão e no resumo da calculadora e da Home; o resto em "Ver tudo que está incluído"), `OUT` (o que fica fora) e `BD` (pacotes Crescimento e Ecossistema: a soma e a economia são calculadas a partir dos preços publicados). Mudou algo? Atualize também `assistente-base.txt` e o `KB` do Worker. `test_prices.py` recusa pacote mais caro que a soma.
+
+## Home mais objetiva e portfólio em crescimento (31/12/2026, aguardando o "publicar" da Dandara)
+- Home, nesta ordem: abertura, três frentes, calculadora, projetos, "Use agora", quatro momentos, formas de pagamento, perguntas, contato. A seção "Por que a DASON" (`why`, `WHY`) foi retirada a pedido dela: não recriar.
+- Formas de pagamento na Home: `paystrip` em `build.py`, textos em `PAYH` (`presence.py`). Brasil: Pix e cartão em até 12x. Portugal: transferência via Wise, Revolut ou solução compatível. Mudou a condição? Conferir também `PAY` e `TX` (`presence.py`), `legal.py`, `assistente-base.txt` e o `KB` do Worker.
+- Portfólio: um cartão só (`pcard`) na Home, em Sites e em Projetos. A Home mostra os primeiros `HOME_N`; Projetos mostra todos. Projeto novo = um dicionário em `CASES` e as imagens de `make_case_shots.py`. Nunca escrever quantos projetos existem.
