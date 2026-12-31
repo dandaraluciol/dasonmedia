@@ -474,7 +474,7 @@ if not PREVIEW:
         for a,z in OLD.items(): RD[LP[i]+a] = u(i,z)
     for s in INDEXED+["thanks"]+list(OLD): RD["pt/"+s] = u(0,OLD.get(s,s))
     if CLEAN:
-        L = ["/pt / 301","/pt/ / 301","/demo/felicita/* /projects/felicita 301","/demo/felicita /projects/felicita 301"]
+        L = ["/pt / 301","/pt/ / 301",*[f"/demo/felicita{x} /projects/felicita 301" for x in ("","/","/index.html","/aluna","/aluna/","/raio-x","/raio-x/")]]  # sem "*": depois de uma regra com curinga, a Cloudflare conta todas como dinâmicas (limite 100)
         for a,z in RD.items(): L += [f"/{a} {z} 301", f"/{a}.html {z} 301"]
         for s in INDEXED+["thanks"]:
             for i in range(3): L.append(f"/{LP[i]}{s}.html {u(i,s)} 301")
