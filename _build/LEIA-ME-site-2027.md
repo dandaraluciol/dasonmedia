@@ -141,7 +141,8 @@
 ## Entregáveis e pacotes
 `_build/deliver.py` é a fonte dos entregáveis: `_K` (os 5 primeiros aparecem no cartão e no resumo da calculadora e da Home; o resto em "Ver tudo que está incluído"), `OUT` (o que fica fora) e `BD` (pacotes Crescimento e Ecossistema: a soma e a economia são calculadas a partir dos preços publicados). Mudou algo? Atualize também `assistente-base.txt` e o `KB` do Worker. `test_prices.py` recusa pacote mais caro que a soma.
 
-## Home mais objetiva e portfólio em crescimento (31/12/2026, aguardando o "publicar" da Dandara)
-- Home, nesta ordem: abertura, três frentes, calculadora, projetos, "Use agora", quatro momentos, formas de pagamento, perguntas, contato. A seção "Por que a DASON" (`why`, `WHY`) foi retirada a pedido dela: não recriar.
-- Formas de pagamento na Home: `paystrip` em `build.py`, textos em `PAYH` (`presence.py`). Brasil: Pix e cartão em até 12x. Portugal: transferência via Wise, Revolut ou solução compatível. Mudou a condição? Conferir também `PAY` e `TX` (`presence.py`), `legal.py`, `assistente-base.txt` e o `KB` do Worker.
+## Home mais objetiva e portfólio em crescimento (31/12/2026)
+- Home, nesta ordem: abertura, três frentes, calculadora, projetos, por que a DASON, quatro momentos, formas de pagamento, perguntas, contato. "Não precisa imaginar. Use agora" (`trynow`, `LIVE`) foi retirada a pedido da Dandara: não recriar.
+- Formas de pagamento na Home: `paystrip` em `build.py`, textos em `PAYH` (`presence.py`). Brasil: Pix e cartão em até 12x. Portugal: só transferência, via Wise, Revolut ou solução compatível (a Wise não libera recebimento por cartão a empresa registrada no Brasil). Mudou a condição? Conferir também `PAY` e `TX` (`presence.py`), `legal.py`, `assistente-base.txt` e o `KB` do Worker.
 - Portfólio: um cartão só (`pcard`) na Home, em Sites e em Projetos. A Home mostra os primeiros `HOME_N`; Projetos mostra todos. Projeto novo = um dicionário em `CASES` e as imagens de `make_case_shots.py`. Nunca escrever quantos projetos existem.
+- Felicitá: retirados os protótipos com dados fictícios e a pasta `demo/felicita` (os endereços antigos levam ao case). Beatriz Galdino: no ar em biagaldinonutri.com.br.

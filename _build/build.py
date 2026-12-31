@@ -158,10 +158,6 @@ def fronts(i):
 def works(i):
     H = X.HOME
     return f'<section class="sec" id="projetos" data-th="l" aria-labelledby="proj-h"><div class="wrap"><div class="head pj-h"><h2 id="proj-h" class="ln">{H["ph"][i]}</h2><a class="lnk" href="{u(i,"projects")}">{H["pa"][i]} {ARR}</a></div>{pgrid(i,CS.CASES[:HOME_N])}</div></section>'
-def trynow(i):
-    Q = X.LIVE; a = Q["a"]; b = Q["b"]; S = lambda k,L: ", ".join(f"/assets/cases/felicita-crm-{k}-{SHOT_V}-{w}.webp {w}w" for w in L)
-    qs = "".join(f'<li><button type="button" data-ask="{e(q[i])}">{q[i]}</button></li>' for q in a["q"])
-    return f'<section class="sec g100" id="demonstracoes" data-th="l" aria-labelledby="ty-h"><div class="wrap"><div class="head"><h2 id="ty-h" class="ln">{Q["h"][i]}</h2><p class="lead rv">{Q["l"][i]}</p></div><div class="tys"><article class="ty ty1 rv"><span class="tag">{a["t"][i]}</span><h3>{a["h"][i]}</h3><p>{a["p"][i]}</p><ul>{qs}</ul><button type="button" class="btn inv" data-ask="">{a["b"][i]}</button></article><article class="ty ty2 rv" style="--d:.1s"><span class="tag lt dm">{b["t"][i]}</span><h3>{b["h"][i]}</h3><p>{b["p"][i]}</p><a class="lnk" href="/demo/felicita/#crm" target="_blank" rel="noopener">{b["b"][i]} <i aria-hidden="true">↗</i><span class="vh"> {b["n"][i]}</span></a><div class="ty-i"><img src="/assets/cases/felicita-crm-d-{SHOT_V}-960.webp" srcset="{S("d",(640,960,1280,1600))}" sizes="(max-width:900px) 120vw, 50vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></div></article></div></div></section>'
 def process(i):
     H = X.HOME; Q = X.PROC
     li = "".join(f'<li class="rv" style="--d:{n*.07:.2f}s"><h3>{a[i]}</h3><p>{b[i]}</p></li>' for n,(a,b) in enumerate(Q["s"]))
@@ -189,7 +185,7 @@ def case_page(i, c, hm):
     show = f'<section class="csh" data-th="{"d" if c["th"]["dark"] else "l"}" style="{KTH(c)}"><div class="hr-s on">{bigshot(i,c,True)}</div></section>'
     story = f'<section class="sec" data-th="l"><div class="wrap two">' + "".join(f'<div class="rv" style="--d:{n*.1:.1f}s"><h2 class="sth">{a[i]}</h2><p class="def">{b[i]}</p></div>' for n,(a,b) in enumerate(c["story"])) + "</div></section>"
     bat = f'<section class="sec g100" data-th="l" aria-labelledby="ba-h"><div class="wrap"><h2 id="ba-h" class="ln">{c["ba_h"][i]}</h2><ul class="bat">' + "".join(f'<li class="rv"><p><small>{c["ba_k"][0][i]}</small>{a[i]}</p><p><small>{c["ba_k"][1][i]}</small>{b[i]}</p></li>' for a,b in c["ba"]) + "</ul></div></section>"
-    deli = f'<section class="sec" data-th="l" aria-labelledby="dl-h"><div class="wrap two"><div><h2 id="dl-h" class="ln">{c["del_h"][i]}</h2><div class="acts">{vis}<a class="lnk" href="/demo/felicita/raio-x/" target="_blank" rel="noopener">{CU["xray"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div></div><ul class="ticks">{"".join(f"<li>{x}</li>" for x in c["deli"][i])}</ul></div></section>'
+    deli = f'<section class="sec" data-th="l" aria-labelledby="dl-h"><div class="wrap two"><div><h2 id="dl-h" class="ln">{c["del_h"][i]}</h2><div class="acts">{vis}</div></div><ul class="ticks">{"".join(f"<li>{x}</li>" for x in c["deli"][i])}</ul></div></section>'
     body = ph(i,tr,c["n"],c["lead"][i],"",f'<div class="cc-k" style="margin-top:22px"><span class="tag lt">{CS.KIND["real"][i]}</span></div>') + show + story + (moves(i,c) if c.get("moves") else "") + bat + (igsec(i) if c.get("ig") else "") + deli + dem + vid + end
     ld = [bcld(i,tr,slug),{"@type":"CreativeWork","name":c["n"],"headline":strip(c["title"][i]),"description":c["desc"][i],"creator":{"@id":SITE+"/#org"},"image":SITE+f"/assets/cases/{c['cover'][0]}-d-{SHOT_V}-1280.webp","url":SITE+u(i,slug),"inLanguage":HL[i]}]
     page(i,slug,c["title"][i],c["desc"][i],body,ld)
@@ -305,6 +301,9 @@ def wizard(i, crumb=""):
     rows = "".join(f'<li><a href="{u(i,s)}#monte" data-go="{s}"><b>{g[i]}</b><span>{(info(s) if pg else SVC[s])["n"][i]}</span>{ARR}</a></li>' for s,g in GO.items())
     st = "".join(f'<li><span>{x[i]}</span></li>' for x in W["w"])
     return f'<section class="sec gk wz" id="monte" data-th="d" aria-labelledby="wz-h"><div class="wrap">{crumb}<div class="head"><{"h1" if crumb else "h2"} id="wz-h" class="ln">{W["wh"][i]}</{"h1" if crumb else "h2"}><p class="lead rv">{W["wl"][i]}</p></div><ol class="wz-p" aria-hidden="true">{st}</ol><p class="vh wz-l" aria-live="polite" data-l="{W["stp"][i]}"></p><div class="wz-m"><div class="wz-s"><div class="wz-b1" data-st="1"><{"h2" if crumb else "h3"} class="wq" tabindex="-1">{W["w1"][i]}</{"h2" if crumb else "h3"}><ul class="wz-g">{rows}<li class="un"><a href="{u(i,"contact")}?s=unsure" data-cta="calc-unsure"><b>{W["unsure"][i]}</b>{ARR}</a></li></ul></div>{"".join(cform(i,s,True,pg) for s in GO)}<div class="wz-n" hidden><button type="button" class="tb" data-w="-1">{W["back"][i]}</button><span class="wz-t" aria-hidden="true"></span><button type="button" class="btn sm" data-w="1" data-l="{W["next"][i]}" data-f="{W["fin"][i]}">{W["next"][i]}</button></div></div><aside class="wz-v" aria-hidden="true"><p class="vz">{X.CALC["v0"][i]}</p><ol class="vn"></ol><p class="vt"><small>{W["est"][i]}</small><b></b></p></aside></div></div></section>'
+def why(i):
+    Z = X.WHY
+    return f'<section class="sec g50" id="por-que" data-th="l" aria-labelledby="why-h"><div class="wrap"><div class="head"><h2 id="why-h" class="ln">{Z["h"][i]}</h2><p class="lead rv">{Z["l"][i]}</p></div><ul class="whyl">{"".join(f"""<li class="rv" style="--d:{n*.07:.2f}s"><h3>{a[i]}</h3><p>{b[i]}</p></li>""" for n,(a,b) in enumerate(Z["i"]))}</ul><a class="lnk" style="margin-top:30px" href="{u(i,"about")}">{Z["a"][i]} {ARR}</a></div></section>'
 # explicações: a primeira vez que um termo aparece em cada seção, fora de links, botões e títulos
 NOG = {"a","button","label","summary","h1","h2","h3","h4","select","option","script","style","svg","noscript","legend","nav"}
 def gloss(i, h):
@@ -398,7 +397,7 @@ def ph(i, tr, h1, lead="", cls="", after=""): return f'<section class="ph {cls}"
 for i in range(3):
     H = X.HOME; hm = (U["home"][i],"")
     # ---- início
-    body = "\n".join([hero(i),fronts(i),wizard(i),works(i),trynow(i),process(i),paystrip(i),f'''<section class="sec g100" data-th="l" aria-labelledby="faq-h"><div class="wrap faqg"><h2 id="faq-h" class="ln">{H["fh"][i]}</h2>{faq(H["faq"],i)}</div></section>'''])
+    body = "\n".join([hero(i),fronts(i),wizard(i),works(i),why(i),process(i),paystrip(i),f'''<section class="sec g100" data-th="l" aria-labelledby="faq-h"><div class="wrap faqg"><h2 id="faq-h" class="ln">{H["fh"][i]}</h2>{faq(H["faq"],i)}</div></section>'''])
     page(i,"index",H["title"][i],H["desc"][i],body,[faqld(H["faq"],i)],home=True,txt={"calcs":[calc(i,s,True) for s in [*PR.GOAL2,*[k for k in OX.GOAL if k not in PR.GOAL2]]]})
     # ---- quanto custa: a calculadora em página própria
     Q = X.CALC; tr = [hm,(Q["nav"][i],None)]
@@ -475,7 +474,7 @@ if not PREVIEW:
         for a,z in OLD.items(): RD[LP[i]+a] = u(i,z)
     for s in INDEXED+["thanks"]+list(OLD): RD["pt/"+s] = u(0,OLD.get(s,s))
     if CLEAN:
-        L = ["/pt / 301","/pt/ / 301"]
+        L = ["/pt / 301","/pt/ / 301","/demo/felicita/* /projects/felicita 301","/demo/felicita /projects/felicita 301"]
         for a,z in RD.items(): L += [f"/{a} {z} 301", f"/{a}.html {z} 301"]
         for s in INDEXED+["thanks"]:
             for i in range(3): L.append(f"/{LP[i]}{s}.html {u(i,s)} 301")
@@ -506,6 +505,7 @@ https://:projeto.:conta.workers.dev/*
 """)
     else:
         for a,z in RD.items(): redir(a+".html", z)
+        for a in ("","aluna/","raio-x/"): redir(f"demo/felicita/{a}index.html", "/projects/felicita.html")  # demonstrações retiradas em 31/12/2026
     day = datetime.date.today().isoformat(); sm = ""; LMF = os.path.join(HERE,"lastmod.json"); LM = json.load(open(LMF)) if os.path.exists(LMF) else {}
     def lm(i, s):
         t = open(os.path.join(OUT,LP[i]+s+".html"),encoding="utf-8").read(); m = re.sub(r"<[^>]+>"," ",t[t.index("<title>"):t.index("</title>")]+t[t.index('<main id="main">'):t.index("</main>")]); k = LP[i]+s; h = __import__("hashlib").md5(re.sub(r"\s+"," ",m).encode()).hexdigest()
