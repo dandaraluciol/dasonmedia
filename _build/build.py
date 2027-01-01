@@ -107,7 +107,7 @@ def write(path, t):
 
 # ------------------------------------------------------------------ demonstrações
 def demo(k, i, link=True): return demos.demo(k,i,u,U["know"][i],CONC[i],ARR,link)
-CONC = T("Demonstração, dados fictícios","Demo, fictional data","Demostración, datos ficticios")
+CONC = T("Demonstração","Demo","Demostración")
 def dtxt(i): return {"demo":demos.data(i)}
 def cost(i): return '<ul class="inv cost">' + "".join(f"<li><b>{a[i]}</b><span>{b[i]}</span><span class=wh>{c[i]}</span></li>" for a,b,c in X.SOL["cost"]) + "</ul>"
 def nxt(i, w="when"): return re.sub(r"\b(e-mail)\b", r"<span class=nwr>\1</span>", _nxt(i, w))
@@ -165,17 +165,16 @@ def process(i):
     return f'<section class="sec g900" id="metodo" data-th="d" aria-labelledby="mtd-h"><div class="wrap"><div class="head"><h2 id="mtd-h" class="ln">{H["mh"][i]}</h2><p class="lead rv">{H["ml"][i]}</p></div><ol class="pc">{li}</ol><details class="pcd"><summary>{Q["d"][i]}</summary><ol>{dt}</ol></details><a class="lnk" href="{u(i,"about")}#seguranca">{X.A["shl"][i]} {ARR}</a></div></section>'
 def igsec(i):
     Q = X.P
-    return f'''<section class="sec g900" data-th="d" aria-labelledby="ig-h"><div class="wrap ba"><div><span class="tag">{CS.KIND["real"][i]}</span><h2 id="ig-h" class="ln">{Q["bh"][i]}</h2><p class="lead rv" style="margin-top:24px">{Q["bp"][i]}</p><div class="chips cmpb" role="group" aria-label="{Q["sl"][i]}"><button type="button" class="chip" data-x="100" aria-pressed="false">{Q["b1"][i]}</button><button type="button" class="chip" data-x="0" aria-pressed="true">{Q["b2"][i]}</button></div><p class="cap">{Q["bc"][i]}</p></div><div class="rv"><div class="cmp" style="--x:0%"><img src="/assets/cases/instagram-antes.webp" width="961" height="1622" alt="{Q["a1"][i]}" loading="lazy"><img class="af" src="/assets/cases/instagram-depois-961.webp" srcset="/assets/cases/instagram-depois-961.webp 961w, /assets/cases/instagram-depois-1442.webp 1442w" sizes="(max-width:820px) 86vw, 400px" width="961" height="1622" alt="{Q["a2"][i]}" loading="lazy"><input type="range" min="0" max="100" value="0" aria-label="{Q["sl"][i]}"><span class="hd2" aria-hidden="true">↔</span></div></div></div></section>'''
+    return f'''<section class="sec g900" data-th="d" aria-labelledby="ig-h"><div class="wrap ba"><div><span class="tag">{CS.KIND["real"][i]}</span><h2 id="ig-h" class="ln">{Q["bh"][i]}</h2><p class="lead rv" style="margin-top:24px">{Q["bp"][i]}</p><div class="chips cmpb" role="group" aria-label="{Q["sl"][i]}"><button type="button" class="chip" data-x="100" aria-pressed="false">{Q["b1"][i]}</button><button type="button" class="chip" data-x="0" aria-pressed="true">{Q["b2"][i]}</button></div><p class="cap">{Q["bc"][i]}</p></div><div class="rv"><div class="cmp" style="--x:0%"><img src="/assets/cases/instagram-antes.webp" width="961" height="1622" alt="{Q["a1"][i]}" loading="lazy"><img class="af" src="/assets/cases/instagram-depois-961-v2.webp" srcset="/assets/cases/instagram-depois-961-v2.webp 961w, /assets/cases/instagram-depois-1442-v2.webp 1442w" sizes="(max-width:820px) 86vw, 400px" width="961" height="1622" alt="{Q["a2"][i]}" loading="lazy"><input type="range" min="0" max="100" value="0" aria-label="{Q["sl"][i]}"><span class="hd2" aria-hidden="true">↔</span></div></div></div></section>'''
 def ext(href): return ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+def pages_(i, c):
+    """Páginas internas do site, com legenda. Só aparece nos cases que têm "pages"."""
+    if not c.get("pages"): return ""
+    li = "".join(f'<li class="cb rv" style="--d:{n%2*.1:.1f}s">{mock(i,k,k,c["n"]+": "+h[i],None,False,"39.5vw")}<h3>{h[i]}</h3><p>{p[i]}</p></li>' for n,(k,h,p) in enumerate(c["pages"]))
+    return f'''<section class="sec g100" id="paginas" data-th="l" aria-labelledby="pg-h"><div class="wrap"><div class="head"><h2 id="pg-h" class="ln">{CU["pg_h"][i]}</h2><p class="lead rv">{CU["pg_l"][i]}</p></div><ul class="cbl">{li}</ul></div></section>'''
 def case_page(i, c, hm):
     slug = "projects/"+c["slug"]; tr = [hm,(U["proj"][i],"projects"),(c["n"],None)]
     back = f'<a class="lnk bk" href="{u(i,"projects")}"><i aria-hidden="true">←</i> {CU["all"][i]}</a>'
-    d0,m0,_,a0 = c["shots"][0]
-    chips = '<div class="chips lt" role="group" aria-label="'+CU["sel"][i]+'">' + "".join(f'<button type="button" class="chip" aria-pressed="{str(n==0).lower()}" data-d="/assets/cases/{d}-d-{SHOT_V}" data-t="/assets/cases/{d}-t-{SHOT_V}" data-m="/assets/cases/{m}-m-{SHOT_V}" data-dalt="{e(alt[i])}" data-malt="">{lb[i]}</button>' for n,(d,m,lb,alt) in enumerate(c["shots"])) + "</div>"
-    facts = '<dl class="facts">' + "".join(f"<div><dt>{a[i]}</dt><dd>{b[i]}</dd></div>" for a,b in c["facts"]) + "</dl>"
-    top = f'''<section class="sec" data-th="l" style="padding-top:clamp(10px,2vw,30px)"><div class="wrap"><article class="proj" data-shots><div class="rv">{mock(i,d0,m0,a0[i],None,True)}{chips}</div><div class="rv" style="--d:.12s"><h2 class="vh">{CU["ctx"][i]}</h2>{facts}</div></article></div></section>'''
-    real = "".join(f'''<li class="cb rv" style="--d:{n*.1:.2f}s">{mock(i,b["img"][0],b["img"][1],b["h"][i],b["url"],False,"39.5vw",U["explore"][i],b["h"][i])}<span class="tag lt">{CS.KIND["real"][i]}</span><h3>{b["h"][i]}</h3><p>{b["p"][i]}</p><a class="lnk" href="{b["url"]}"{ext(b["url"])}>{CU[b["a"]][i]} <i aria-hidden="true">↗</i>{f'<span class="vh"> {CU["nt"][i]}</span>' if ext(b["url"]) else ""}</a></li>''' for n,b in enumerate(c["real"]))
-    imp = f'''<section class="sec" data-th="l" aria-labelledby="imp-h"><div class="wrap"><div class="head"><h2 id="imp-h" class="ln">{CU["imp_h"][i]}</h2><p class="lead rv">{CU["imp_l"][i]}</p></div><ul class="cbl">{real}</ul></div></section>'''
     tb = "".join(f'<button type="button" role="tab" id="dt-{x["k"]}" aria-controls="dp-{x["k"]}" aria-selected="{str(n==0).lower()}" tabindex="{0 if n==0 else -1}">{x["h"][i]}</button>' for n,x in enumerate(c["demos"]))
     pn = "".join(f'''<div class="dp" role="tabpanel" id="dp-{x["k"]}" aria-labelledby="dt-{x["k"]}"{"" if n==0 else " hidden"}>{mock(i,x["img"][0],x["img"][1],x["h"][i]+" · "+CS.KIND["demo"][i],x["url"],False,"44.5vw",U["explore"][i],CU["open"][i]+": "+x["h"][i])}<div class="dp-t"><span class="tag lt dm">{CS.KIND["demo"][i]}</span><h3>{x["h"][i]}</h3><dl><div><dt>{CU["prob"][i]}</dt><dd>{x["pr"][i]}</dd></div><div><dt>{CU["how"][i]}</dt><dd>{x["hw"][i]}</dd></div></dl><a class="lnk" href="{x["url"]}" target="_blank" rel="noopener">{CU["open"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div></div>''' for n,x in enumerate(c["demos"]))
     dem = f'''<section class="sec g100" id="demos" data-th="l" aria-labelledby="dem-h"><div class="wrap"><div class="head"><h2 id="dem-h" class="ln">{CU["dem_h"][i]}</h2><p class="lead rv">{CU["dem_l"][i]}</p></div><div class="tabs" role="tablist" aria-label="{CU["dem_tl"][i]}"><span class="ind" aria-hidden="true"></span>{tb}</div>{pn}</div></section>''' if c["demos"] else ""
@@ -184,14 +183,14 @@ def case_page(i, c, hm):
     vis = f'<a class="btn" href="{c["real"][0]["url"]}"{ext(c["real"][0]["url"])}>{CU["visit"][i]}<span class="vh"> {CU["nt"][i]}</span></a>' if LIVE else ""
     show = f'<section class="csh" data-th="{"d" if c["th"]["dark"] else "l"}" style="{KTH(c)}"><div class="hr-s on">{bigshot(i,c,True)}</div></section>'
     story = f'<section class="sec" data-th="l"><div class="wrap two">' + "".join(f'<div class="rv" style="--d:{n*.1:.1f}s"><h2 class="sth">{a[i]}</h2><p class="def">{b[i]}</p></div>' for n,(a,b) in enumerate(c["story"])) + "</div></section>"
-    bat = f'<section class="sec g100" data-th="l" aria-labelledby="ba-h"><div class="wrap"><h2 id="ba-h" class="ln">{c["ba_h"][i]}</h2><ul class="bat">' + "".join(f'<li class="rv"><p><small>{c["ba_k"][0][i]}</small>{a[i]}</p><p><small>{c["ba_k"][1][i]}</small>{b[i]}</p></li>' for a,b in c["ba"]) + "</ul></div></section>"
-    deli = f'<section class="sec" data-th="l" aria-labelledby="dl-h"><div class="wrap two"><div><h2 id="dl-h" class="ln">{c["del_h"][i]}</h2><div class="acts">{vis}</div></div><ul class="ticks">{"".join(f"<li>{x}</li>" for x in c["deli"][i])}</ul></div></section>'
-    body = ph(i,tr,c["n"],c["lead"][i],"",f'<div class="cc-k" style="margin-top:22px"><span class="tag lt">{CS.KIND["real"][i]}</span></div>') + show + story + (moves(i,c) if c.get("moves") else "") + bat + (igsec(i) if c.get("ig") else "") + deli + dem + vid + end
+    bat = f'<section class="sec" data-th="l" aria-labelledby="ba-h"><div class="wrap"><h2 id="ba-h" class="ln">{c["ba_h"][i]}</h2><ul class="bat">' + "".join(f'<li class="rv"><p><small>{c["ba_k"][0][i]}</small>{a[i]}</p><p><small>{c["ba_k"][1][i]}</small>{b[i]}</p></li>' for a,b in c["ba"]) + "</ul></div></section>"
+    deli = f'<section class="sec" data-th="l" aria-labelledby="dl-h"><div class="wrap two"><div><h2 id="dl-h" class="ln">{c["del_h"][i]}</h2><div class="acts">{vis}<a class="lnk" href="/demo/felicita-pilates/raio-x/" target="_blank" rel="noopener">{CU["xray"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div></div><ul class="ticks">{"".join(f"<li>{x}</li>" for x in c["deli"][i])}</ul></div></section>'
+    body = ph(i,tr,c["n"],c["lead"][i],"",f'<div class="cc-k" style="margin-top:22px"><span class="tag lt">{CS.KIND["real"][i]}</span></div><div class="acts">{vis}</div>') + show + story + (moves(i,c) if c.get("moves") else "") + pages_(i,c) + bat + (igsec(i) if c.get("ig") else "") + deli + dem + vid + end
     ld = [bcld(i,tr,slug),{"@type":"CreativeWork","name":c["n"],"headline":strip(c["title"][i]),"description":c["desc"][i],"creator":{"@id":SITE+"/#org"},"image":SITE+f"/assets/cases/{c['cover'][0]}-d-{SHOT_V}-1280.webp","url":SITE+u(i,slug),"inLanguage":HL[i]}]
     page(i,slug,c["title"][i],c["desc"][i],body,ld)
 
 VID_V = "v1"  # suba ao trocar um vídeo: o navegador guarda o arquivo por 30 dias
-KTH = lambda c: f'--kb:{c["th"]["bg"]};--ki:{c["th"]["ink"]};--ka:{c["th"]["ac"]}'
+KTH = lambda c: f'--kb:{c["th"]["bg"]};--ki:{c["th"]["ink"]};--ka:{c["th"]["ac"]}{c["th"].get("fit","")}'  # fit: enquadramento da tela grande (--bl, --bw, --bm), para não cortar um rosto
 def vids(i, v, alt, mob=True):
     f = lambda k,w,h,a: f'<div class="k{k}"><video muted loop playsinline preload="none" width="{w}" height="{h}" poster="/assets/cases/{v}-{k}-{VID_V}.webp" data-src="/assets/cases/{v}-{k}-{VID_V}.mp4"{a}></video></div>'
     return f'<div class="kv" data-vids>{f("d",1280,800,f' aria-label="{e(alt)}"')}{f("m",390,844,' aria-hidden="true"') if mob else ""}<button type="button" class="kb" data-a="{CU["pause"][i]}" data-b="{CU["play"][i]}" aria-label="{CU["play"][i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.500v13l11-6.500z"/><path class="pa" d="M7.500 5.500h3v13h-3zM13.500 5.500h3v13h-3z"/></svg></button></div>'
@@ -199,7 +198,7 @@ def moves(i, c):
     r = "".join(f'''<li class="mv rv"><div class="mv-m">{vids(i,m["v"],m["h"][i])}</div><div class="mv-t"><h3>{m["h"][i]}</h3><dl><div><dt>{CU["need"][i]}</dt><dd>{m["n"][i]}</dd></div><div><dt>{CU["sol"][i]}</dt><dd>{m["s"][i]}</dd></div></dl></div></li>''' for m in c["moves"])
     return f'''<section class="sec" data-th="l" aria-labelledby="mv-h" style="{KTH(c)}"><div class="wrap"><div class="head"><h2 id="mv-h" class="ln">{CU["mv_h"][i]}</h2><p class="lead rv">{CU["mv_l"][i]}</p></div><ul class="mvs">{r}</ul></div></section>'''
 def live(i, c):
-    L = CS.LIVE[c["live"]]
+    L = CS.LIVE[c["live"]]; c = {**c,"th":c.get("live_th",c["th"])}
     if c["live"]=="prato":
         A = "/assets/cases/bia/"; im = lambda f,w,h,k: f'<img class="{k}" src="{A}{f}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
         box = f'<div class="pt" aria-hidden="true">{im("folha1",260,146,"f1")}{im("folha2",260,118,"f2")}{im("folha3",260,166,"f3")}{im("prato",900,900,"pr")}{im("abacate",480,480,"g0")}{im("laranjas",480,480,"g1")}{im("mirtilos",480,480,"g2")}</div>'
@@ -223,7 +222,7 @@ def case_page2(i, c, hm):
     st = f'''<section class="sec g100" data-th="l" aria-labelledby="map-h"><div class="wrap"><div class="head"><h2 id="map-h" class="ln">{CU["map_h"][i]}</h2><p class="lead rv">{c["map_l"][i]}</p></div><ul class="kmap">{mp}</ul><h3 class="ktc">{CU["tech_h"][i]}</h3><ul class="ktec">{"".join(f'<li class="rv"><h4>{a[i]}</h4><p>{b[i]}</p></li>' for a,b in c["tech"])}</ul></div></section>'''
     pr = f'''<section class="sec" data-th="l" aria-labelledby="pr-h"><div class="wrap"><h2 id="pr-h" class="ln">{CU["proc_h"][i]}</h2>{tri(c["proc"],i)}</div></section>'''
     yo = f'''<section class="sec g900" data-th="d" aria-labelledby="yo-h"><div class="wrap kyo"><h2 id="yo-h" class="ln">{CU["you_h"][i]}</h2><ul>{"".join(f'<li><a data-svc="{s}" href="{u(i,s)}"><b>{t[i]}</b><span>{info(s)["n"][i]}</span>{ARR}</a></li>' for s,t in c["you"])}</ul></div></section>'''
-    body = ph(i,tr,c["n"],c["lead"][i],"g100 kph",f'<div class="cc-k" style="margin-top:22px">{kinds(i,c)}</div><div class="acts">{go}</div>' if c["site"] else f'<div class="cc-k" style="margin-top:22px">{kinds(i,c)}</div>') + film + ctx + dna + moves(i,c) + live(i,c) + st + pr + yo + cnext(i,c)
+    body = ph(i,tr,c["n"],c["lead"][i],"g100 kph",f'<div class="cc-k" style="margin-top:22px">{kinds(i,c)}</div><div class="acts">{go}</div>' if c["site"] else f'<div class="cc-k" style="margin-top:22px">{kinds(i,c)}</div>') + film + ctx + dna + moves(i,c) + (live(i,c) if c.get("live") else "") + (pages_(i,c).replace("sec g100","sec") if c.get("pages") else "") + st + pr + yo + cnext(i,c)
     ld = [bcld(i,tr,slug),{"@type":"CreativeWork","name":c["n"],"headline":strip(c["title"][i]),"description":c["desc"][i],"creator":{"@id":SITE+"/#org"},"image":SITE+f"/assets/cases/{c['cover'][0]}-d-{SHOT_V}-1280.webp","url":SITE+u(i,slug),"inLanguage":HL[i]}]
     page(i,slug,c["title"][i],c["desc"][i],body,ld)
 
@@ -505,7 +504,7 @@ https://:projeto.:conta.workers.dev/*
 """)
     else:
         for a,z in RD.items(): redir(a+".html", z)
-        for a in ("","aluna/","raio-x/"): redir(f"demo/felicita/{a}index.html", "/projects/felicita.html")  # demonstrações retiradas em 31/12/2026
+        for a in ("","aluna/","raio-x/"): redir(f"demo/felicita/{a}index.html", "/projects/felicita.html")  # endereços antigos; as demonstrações estão em /demo/felicita-pilates/
     day = datetime.date.today().isoformat(); sm = ""; LMF = os.path.join(HERE,"lastmod.json"); LM = json.load(open(LMF)) if os.path.exists(LMF) else {}
     def lm(i, s):
         t = open(os.path.join(OUT,LP[i]+s+".html"),encoding="utf-8").read(); m = re.sub(r"<[^>]+>"," ",t[t.index("<title>"):t.index("</title>")]+t[t.index('<main id="main">'):t.index("</main>")]); k = LP[i]+s; h = __import__("hashlib").md5(re.sub(r"\s+"," ",m).encode()).hexdigest()

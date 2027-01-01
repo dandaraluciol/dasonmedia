@@ -146,3 +146,11 @@
 - Formas de pagamento na Home: `paystrip` em `build.py`, textos em `PAYH` (`presence.py`). Brasil: Pix e cartão em até 12x. Portugal: só transferência, via Wise, Revolut ou solução compatível (a Wise não libera recebimento por cartão a empresa registrada no Brasil). Mudou a condição? Conferir também `PAY` e `TX` (`presence.py`), `legal.py`, `assistente-base.txt` e o `KB` do Worker.
 - Portfólio: um cartão só (`pcard`) na Home, em Sites e em Projetos. A Home mostra os primeiros `HOME_N`; Projetos mostra todos. Projeto novo = um dicionário em `CASES` e as imagens de `make_case_shots.py`. Nunca escrever quantos projetos existem.
 - Felicitá: retirados os protótipos com dados fictícios e a pasta `demo/felicita` (os endereços antigos levam ao case). Beatriz Galdino: no ar em biagaldinonutri.com.br.
+
+## Portfólio atualizado: Felicitá, Dr. Álvaro e Creche Rosa de Sarón (01/01/2027, AGUARDANDO "publicar")
+- Correção de 31/12: os protótipos do Felicitá voltaram (agente, CRM, copiloto, automações, painéis, app da aluna, integrações e raio-x). O que sai é só a expressão "dados fictícios". Regra: não retirar protótipos.
+- Protótipos em `/demo/felicita-pilates/` (endereço novo: o antigo ficou com redirecionamento 301 guardado nos navegadores), com a identidade do site atual.
+- Imagens novas: prefixos `fel-`, `alv-`, `rosa-`. Geradas por `_build/make_case_2027.py` e `make_case_films.py`, a partir das versões atuais dos sites. Instagram "Hoje": `make_instagram.py`.
+- Cases com `pages` mostram a seção "As páginas". `live` é opcional. `fit` em `th` ajusta o enquadramento da capa.
+- Etiqueta `dev` = "Domínio em desenvolvimento" (Dr. Álvaro e Creche). Domínio no ar: preencher `site` e deixar `kinds=["real"]`.
+- Case da Beatriz: não alterar.

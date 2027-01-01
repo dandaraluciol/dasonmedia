@@ -4,8 +4,8 @@
 "2026-12-30"
 ],
 "ai-agents-automation": [
-"0062ae01e28c829a55277233dad1ecc2",
-"2026-12-31"
+"5e25369a528e32186c076aa6c5a43917",
+"2027-01-01"
 ],
 "ai-use": [
 "082cc92739e25c08228541711625de1c",
@@ -32,20 +32,20 @@
 "2026-12-30"
 ],
 "crm-sales-management": [
-"35dfa39b2825e503c70780f09b110ff2",
-"2026-12-31"
+"180a3d29f7991f3b944839d56e3cec37",
+"2027-01-01"
 ],
 "custom-software": [
-"247e59aa1815f867a091835fa2f0e940",
-"2026-12-31"
+"e15bb875d93c67b459a88be48c47aace",
+"2027-01-01"
 ],
 "en/about": [
 "60ee64320c56992f05f726c1b1aa1774",
 "2026-12-30"
 ],
 "en/ai-agents-automation": [
-"41bbb2101e338341ed2e968e9386bfa7",
-"2026-12-31"
+"efe2fa931bec0fabba9f86811688902c",
+"2027-01-01"
 ],
 "en/ai-use": [
 "3fc32e6b024c0a52e2ea3648132a883e",
@@ -72,12 +72,12 @@
 "2026-12-30"
 ],
 "en/crm-sales-management": [
-"ff825a01ee71ba0dd70cd92e1ca0cdee",
-"2026-12-31"
+"1be0308afd27fcd14d7555e8f8159abb",
+"2027-01-01"
 ],
 "en/custom-software": [
-"7930be89f6adccc2cb0cfcbf7e3d903c",
-"2026-12-31"
+"122214ede3d13e052051e92bedbdc7c9",
+"2027-01-01"
 ],
 "en/index": [
 "94bb5969092a073767b252138b62dae7",
@@ -100,8 +100,8 @@
 "2026-12-26"
 ],
 "en/online-stores": [
-"0c51aa96854e79500fd4cdd91aba3543",
-"2026-12-31"
+"a6b33a41cefbd0d09bd90973e3383996",
+"2027-01-01"
 ],
 "en/payments": [
 "f595dc49769bcfd80ef9a9803a4e0f9a",
@@ -112,28 +112,32 @@
 "2026-12-26"
 ],
 "en/projects": [
-"c95cd1b4fd48ad35206ffa1cd9568363",
-"2026-12-31"
+"03979ab8141680604f865ee4fa8fae35",
+"2027-01-01"
 ],
 "en/projects/beatriz-galdino": [
 "45096e2db4f91e69462cce5c9eca7feb",
 "2026-12-31"
 ],
+"en/projects/creche-rosa-de-saron": [
+"e0b3a8dc055bcb0876238216fe3023e3",
+"2027-01-01"
+],
 "en/projects/dr-alvaro-cabral": [
-"3924e9493622db4671edf909d32f53b1",
-"2026-12-31"
+"ef2026f186dddf023673ab84f6c6c784",
+"2027-01-01"
 ],
 "en/projects/felicita": [
-"1636688d0eb4adc0fb6d847df3693c7c",
-"2026-12-31"
+"c1c71580b476f38bf6ae419faf0b856c",
+"2027-01-01"
 ],
 "en/refunds": [
 "411bfec02266b366ca87efbd22046052",
 "2026-12-23"
 ],
 "en/seo-geo-local-visibility": [
-"62a640adc31792127353cc1944f1eeeb",
-"2026-12-31"
+"2e9fa36597f0bbae18bb6cfaacaf35bb",
+"2027-01-01"
 ],
 "en/solutions": [
 "f17ba872d9f100286eab436a2db62deb",
@@ -152,8 +156,8 @@
 "2026-12-30"
 ],
 "es/ai-agents-automation": [
-"e3b314276f965764f3c25ea77f98f57c",
-"2026-12-31"
+"e5127910b111dd647310d959dc69094d",
+"2027-01-01"
 ],
 "es/ai-use": [
 "0b204231d23fc6c7cc1115536d237f7d",
@@ -180,12 +184,12 @@
 "2026-12-30"
 ],
 "es/crm-sales-management": [
-"fadf1294894060f7e2602f46374029e7",
-"2026-12-31"
+"c6a8d8fac7345e30b7a16c2e5bf382a3",
+"2027-01-01"
 ],
 "es/custom-software": [
-"e48f0e8d9c57f40b00fcb83d29d97625",
-"2026-12-31"
+"13485ce556f5576c3789b9c418a774e7",
+"2027-01-01"
 ],
 "es/index": [
 "90e570a057ea35c4cd8deee714e3ba18",
@@ -208,8 +212,8 @@
 "2026-12-26"
 ],
 "es/online-stores": [
-"12e7d6ad820451b42097611b50ae7474",
-"2026-12-31"
+"85bb2515055b9f7a3606e9d0d1b82a81",
+"2027-01-01"
 ],
 "es/payments": [
 "d8fb0ff26bb91148423167faaa8c8fc8",
@@ -220,28 +224,32 @@
 "2026-12-26"
 ],
 "es/projects": [
-"ea032ec25f9dc739e86b9641a6885e25",
-"2026-12-31"
+"b0738a95d2e2859660aff76989cd9bc4",
+"2027-01-01"
 ],
 "es/projects/beatriz-galdino": [
 "ca026a758eb5b6b7555caf4cd8ace15d",
 "2026-12-31"
 ],
+"es/projects/creche-rosa-de-saron": [
+"76d5b82a78c2a2edb97a80c8690d2cd8",
+"2027-01-01"
+],
 "es/projects/dr-alvaro-cabral": [
-"26a4b0ab6e74aef7c781bdd7793bca2b",
-"2026-12-31"
+"40db793d10106b67422d02424af37f3c",
+"2027-01-01"
 ],
 "es/projects/felicita": [
-"3d3e45ede1275551b433d3e8daa9612b",
-"2026-12-31"
+"b8768b3f78c0d93fa23cf85c33650f05",
+"2027-01-01"
 ],
 "es/refunds": [
 "44e0eda348f2d14b0626b2d36fa55958",
 "2026-12-23"
 ],
 "es/seo-geo-local-visibility": [
-"8a54bd57047e973a2c73c22a04e95b9d",
-"2026-12-31"
+"53ee7cf167103e79b6802fb8f73b0f4c",
+"2027-01-01"
 ],
 "es/solutions": [
 "1fb362664bd88ad9db622c143d433c25",
@@ -276,8 +284,8 @@
 "2026-12-26"
 ],
 "online-stores": [
-"346569d29aef1728df7d2576f3761a90",
-"2026-12-31"
+"9048071e63165f35e06b77c463c81015",
+"2027-01-01"
 ],
 "payments": [
 "e74a93156aa3a1b8efcf41b906f116e8",
@@ -288,28 +296,32 @@
 "2026-12-26"
 ],
 "projects": [
-"c5ebab2a35f519e403eede03bc626919",
-"2026-12-31"
+"821606cf74c1c2e032f17cb5b2a12300",
+"2027-01-01"
 ],
 "projects/beatriz-galdino": [
 "3ebdcff5995c286b5f72facf356ec2e7",
 "2026-12-31"
 ],
+"projects/creche-rosa-de-saron": [
+"02dc77258715ee13f73c33bb7f098497",
+"2027-01-01"
+],
 "projects/dr-alvaro-cabral": [
-"58e0f8267a12f6f8968e25b21a388949",
-"2026-12-31"
+"2507b022e7113820a5273a15b301fb8d",
+"2027-01-01"
 ],
 "projects/felicita": [
-"9c7019e3f369027704b521da58c3eb3e",
-"2026-12-31"
+"779c4530f6ffd613db08dbeb0dbe0da6",
+"2027-01-01"
 ],
 "refunds": [
 "a6e66f21e529ce9e922e97581828b382",
 "2026-12-23"
 ],
 "seo-geo-local-visibility": [
-"21f8156ec5be11a9df82f2e437b33355",
-"2026-12-31"
+"336803c88f3e1d80804695670e4daeff",
+"2027-01-01"
 ],
 "solutions": [
 "c7eb9e6a75c43406e6092168fe7245c3",
