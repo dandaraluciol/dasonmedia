@@ -20,7 +20,7 @@ A DASON (DASON LTDA, dasontech.dev) atua com sites, CRM, automação e sistemas.
 - [Soluções e valores de partida](https://dasontech.dev/solutions)
 - [Quanto custa: calculadora de estimativa](https://dasontech.dev/calculator)
 - [Projetos realizados](https://dasontech.dev/projects)
-- [Case Felicitá Studio Pilates](https://dasontech.dev/projects/felicita): Como a DASON criou o site do Felicitá Studio Pilates: abertura em 3D, corpo interativo, serviços com filtro, teste rápido e protótipos de CRM e app.
+- [Case Felicitá Studio Pilates](https://dasontech.dev/projects/felicita): Como a DASON criou o site do Felicitá Studio Pilates: abertura em 3D, corpo interativo, serviços com filtro, teste rápido e o conceito de um app para as alunas.
 - [Case Beatriz Galdino](https://dasontech.dev/projects/beatriz-galdino): Como a DASON criou o site da nutricionista Beatriz Galdino: abertura com frutas em 3D, páginas por fase de vida e mensagem que se escreve sozinha.
 - [Case Dr. Álvaro Cabral](https://dasontech.dev/projects/dr-alvaro-cabral): Como a DASON criou o site médico do Dr. Álvaro Cabral: abertura com o médico, atlas da dor em 3D, artigos e agendamento, sem expor pacientes.
 - [Case Creche Rosa de Sarón](https://dasontech.dev/projects/creche-rosa-de-saron): Como a DASON criou o site da Creche Rosa de Sarón: jardim em 3D, proposta em sete pétalas, calendário do ano e visita marcada pelo WhatsApp.
