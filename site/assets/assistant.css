@@ -96,3 +96,5 @@ body.menu-open .dx-fab{display:none}
 .dx-panel{inset:0;width:100%;max-width:none;height:100dvh;border-radius:0}.dx-head{padding-top:max(12px,env(safe-area-inset-top))}html.dx-lock,html.dx-lock body{overflow:hidden}.dx-in textarea,.dx-form input{font-size:16px!important}}
 .dx-sug button,.dx-chip{border-radius:22px!important}.dx-in{border-radius:26px!important}.dx-in button{border-radius:50%!important}.dx-in:focus-within{outline-offset:1px}
 .dx-live{border-radius:50%}
+/* conversa aberta: onde não cabem lado a lado, o aviso de cookies espera ela fechar (nada é medido antes da escolha) */
+@media(max-width:1560px){body:has(.dx-panel:not([hidden])) .ckb{display:none}}
