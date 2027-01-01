@@ -401,9 +401,12 @@
     panel.hidden = true; root.classList.remove("dx-on"); fab.setAttribute("aria-expanded", "false");
     document.documentElement.classList.remove("dx-lock");
     S.open = false; save();
+    if (isIA()) history.replaceState(history.state, "", location.pathname + location.search);
     if (back === false) return;
     var f = lastFocus && lastFocus.isConnected && lastFocus !== document.body ? lastFocus : fab; f.focus({ preventScroll: true });
   }
+  // endereço direto: dasontech.dev/#ia (também /en/#ia e /es/#ia) abre a conversa; ao fechar, o #ia sai do endereço
+  function isIA() { return location.hash.toLowerCase() === "#ia"; }
   function grow() { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; }
   fab.addEventListener("click", function () { panel.hidden ? open() : close(); });
   root.querySelector(".dx-x").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); close(); });
@@ -442,4 +445,7 @@
     enabled: !!(CFG.api && CFG.sitekey), reduced: REDUCED
   };
   window.DasonAssistant = { open: open, close: close, enabled: window.DASON.enabled, submitLead: submitLead };
+  function fromLink() { if (isIA()) open(); }
+  window.addEventListener("hashchange", fromLink);
+  if (document.readyState === "complete") fromLink(); else document.addEventListener("DOMContentLoaded", fromLink);
 })();

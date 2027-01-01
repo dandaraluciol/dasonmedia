@@ -858,3 +858,5 @@ main{background:var(--n200)}:where(main .sec,main>.calcp,main>section){backgroun
 .stg.solo .shot{padding:0}.stg.solo .mob{display:none}
 @media(max-width:820px){.stg.solo .dsk{display:none}.stg.solo .shot .mob{display:block;position:relative;inset:auto;width:min(72%,270px);margin-inline:auto}}
 .lv-l [aria-pressed=true] b{transform:none}
+/* aviso de cookies: título legível no fundo preto */
+.ckb h2,.ckb h3{color:#fff!important}
