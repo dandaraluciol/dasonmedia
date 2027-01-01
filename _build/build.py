@@ -233,7 +233,7 @@ def concepts(i, slugs):
     return f'<section class="sec g100 cpts" id="exemplo" data-th="l" aria-labelledby="cx-h"><div class="wrap"><div class="head"><h2 id="cx-h" class="ln">{CU["cx_h"][i]}</h2><p class="lead rv">{CU["cx_l"][i]}</p></div><ul class="n{len(L)}">{li}</ul></div></section>'
 def case_page2(i, c, hm):
     slug = "projects/"+c["slug"]; tr = [hm,(U["proj"][i],"projects"),(c["n"],None)]; dk = c["th"]["dark"]; D = c["dna"]; st_ = KTH(c)
-    site = c.get("site",""); go = f'<div class="acts"><a class="lnk" href="{site}"{ext(site)}>{CU["visit"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div>' if site and LIVE else ""
+    site = c.get("site",""); go = f'<div class="acts"><a class="lnk" href="{site}"{ext(site)}>{CU["visit"][i]} {ARR}<span class="vh"> {CU["nt"][i]}</span></a></div>' if site and LIVE else ""
     film = f'''<section class="kf{" kdk" if dk else ""}" data-th="{"d" if dk else "l"}" style="{st_}"><div class="wrap"><div class="stg stf">{vids(i,c["film"],c["film_a"][i])}</div><p class="cap">{CU["film_c"][i]}</p></div></section>''' if c.get("film") else f'<section class="csh" data-th="l" style="{st_}"><div class="hr-s on">{bigshot(i,c,True)}</div></section>'
     fx = c.get("facts") or c["story"]
     ctx = f'''<section class="sec ktx" data-th="l"><div class="wrap"><h2 class="vh">{CU["ctx"][i]}</h2><dl class="tri kfx{" c2" if len(fx)==2 else ""}">{"".join(f"<div class=rv style=--d:{n*.1:.1f}s><dt>{a[i]}</dt><dd>{b[i]}</dd></div>" for n,(a,b) in enumerate(fx))}</dl></div></section>'''
