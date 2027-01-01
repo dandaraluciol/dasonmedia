@@ -221,12 +221,11 @@ def typo(i, c):
     return f'<div class="ktyp">{st}<div class="kt-s rv" style="--it:{Y["it"] or F[0]}"><h3>{CU["typ"][i]}</h3><p style="font-family:{F[0]};font-weight:{Y["f"][0][2]}">{Y["s"][i]}</p></div><div class="kt-f"><p class="rv">{Y["p"][i]}</p><ul>{fs}</ul></div></div>'
 def stage(i, c):
     """Palco do protótipo: a mesma margem do título, com a cor da empresa."""
-    N = c["prox"]; return f'<div class="stg rv" style="{KTH(c)}">{mock(i,N["img"],N["img"],c["n"]+": "+N["h"][i]+" ("+CU["nx_t"][i].lower()+")",N["url"],False,"70vw",U["explore"][i],CU["nx_o"][i]+": "+N["h"][i])}</div>'
+    N = c["prox"]; return f'<div class="stg{" solo" if N.get("solo") else ""} rv" style="{KTH(c)}">{mock(i,N["img"],N["img"],c["n"]+": "+N["h"][i]+" ("+CU["nx_t"][i].lower()+")",N["url"],False,"70vw",U["explore"][i],CU["nx_o"][i]+": "+N["h"][i]).replace("(max-width:820px) 21vw","(max-width:820px) 270px" if N.get("solo") else "(max-width:820px) 21vw")}</div>'
 def nextstep(i, c):
     """Próxima solução: uma só por empresa, sempre rotulada como conceito demonstrativo."""
     N = c["prox"]; opn = f'<a class="btn" href="{N["url"]}">{CU["nx_o"][i]}</a>'
-    more = f'<a class="lnk" href="{N["more"]}">{CU["nx_all"][i]} {ARR}</a>' if N.get("more") else ""
-    return f'''<section class="sec nxt" id="proximo" data-th="d" aria-labelledby="nx-h"><div class="wrap"><div class="head"><h2 id="nx-h" class="ln">{CU["nx_h"][i]}</h2><p class="lead rv">{N["p"][i]}</p></div><div class="nx-r"><div><h3>{N["h"][i]}</h3><span class="tag dm">{N["k"][i]}</span><span class="tag dm">{CU["nx_t"][i]}</span></div>{opn}</div>{stage(i,c)}<div class="nx-c"><div><h4>{CU["nx_w"][i]}</h4><p>{N["w"][i]}</p></div><div><h4>{CU["nx_d"][i]}</h4><ul class="ticks">{"".join(f"<li>{x}</li>" for x in N["f"][i])}</ul></div><div><h4>{CU["nx_t"][i]}</h4><p>{CU["nx_n"][i]}</p><a class="lnk" data-svc="{N["s"]}" href="{u(i,N["s"])}">{CU["nx_b"][i]} {ARR}</a>{more}</div></div></div></section>'''
+    return f'''<section class="sec nxt" id="proximo" data-th="d" aria-labelledby="nx-h"><div class="wrap"><div class="head"><h2 id="nx-h" class="ln">{CU["nx_h"][i]}</h2><p class="lead rv">{N["p"][i]}</p></div><div class="nx-r"><div><h3>{N["h"][i]}</h3><span class="tag dm">{N["k"][i]}</span><span class="tag dm">{CU["nx_t"][i]}</span></div>{opn}</div>{stage(i,c)}<div class="nx-c"><div><h4>{CU["nx_w"][i]}</h4><p>{N["w"][i]}</p></div><div><h4>{CU["nx_d"][i]}</h4><ul class="ticks">{"".join(f"<li>{x}</li>" for x in N["f"][i])}</ul></div><div><h4>{CU["nx_t"][i]}</h4><p>{CU["nx_n"][i]}</p><a class="lnk" data-svc="{N["s"]}" href="{u(i,N["s"])}">{CU["nx_b"][i]} {ARR}</a></div></div></div></section>'''
 def concepts(i, slugs):
     """Nas páginas de serviço: o mesmo protótipo, como exemplo do que a solução pode ser em uma empresa de verdade."""
     by = {c["slug"]:c for c in CS.CASES}; L = [by[s] for s in slugs]
@@ -245,9 +244,8 @@ def case_page2(i, c, hm):
     dec = f'''<section class="sec" data-th="l" aria-labelledby="dec-h" style="{st_}"><div class="wrap"><div class="head"><h2 id="dec-h" class="ln">{CU["dec_h"][i]}</h2><p class="lead rv">{CU["dec_l"][i]}</p></div><ol class="kdec">{"".join(f'<li class="rv" style="--d:{n%2*.1:.1f}s"><h3>{a[i]}</h3><p>{b[i]}</p></li>' for n,(a,b) in enumerate(c["dec"]))}</ol></div></section>''' if c.get("dec") else ""
     pr = f'''<section class="sec" data-th="l" aria-labelledby="pr-h"><div class="wrap"><h2 id="pr-h" class="ln">{CU["proc_h"][i]}</h2>{tri(c["proc"],i)}</div></section>''' if c.get("proc") else ""
     bat = f'<section class="sec" data-th="l" aria-labelledby="ba-h"><div class="wrap"><h2 id="ba-h" class="ln">{c["ba_h"][i]}</h2><ul class="bat">' + "".join(f'<li class="rv"><p><small>{c["ba_k"][0][i]}</small>{a[i]}</p><p><small>{c["ba_k"][1][i]}</small>{b[i]}</p></li>' for a,b in c["ba"]) + "</ul></div></section>" if c.get("ba") else ""
-    xr = f'<a class="lnk" href="/demo/felicita-pilates/raio-x/" target="_blank" rel="noopener">{CU["xray"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a>' if c.get("demos") else ""
     adr = f'<a href="{site}"{ext(site)}>{site.split("//")[1]}<span class="vh"> {CU["nt"][i]}</span></a>' if site else CU["adv"][i]
-    fe = f'''<section class="sec g50" data-th="l" aria-labelledby="dl-h"><div class="wrap"><div class="kfe"><div><h2 id="dl-h" class="ln">{CU["fe_h" if site else "fc_h"][i]}</h2><p class="kad"><small>{CU["adr"][i]}</small>{adr}</p>{xr}</div><ul class="ticks k2">{"".join(f"<li>{x}</li>" for x in (c.get("feito") or c["deli"])[i])}</ul></div></div></section>'''
+    fe = f'''<section class="sec g50" data-th="l" aria-labelledby="dl-h"><div class="wrap"><div class="kfe"><div><h2 id="dl-h" class="ln">{CU["fe_h" if site else "fc_h"][i]}</h2><p class="kad"><small>{CU["adr"][i]}</small>{adr}</p></div><ul class="ticks k2">{"".join(f"<li>{x}</li>" for x in (c.get("feito") or c["deli"])[i])}</ul></div></div></section>'''
     yo = f'''<section class="sec" data-th="l" aria-labelledby="yo-h"><div class="wrap kyo"><h2 id="yo-h" class="ln">{CU["you_h"][i]}</h2><ul>{"".join(f'<li><a data-svc="{s}" href="{u(i,s)}"><b>{t[i]}</b><span>{info(s)["n"][i]}</span>{ARR}</a></li>' for s,t in c["you"])}</ul></div></section>''' if c.get("you") else ""
     pgs = pages_(i,c).replace("sec g100","sec") if c.get("pages") else ""
     body = ph(i,tr,c["n"],c["lead"][i],"g100 kph",f'<div class="cc-k">{kinds(i,c)}</div>{go}') + film + ctx + dna + moves(i,c) + (live(i,c) if c.get("live") else "") + pgs + st + dec + bat + pr + fe + nextstep(i,c) + yo + cnext(i,c)
@@ -506,7 +504,7 @@ if not PREVIEW:
         for a,z in OLD.items(): RD[LP[i]+a] = u(i,z)
     for s in INDEXED+["thanks"]+list(OLD): RD["pt/"+s] = u(0,OLD.get(s,s))
     if CLEAN:
-        L = ["/pt / 301","/pt/ / 301",*[f"/demo/felicita{x} /projects/felicita 301" for x in ("","/","/index.html","/aluna","/aluna/","/raio-x","/raio-x/")]]  # sem "*": depois de uma regra com curinga, a Cloudflare conta todas como dinâmicas (limite 100)
+        L = ["/pt / 301","/pt/ / 301",*[f"/demo/felicita{x} /projects/felicita 301" for x in ("","/","/index.html","/aluna","/aluna/","/raio-x","/raio-x/")],*[f"/demo/felicita-pilates{x} /projects/felicita 301" for x in ("","/","/index.html","/raio-x","/raio-x/","/raio-x/index.html")]]  # sem "*": depois de uma regra com curinga, a Cloudflare conta todas como dinâmicas (limite 100)
         for a,z in RD.items(): L += [f"/{a} {z} 301", f"/{a}.html {z} 301"]
         for s in INDEXED+["thanks"]:
             for i in range(3): L.append(f"/{LP[i]}{s}.html {u(i,s)} 301")
@@ -537,7 +535,8 @@ https://:projeto.:conta.workers.dev/*
 """)
     else:
         for a,z in RD.items(): redir(a+".html", z)
-        for a in ("","aluna/","raio-x/"): redir(f"demo/felicita/{a}index.html", "/projects/felicita.html")  # endereços antigos; as demonstrações estão em /demo/felicita-pilates/
+        for a in ("","aluna/","raio-x/"): redir(f"demo/felicita/{a}index.html", "/projects/felicita.html")
+        for a in ("","raio-x/"): redir(f"demo/felicita-pilates/{a}index.html", "/projects/felicita.html")  # endereços antigos; as demonstrações estão em /demo/felicita-pilates/
     day = datetime.date.today().isoformat(); sm = ""; LMF = os.path.join(HERE,"lastmod.json"); LM = json.load(open(LMF)) if os.path.exists(LMF) else {}
     def lm(i, s):
         t = open(os.path.join(OUT,LP[i]+s+".html"),encoding="utf-8").read(); m = re.sub(r"<[^>]+>"," ",t[t.index("<title>"):t.index("</title>")]+t[t.index('<main id="main">'):t.index("</main>")]); k = LP[i]+s; h = __import__("hashlib").md5(re.sub(r"\s+"," ",m).encode()).hexdigest()

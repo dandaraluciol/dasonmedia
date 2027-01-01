@@ -74,3 +74,7 @@ main .btn{background:var(--n800);border-color:var(--n800)}.hr .btn{background:va
 main{overflow-x:clip}.faq details[open] summary{color:#fff}.byl li{hyphens:none}
 /* atrás das faixas escuras que se abrem, cinza em vez de branco */
 main{background:var(--n200)}:where(main .sec,main>.calcp,main>section){background-color:#fff}.kf{--o:calc(clamp(40px,4.4vw,72px)*.45);background:linear-gradient(transparent var(--o),#fff var(--o))}@media(max-width:900px){.kf{--o:26px}}
+/* o app já aparece dentro de um celular: sem segundo aparelho por cima. No celular, só o app, em tamanho legível */
+.stg.solo .shot{padding:0}.stg.solo .mob{display:none}
+@media(max-width:820px){.stg.solo .dsk{display:none}.stg.solo .shot .mob{display:block;position:relative;inset:auto;width:min(72%,270px);margin-inline:auto}}
+.lv-l [aria-pressed=true] b{transform:none}

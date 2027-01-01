@@ -156,7 +156,7 @@
 - Case da Beatriz: não alterar.
 
 
-## Reformulação de 01/01/2027 (pronta na branch local portfolio-2027, NÃO publicada)
+## Reformulação de 01/01/2027 (PUBLICADA em 01/01/2027)
 
 - `sistema.css`: camada de ritmo, tipografia, divisores, botões, movimento, menu de soluções e chamada fixa. Entra depois de `site.css`; `vitrine.css` entra por último. O build junta os três em `assets/site.css`.
 - `vitrine.py`: demonstrações por segmento. CRM (clínica, escola, imobiliária, distribuidora), cinco agentes de IA, copiloto, três automações, três painéis e a landing page comentada. Tudo sob a etiqueta "Demonstração".
@@ -166,9 +166,9 @@
 - `beyond()`: bloco "Precisa de algo além disso?" em todas as páginas de serviço (textos em `BEY`, presence.py).
 - O bônus de Instagram saiu do case Felicitá.
 
-### Segunda rodada (01/01/2027, NÃO publicada)
+### Segunda rodada (PUBLICADA em 01/01/2027)
 - `direcao.css` (último da soma): escala de cinzas da marca, formas `.orn` (ponto, círculo, linha), setas em círculo, três tons de botão, perguntas em cartões, rodapé fechado pelo nome, palcos `.stg` alinhados ao título.
 - `rhythm()` alterna os tons (t50, t100, t200, t800) e coloca uma forma por seção.
 - Conceitos demonstrativos, um por empresa (`prox` em cases_mais.py): app da aluna (Felicitá), Assistente do plano (`demo/beatriz-galdino`), Mapa da dor (`demo/alvaro-cabral`), Jardim de matrículas (`demo/rosa-de-saron`). Aparecem no case e, como exemplo, nas páginas de serviço (`concepts()`).
-- Os outros protótipos do Felicitá continuam em `/demo/felicita-pilates/`, com link no case.
+- Felicitá mostra só o app da aluna (`/demo/felicita-pilates/aluna/`), a pedido da Dandara. Os endereços dos outros protótipos levam ao case.
 - Gravação de tela do Felicitá: `fel-abertura`, feita do site atual por make_case_2027.py.
