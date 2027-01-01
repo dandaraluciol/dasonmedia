@@ -121,8 +121,10 @@
     if (!RM) { dks.forEach(function (s) { r = s.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) s.style.setProperty("--sx", ((1 - clamp((vh - r.top) / (vh * .55), 0, 1)) * (innerWidth < 821 ? 14 : 38)).toFixed(1)); });
       defs.forEach(function (p) { r = p.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) { if (r.bottom < 0) p._w.forEach(function (x) { x.classList.add("on"); }); return; } var q = clamp((vh * .94 - r.top) / (vh * .34 + r.height * .5), 0, 1) * p._w.length; p._w.forEach(function (x, k) { x.classList.toggle("on", k < q); }); }); }
   }
+  /* WhatsApp: mede o botão da IA e o próprio texto, para os dois ficarem lado a lado em qualquer idioma */
+  function waFit() { var f = $(".dx-fab"), w = $(".wa b"); if (f && innerWidth > 820 && !d.body.classList.contains("bar-on") && f.offsetWidth) H.style.setProperty("--ai", f.offsetWidth + "px"); if (w && w.scrollWidth) H.style.setProperty("--wl", w.scrollWidth + "px"); }
   function req() { if (!tk) { tk = true; requestAnimationFrame(upd); } }
-  W.addEventListener("scroll", req, { passive: true }); W.addEventListener("resize", req); upd();
+  W.addEventListener("scroll", req, { passive: true }); W.addEventListener("resize", req); waFit(); W.addEventListener("resize", waFit); if (d.fonts && d.fonts.ready) d.fonts.ready.then(waFit); upd();
   if (top) top.addEventListener("click", function () { W.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); });
 
   /* ---------- revelação: títulos por palavra e blocos ---------- */

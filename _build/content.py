@@ -219,3 +219,8 @@ CALC = dict(nav=T("Quanto custa","Pricing","Cuánto cuesta"), title=T("Quanto cu
  qh=T("Antes de <em>pedir</em>","Before you <em>ask</em>","Antes de <em>pedir</em>"), v0=T("Seu projeto começa em um ponto.","Your project starts at a point.","Tu proyecto empieza en un punto."), full=T("Abrir a calculadora em tela cheia","Open the calculator full screen","Abrir la calculadora a pantalla completa"))
 
 ASK = dict(h=T("Ficou alguma dúvida?","Still have a question?","¿Quedó alguna duda?"), p=T("A IA da DASON responde agora, com as informações deste site. Se preferir, conte o seu caso por escrito.","DASON's AI answers right now, with the information on this website. If you prefer, tell us about your case in writing.","La IA de DASON responde ahora, con la información de este sitio. Si lo prefieres, cuéntanos tu caso por escrito."), a=T("Perguntar à IA","Ask the AI","Preguntar a la IA"))
+# WhatsApp: l = texto do botão, a = complemento para leitores de tela, m = mensagem pronta, s = fim da mensagem fora das páginas de solução
+WAT = dict(l=T("Vamos conversar?","Shall we talk?","¿Hablamos?"),
+ a=T("Falar com a equipe da DASON no WhatsApp (abre em nova aba)","Talk to the DASON team on WhatsApp (opens in a new tab)","Hablar con el equipo de DASON por WhatsApp (se abre en una pestaña nueva)"),
+ m=T("Olá! Conheci a DASON pelo site e gostaria de saber mais sobre as soluções digitais para minha empresa. Tenho interesse em: ","Hi! I found DASON through the website and would like to know more about digital solutions for my company. I'm interested in: ","¡Hola! Conocí DASON por el sitio web y me gustaría saber más sobre las soluciones digitales para mi empresa. Me interesa: "),
+ s=T("Serviço","Service","Servicio"))

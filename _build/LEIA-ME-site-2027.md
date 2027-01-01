@@ -178,3 +178,10 @@
 - IndexNow: a chave pública é o arquivo `ecd0...txt` na raiz, gerado pelo build. Serve para avisar o Bing das páginas que mudaram.
 - `assistente-base.txt`: creche e conceitos demonstrativos. Igual à constante `KB` do Worker (versão db3e5148).
 - `llms.txt` é entregue em UTF-8 por regra em `_headers`.
+
+## Botão do WhatsApp (01/01/2027, aguardando o "publicar" da Dandara)
+- Número em `WAPP` e botão em `wapp()` (`build.py`); textos e mensagem em `WAT` (`content.py`); estilo em `contato.css`; `waFit` em `site.js` mede o botão da IA para os dois ficarem lado a lado.
+- Par invertido do botão da IA: prata com selo preto. Computador: mesma linha da IA e da chamada fixa (que se afastou 50 px). Até 820 px: só o ícone, acima da IA.
+- Sai de cena com menu aberto, conversa da IA, aviso de cookies (até 1400 px), convite do Instagram (até 820 px) e na calculadora da Home (a partir de 901 px, como a IA).
+- Nas páginas de solução a mensagem leva o nome da solução; nas demais termina em "Serviço".
+- Cliques no Analytics: `cta_click` com `cta = whatsapp`, só com consentimento.
