@@ -36,9 +36,9 @@ PRIV = [
   ("Puedes pedirnos que eliminemos tus datos antes,","Datos de medición de visitas: durante el plazo configurado en Google Analytics, de 14 meses como máximo. Puedes pedirnos que eliminemos tus datos antes,"),
   ("Este sitio usa fuentes propias, así que abrir una página no comparte datos con Google.","Este sitio usa fuentes propias y no carga nada de Google antes de tu permiso."),
   ("Este sitio no instala cookies: consulta nuestra","Las cookies y los datos guardados en el navegador están en nuestra")]]
-AI = [[("O Assistente DASON e o Laboratório DASON deste site são sistemas de IA construídos","O Assistente DASON deste site é um sistema de IA construído"),(" Os resultados do Laboratório são demonstrações geradas na hora e não são guardados."," As demonstrações das páginas de soluções são simulações com dados fictícios e não usam IA.")],
- [("The DASON Assistant and the DASON Lab on this site are AI systems built","The DASON Assistant on this site is an AI system built"),(" Lab results are demonstrations generated on the spot and are not stored."," The demos on the solution pages are simulations with fictional data and do not use AI.")],
- [("El Asistente DASON y el Laboratorio DASON de este sitio son sistemas de IA construidos","El Asistente DASON de este sitio es un sistema de IA construido"),(" Los resultados del Laboratorio son demostraciones generadas al momento y no se guardan."," Las demostraciones de las páginas de soluciones son simulaciones con datos ficticios y no usan IA.")]]
+AI = [[("O Assistente DASON e o Laboratório DASON deste site são sistemas de IA construídos","O Assistente DASON deste site é um sistema de IA construído"),(" Os resultados do Laboratório são demonstrações geradas na hora e não são guardados."," As demonstrações das páginas de soluções são simulações com informações de exemplo e não usam IA.")],
+ [("The DASON Assistant and the DASON Lab on this site are AI systems built","The DASON Assistant on this site is an AI system built"),(" Lab results are demonstrations generated on the spot and are not stored."," The demos on the solution pages are simulations with sample information and do not use AI.")],
+ [("El Asistente DASON y el Laboratorio DASON de este sitio son sistemas de IA construidos","El Asistente DASON de este sitio es un sistema de IA construido"),(" Los resultados del Laboratorio son demostraciones generadas al momento y no se guardan."," Las demostraciones de las páginas de soluciones son simulaciones con información de ejemplo y no usan IA.")]]
 N=[0]
 def tbl(head, rows):
     N[0]+=1
@@ -60,6 +60,8 @@ COOK = [
  + tbl(["Nombre","Para qué sirve","Duración","Proveedor"],[["_ga","Distinguir visitantes para contar visitas","13 meses","Google"],["_ga_*","Mantener el estado de la sesión de medición","13 meses","Google"],["dason-utm","Recordar la campaña de origen hasta el envío del formulario","Hasta cerrar la pestaña","DASON"]])
  + '<p>Las funciones de publicidad de Google Analytics están desactivadas. Google puede tratar los datos fuera de Brasil y del Espacio Económico Europeo, como explica nuestra <a href="/es/privacy.html">Política de Privacidad</a>.</p><h2>4. Cómo cambiar de opinión</h2><p>Usa "Preferencias de cookies", en el pie de cualquier página. Si retiras el permiso, la medición se detiene y las cookies _ga se eliminan. También puedes borrar todo en la configuración del navegador. Volvemos a preguntar después de 180 días.</p><h2>5. Contacto</h2><p>Dudas sobre esta política: <a href="mailto:contato@dasontech.dev">contato@dasontech.dev</a>.</p>']
 # Hospedagem: Cloudflare desde 22/12/2026, com o GitHub Pages como reserva (correção autorizada pela Dandara em 26/12/2026)
+# 01/01/2027: "informações de exemplo" na política de IA (aprovado pela Dandara)
+UPD5 = ["Última atualização: 1º de janeiro de 2027","Last updated: 1 January 2027","Última actualización: 1 de enero de 2027"]
 UPD2 = ["Última atualização: 26 de dezembro de 2026","Last updated: 26 December 2026","Última actualización: 26 de diciembre de 2026"]
 # Site Essencial e Perfil no Google têm 1 rodada (aprovado pela Dandara em 26/12/2026)
 HOST = {"contracting":[("Cada entrega inclui até 2 rodadas de ajustes dentro do escopo aprovado.","Cada entrega inclui até 2 rodadas de ajustes dentro do escopo aprovado (1 rodada no Site Essencial e na configuração do Perfil da Empresa no Google)."),("Each delivery includes up to 2 rounds of adjustments within the approved scope.","Each delivery includes up to 2 rounds of adjustments within the approved scope (1 round on the Essential Site and the Google Business Profile setup)."),("Cada entrega incluye hasta 2 rondas de ajustes dentro del alcance aprobado.","Cada entrega incluye hasta 2 rondas de ajustes dentro del alcance aprobado (1 ronda en el Sitio Esencial y en la configuración del Perfil de Empresa en Google).")],
@@ -95,6 +97,6 @@ def _doc(i, slug, repo):
     if slug == "ai-use":
         for x, y in AI[i]: a = sub(a, x, y)
     if slug == "cookies": a = '<p class="upd"></p>' + COOK[i]
-    if slug in ("privacy","ai-use","cookies"): a = re.sub(r'(<p class="upd">).*?(</p>)', r'\g<1>'+UPD[i]+r'\2', a, count=1)
+    if slug in ("privacy","ai-use","cookies"): a = re.sub(r'(<p class="upd">).*?(</p>)', r'\g<1>'+(UPD5 if slug=="ai-use" else UPD)[i]+r'\2', a, count=1)
     a = re.sub(r'href="(/(?:en/|es/)?)diagnostic\.html"', r'href="\1contact.html"', a)
     return h1, desc, a
