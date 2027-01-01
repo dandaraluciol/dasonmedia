@@ -176,4 +176,5 @@
 ## 01/01/2027, à tarde: política de IA, SEO e GEO
 - Política de IA: "informações de exemplo" (aprovado pela Dandara). Descrição do case Felicitá sem citar CRM.
 - IndexNow: a chave pública é o arquivo `ecd0...txt` na raiz, gerado pelo build. Serve para avisar o Bing das páginas que mudaram.
-- `assistente-base.txt`: creche e conceitos demonstrativos. Copiar também para a constante `KB` do Worker.
+- `assistente-base.txt`: creche e conceitos demonstrativos. Igual à constante `KB` do Worker (versão db3e5148).
+- `llms.txt` é entregue em UTF-8 por regra em `_headers`.
