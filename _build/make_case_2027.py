@@ -27,7 +27,7 @@ def at(path, sel, od, om, act=None, wait=2600):
     return f
 def view(h, act=None):
     def f(g, m, base):
-        g.goto("about:blank"); g.goto(base+h); g.wait_for_timeout(1000)
+        g.goto("about:blank"); g.goto(base+h); g.wait_for_timeout(8500 if "../" in h else 1000)
         if act: act(g, m); g.wait_for_timeout(500)
     return f
 def agente(g, m):
@@ -45,7 +45,8 @@ S = {"fel-inicio":at("",None,0,0),"fel-metodo":at("","#cats",130,420),"fel-servi
  "fel-agente":view("#agente",agente),"fel-crm":view("#crm"),"fel-copiloto":view("#copiloto",copiloto),"fel-auto":view("#auto",auto),"fel-paineis":view("#gestao"),"fel-aluna":view("aluna/"),"fel-integra":view("#painel"),"fel-raio":view("raio-x/",raio),
  "alv-inicio":at("",None,0,0),"alv-regioes":at("",".quando",66,60),"alv-atlas":at("",".atl",66,60),"alv-pontos":at("#acupuntura-medica",".exp-pontos",66,60),
  "rosa-inicio":at("",None,0,0),"rosa-petalas":at("","#proposta",60,70),"rosa-ano":at("","#ano",100,110),"rosa-visita":at("","#visita",150,130)}
-DEMO = {"fel-"+x for x in ("agente","crm","copiloto","auto","paineis","aluna","integra","raio")}
+S.update({"bia-proto":view("../beatriz-galdino/"),"alv-proto":view("../alvaro-cabral/"),"rosa-proto":view("../rosa-de-saron/")})  # conceitos demonstrativos
+DEMO = {"bia-proto","alv-proto","rosa-proto"} | {"fel-"+x for x in ("agente","crm","copiloto","auto","paineis","aluna","integra","raio")}
 def fotos(raw, only):
     os.makedirs(raw, exist_ok=True)
     with sync_playwright() as p:
@@ -68,6 +69,13 @@ def ready(f, n=14, dt=.35):
 def click(f, m, q, i=0, hold=1.3):
     if m: f.g.evaluate("([q,i])=>document.querySelectorAll(q)[i].click()", [q,i]); f.roll(hold+.35)
     else: f.tap(q, i, .45); f.roll(hold)
+def fel_abertura(f, m):
+    """A visita inteira: abertura, método (troca de capacidade), serviços (filtro e detalhe) e a página de quem cuida."""
+    R.pre(f); f.g.evaluate(NOP); f.y(0); f.skip(2.2); f.roll(1.5)
+    if not m: f.mx,f.my=640,420; f.go(980,330,.9,False)
+    a = f.top("#cats", 150 if not m else 430); f.scroll(0, a, 2.6); f.roll(.3); click(f, m, "#cats button", 1, .9); click(f, m, "#cats button", 3, .9)
+    b = f.top("#svf", 90); f.scroll(a, b, 2.2); click(f, m, "#svf button", 2, .8); f.g.evaluate(NOP); click(f, m, ".sv-card:not([hidden]) button", 0, .05); f.g.evaluate(NOP); f.roll(1.2)
+    f.g.goto(U["fel"]+"kercinha.html", wait_until="load"); f.g.add_style_tag(content=R.CUR+CSS["fel"]); R.pre(f); f.y(0); f.skip(1.6); f.roll(1.0); f.scroll(0, f.h*.7, 1.8); f.roll(.7)
 def fel_corpo(f, m): R.fel_corpo(f, m)
 def fel_beneficios(f, m): R.fel_beneficios(f, m)
 def fel_servicos(f, m):

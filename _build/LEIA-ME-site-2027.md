@@ -165,3 +165,10 @@
 - Etiquetas dos projetos: "Site" e "Projeto real". A situação do domínio aparece uma vez, em "O que foi construído"; some quando `site` é preenchido em cases.py.
 - `beyond()`: bloco "Precisa de algo além disso?" em todas as páginas de serviço (textos em `BEY`, presence.py).
 - O bônus de Instagram saiu do case Felicitá.
+
+### Segunda rodada (01/01/2027, NÃO publicada)
+- `direcao.css` (último da soma): escala de cinzas da marca, formas `.orn` (ponto, círculo, linha), setas em círculo, três tons de botão, perguntas em cartões, rodapé fechado pelo nome, palcos `.stg` alinhados ao título.
+- `rhythm()` alterna os tons (t50, t100, t200, t800) e coloca uma forma por seção.
+- Conceitos demonstrativos, um por empresa (`prox` em cases_mais.py): app da aluna (Felicitá), Assistente do plano (`demo/beatriz-galdino`), Mapa da dor (`demo/alvaro-cabral`), Jardim de matrículas (`demo/rosa-de-saron`). Aparecem no case e, como exemplo, nas páginas de serviço (`concepts()`).
+- Os outros protótipos do Felicitá continuam em `/demo/felicita-pilates/`, com link no case.
+- Gravação de tela do Felicitá: `fel-abertura`, feita do site atual por make_case_2027.py.

@@ -1,10 +1,10 @@
 {
 "about": [
-"a91c61729aa52ef7fb2af6d60cddc335",
-"2026-12-30"
+"739928b393d80e485c1b48c8261b0a0f",
+"2027-01-01"
 ],
 "ai-agents-automation": [
-"5a12a9a05558c14b8a549852ffddc492",
+"e8164e88e58c22fe169002c1b0d868ff",
 "2027-01-01"
 ],
 "ai-use": [
@@ -12,7 +12,7 @@
 "2026-12-23"
 ],
 "calculator": [
-"e4b5dea44f26c50358979a3da6f0feb6",
+"33f000df239fa88804534061f67c4773",
 "2027-01-01"
 ],
 "changes": [
@@ -32,19 +32,19 @@
 "2026-12-30"
 ],
 "crm-sales-management": [
-"9414b585060844bbba104d84440e1c84",
+"59dfde0672f843ae8dd8968af2bd28cb",
 "2027-01-01"
 ],
 "custom-software": [
-"8b78f9a43136a3c9754b05b4922749d2",
+"e00836f74c6b0e121ca8a3ffb252a4f9",
 "2027-01-01"
 ],
 "en/about": [
-"60ee64320c56992f05f726c1b1aa1774",
-"2026-12-30"
+"db75774100da561d50614cc343d03c6b",
+"2027-01-01"
 ],
 "en/ai-agents-automation": [
-"360de67a541ad8036d8ee6fd0824b1e9",
+"4a294b164697686d1d4df2c4b181e502",
 "2027-01-01"
 ],
 "en/ai-use": [
@@ -52,7 +52,7 @@
 "2026-12-23"
 ],
 "en/calculator": [
-"522358ecee417b5baa7f3aeb1c2d1e31",
+"1a6eb2b87b37be3c0dbbd71575e52b99",
 "2027-01-01"
 ],
 "en/changes": [
@@ -72,15 +72,15 @@
 "2026-12-30"
 ],
 "en/crm-sales-management": [
-"fc205632edb8fc26bb1c95410f3cd1e1",
+"de0df02d2ce68864f6de04d3086e0ca0",
 "2027-01-01"
 ],
 "en/custom-software": [
-"fcbc372b4832fd2becdb232418ebd7f2",
+"fa2c889dd8e3d7b032c25bf18e808e47",
 "2027-01-01"
 ],
 "en/index": [
-"e028b139a0e7d6fc43a3233cf9c27321",
+"aefe5ee0224510296e5f9d5166513bbe",
 "2027-01-01"
 ],
 "en/intellectual-property": [
@@ -88,7 +88,7 @@
 "2026-12-23"
 ],
 "en/landing-pages": [
-"a808b00afd8097ae9c1012fc8587fe1a",
+"a9b27f93da4974f7d5412730a8aa9c47",
 "2027-01-01"
 ],
 "en/legal": [
@@ -100,7 +100,7 @@
 "2026-12-26"
 ],
 "en/online-stores": [
-"ed7c273fab06240ac2c093ecc092fe8b",
+"3d784c8e2a1874dd98a83abdb725b690",
 "2027-01-01"
 ],
 "en/payments": [
@@ -116,19 +116,19 @@
 "2027-01-01"
 ],
 "en/projects/beatriz-galdino": [
-"9b7a0a607259830f6b9c48657439a482",
+"95aa2f52690af0d8e1ba87bbfe1c0132",
 "2027-01-01"
 ],
 "en/projects/creche-rosa-de-saron": [
-"072102049f8c7a4feb19fa164904a724",
+"a816b2680adb5929d2401d8ee263511b",
 "2027-01-01"
 ],
 "en/projects/dr-alvaro-cabral": [
-"f6f54f3c7ecbd87319763d232c00405c",
+"237587918948f838fbdd42af27062f88",
 "2027-01-01"
 ],
 "en/projects/felicita": [
-"1ccc097bde3b47ff1440e2b4bc46263c",
+"47de554575e055c0b129bee8ea5ff10f",
 "2027-01-01"
 ],
 "en/refunds": [
@@ -136,7 +136,7 @@
 "2026-12-23"
 ],
 "en/seo-geo-local-visibility": [
-"737d3d64764f800f2798d205700fcf77",
+"dfbd4a63f123c20725c9db685d9af942",
 "2027-01-01"
 ],
 "en/solutions": [
@@ -148,15 +148,15 @@
 "2026-12-23"
 ],
 "en/website-design": [
-"6650bac69cacdc5a5822d001a30bcee8",
+"b79bd4e2b47b5cebd03a785fce9fe2bd",
 "2027-01-01"
 ],
 "es/about": [
-"4e85d06279a222362b39b7507b62c19d",
-"2026-12-30"
+"870c7f162573e10d3b626d2f3d645a8c",
+"2027-01-01"
 ],
 "es/ai-agents-automation": [
-"6528a9c31b4fd9e3628503ed6b091f45",
+"6dd2fc361271bb9963466f852bc43c67",
 "2027-01-01"
 ],
 "es/ai-use": [
@@ -164,7 +164,7 @@
 "2026-12-23"
 ],
 "es/calculator": [
-"3de0f9a03e68a7463c8165cd2311c283",
+"a9ad21001a275bc105231ca1d93b406e",
 "2027-01-01"
 ],
 "es/changes": [
@@ -184,15 +184,15 @@
 "2026-12-30"
 ],
 "es/crm-sales-management": [
-"15109eaa5b3dd07a8d386c58a4849874",
+"3e76b730c2f39757735ef9fbb36d5662",
 "2027-01-01"
 ],
 "es/custom-software": [
-"f11c87677c5026ca3c6ff8336856ad03",
+"b82257564e000cfdaa951dddbd868cd1",
 "2027-01-01"
 ],
 "es/index": [
-"c2412e40843e8141531adcf5fd5aead5",
+"ae09154d232b3dfae89e76170dca8104",
 "2027-01-01"
 ],
 "es/intellectual-property": [
@@ -200,7 +200,7 @@
 "2026-12-23"
 ],
 "es/landing-pages": [
-"dbb8ab223e32f76642ea52a43084d331",
+"9d3f8577b98e86108a37640d13dfb3e1",
 "2027-01-01"
 ],
 "es/legal": [
@@ -212,7 +212,7 @@
 "2026-12-26"
 ],
 "es/online-stores": [
-"aa9625a047ecd5c8d9bf73ab1968dce2",
+"3ccfc2193b5efb0555af2b6d89dda9a5",
 "2027-01-01"
 ],
 "es/payments": [
@@ -228,19 +228,19 @@
 "2027-01-01"
 ],
 "es/projects/beatriz-galdino": [
-"bbe14e56aaa29071b0197e95c8713977",
+"c9a0f2d607f362c6faf7e3b0bc3fe5b8",
 "2027-01-01"
 ],
 "es/projects/creche-rosa-de-saron": [
-"dbf7b220ae73477dfecc4be60f052130",
+"1c7fc67e845feb9aea0220d17ae16ed5",
 "2027-01-01"
 ],
 "es/projects/dr-alvaro-cabral": [
-"7f29066d079eb58012f679d2022c7520",
+"2846248004c901f0b5ad71c5f6d3b9c3",
 "2027-01-01"
 ],
 "es/projects/felicita": [
-"df5a17b6762d6c6190a0e1a14293b876",
+"63c563c44d2c643c90660c0a898f737a",
 "2027-01-01"
 ],
 "es/refunds": [
@@ -248,7 +248,7 @@
 "2026-12-23"
 ],
 "es/seo-geo-local-visibility": [
-"9f09df0fc5196940194ecbd530adcac4",
+"7fdff5e74a888aee7a022cf0d7a2cd54",
 "2027-01-01"
 ],
 "es/solutions": [
@@ -260,11 +260,11 @@
 "2026-12-23"
 ],
 "es/website-design": [
-"c0e4db70fd4f87dd40cd157443127e2b",
+"60f35c3aa66a341c6f50486f568d2b1a",
 "2027-01-01"
 ],
 "index": [
-"1bf861e015e2cc851c409778f07f71db",
+"0def3f9fa7ec51e23acefcf7ada3ab0c",
 "2027-01-01"
 ],
 "intellectual-property": [
@@ -272,7 +272,7 @@
 "2026-12-23"
 ],
 "landing-pages": [
-"22b74d009fb7b09dea315a774401a60f",
+"b0513b69d54289627452dda43c3ca2d3",
 "2027-01-01"
 ],
 "legal": [
@@ -284,7 +284,7 @@
 "2026-12-26"
 ],
 "online-stores": [
-"42df50b9bd04dbbb427f28a13541a79d",
+"a06f334b77b7096fce90826013ac9204",
 "2027-01-01"
 ],
 "payments": [
@@ -300,19 +300,19 @@
 "2027-01-01"
 ],
 "projects/beatriz-galdino": [
-"faa0861b252eed31b95db58054b2b19c",
+"9c207e446be43d1cc6fca6d648fc71ff",
 "2027-01-01"
 ],
 "projects/creche-rosa-de-saron": [
-"124887044faf08922d7be2f1939ec2f5",
+"9f73b9f466b592f660c0b34dbf1dd1ce",
 "2027-01-01"
 ],
 "projects/dr-alvaro-cabral": [
-"e87bc023e9629d53c93850c3ccf78aca",
+"d1e29f5c010afaa5a4c9223c9e6345b4",
 "2027-01-01"
 ],
 "projects/felicita": [
-"02b5f7e682d6798a71e4f4eadf90c509",
+"7c4f33b0fe760ea6d3269f0045fa8fba",
 "2027-01-01"
 ],
 "refunds": [
@@ -320,7 +320,7 @@
 "2026-12-23"
 ],
 "seo-geo-local-visibility": [
-"0d41d0385d20b7e76de706cce22a80e6",
+"95dc24e25a1177d391f14f37393577a1",
 "2027-01-01"
 ],
 "solutions": [
@@ -332,7 +332,7 @@
 "2026-12-23"
 ],
 "website-design": [
-"7c349ba35619f40b0e2692f72e1c5ce4",
+"8a722d516a0a2dffb3f40aef93da966d",
 "2027-01-01"
 ]
 }

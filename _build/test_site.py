@@ -53,7 +53,7 @@ with sync_playwright() as p:
         for f in S:
             if w in (320,768,1920) and any(k in f for k in ('legal','terms','privacy','refunds','changes','contracting','payments','intellectual','ai-use')): continue
             g.goto(B+f,wait_until='domcontentloaded'); g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-            r=g.evaluate("()=>{const W=innerWidth,v=[];document.querySelectorAll('main *,footer *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+2&&r.left<W&&!e.closest('.tabs,.crm,.tw,.pd,.demo,.hr-v,.csh,.ty-i,.fin,.c-bar,.ch-s,.lv,.shot,.cmp,.wz-n')&&getComputedStyle(e).visibility!='hidden')v.push(e.className||e.tagName)});return [document.documentElement.scrollWidth>W+1,v.slice(0,3)]}")
+            r=g.evaluate("()=>{const W=innerWidth,v=[];document.querySelectorAll('main *,footer *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+2&&r.left<W&&!e.closest('.orn,.xbd,.tabs,.crm,.tw,.pd,.demo,.hr-v,.csh,.ty-i,.fin,.c-bar,.ch-s,.lv,.shot,.cmp,.wz-n')&&getComputedStyle(e).visibility!='hidden')v.push(e.className||e.tagName)});return [document.documentElement.scrollWidth>W+1,v.slice(0,3)]}")
             if r[0] or r[1]: ov.append((w,f,r))
             if w==390 and not f.startswith(('en/','es/')):
                 q=g.evaluate("()=>[...document.querySelectorAll('main a,main button,main input,main select,main summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.height<24||r.width<24)&&!e.closest('p,li p,dd,.vh,.hp')&&!e.classList.contains('tm')&&e.type!='checkbox'&&e.type!='radio'}).map(e=>e.className+':'+e.textContent.slice(0,20)).slice(0,3)")
