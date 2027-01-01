@@ -6,13 +6,14 @@
 import os, re, sys, json, html, shutil, subprocess, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from content import *; import content as X, legal, demos, cases as CS, offers as OX, presence as PR
+import vitrine as VT
 PREVIEW = "--preview" in sys.argv
 CLEAN = "--cloudflare" in sys.argv  # Cloudflare: endereços sem .html, 301 e cabeçalhos de segurança
 OUT = os.path.abspath(sys.argv[sys.argv.index("--preview" if PREVIEW else "--cloudflare")+1]) if PREVIEW or CLEAN else REPO
 LIVE = True       # felicitapilates.com.br no ar, conferido em 24/12/2026. False volta a ocultar os links para o site do cliente.
 GA4 = "G-KV01H1KR00"          # ID de medição (G-XXXXXXX). Vazio = sem medição e sem aviso de cookies.
 TIKTOK = "https://www.tiktok.com/@dasontech"
-SITE = "https://dasontech.dev"; VER = __import__("hashlib").md5(b"".join(open(os.path.join(HERE,x),"rb").read() for x in ("site.css","site.js","assistant.css","assistant.js"))+b"G").hexdigest()[:10]  # muda sempre que o código muda: o navegador nunca mistura versões
+SITE = "https://dasontech.dev"; VER = __import__("hashlib").md5(b"".join(open(os.path.join(HERE,x),"rb").read() for x in ("site.css","sistema.css","vitrine.css","site.js","assistant.css","assistant.js"))+b"H").hexdigest()[:10]  # muda sempre que o código muda: o navegador nunca mistura versões
 LP = ["", "en/", "es/"]; HL = ["pt-BR","en","es"]; e = html.escape
 def strip(s): return html.unescape(re.sub(r"<[^>]+>","",s))
 def u(i, p=""): return "/"+LP[i]+("" if p in ("","index") else p+("" if CLEAN else ".html"))
@@ -61,7 +62,7 @@ def page(i, slug, title, desc, body, ld=None,  dark=False, index=True, final=Tru
     svcs = "".join(f'<a href="{u(i,s)}"{" aria-current=page" if s==slug else ""}><b>{info(s)["n"][i]}</b><span>{info(s)["l"][i]}</span></a>' for s in SVCP)
     cs = " here" if (slug in SVCP or slug=="solutions") else ""
     ac = lambda s: ' aria-current="page"' if s==slug else ""
-    head += f'''<header class="hd{' on-dark' if dark else ''}"><div class="wrap hd-in">{logo(i)}<nav class="nav" aria-label="{U["menu"][i]}"><ul><li class="dd"><button type="button" class="dd-b{cs}" aria-expanded="false" aria-controls="ddp">{U["sol"][i]}<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-p" id="ddp">{svcs}<a class="all" href="{u(i,"solutions")}"><b>{U["allsol"][i]} →</b></a></div></li><li><a href="{u(i,"calculator")}"{ac("calculator")}>{X.CALC["nav"][i]}</a></li><li><a href="{u(i,"projects")}"{ac("projects")}>{U["proj"][i]}</a></li><li><a href="{u(i,"about")}"{ac("about")}>{U["about"][i]}</a></li></ul></nav>{langs(i,slug if slug!="404" else "")}<a class="btn sm" data-cta="header" href="{u(i,"contact")}">{U["ctas"][i]}</a><button type="button" class="mb" aria-expanded="false" aria-controls="mnav" aria-label="{U["openm"][i]}" data-o="{U["openm"][i]}" data-c="{U["closem"][i]}"><i></i><i></i></button></div></header>
+    head += f'''<header class="hd{' on-dark' if dark else ''}"><div class="wrap hd-in">{logo(i)}<nav class="nav" aria-label="{U["menu"][i]}"><ul><li class="dd"><button type="button" class="dd-b{cs}" aria-expanded="false" aria-controls="ddp">{U["sol"][i]}<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-p" id="ddp">{svcs}<a class="all" href="{u(i,"solutions")}"><b>{U["allsol"][i]} →</b></a></div></li><li><a href="{u(i,"calculator")}"{ac("calculator")}>{X.CALC["nav"][i]}</a></li><li><a href="{u(i,"projects")}"{ac("projects")}>{U["proj"][i]}</a></li><li><a href="{u(i,"about")}"{ac("about")}>{U["about"][i]}</a></li></ul></nav>{langs(i,slug if slug!="404" else "")}<a class="btn sm hdc" data-cta="header" href="{u(i,"contact")}">{U["contact"][i]}</a><button type="button" class="mb" aria-expanded="false" aria-controls="mnav" aria-label="{U["openm"][i]}" data-o="{U["openm"][i]}" data-c="{U["closem"][i]}"><i></i><i></i></button></div></header>
 <div class="mnav" id="mnav"><nav aria-label="{U["menu"][i]}"><ul class="m1"><li><a href="{u(i,"solutions")}">{U["sol"][i]}</a><div class="m2">{"".join(f'<a href="{u(i,s)}">{info(s)["n"][i]}</a>' for s in SVCP)}</div></li><li><a href="{u(i,"calculator")}">{X.CALC["nav"][i]}</a></li><li><a href="{u(i,"projects")}">{U["proj"][i]}</a></li><li><a href="{u(i,"about")}">{U["about"][i]}</a></li><li><a href="{u(i,"contact")}">{U["contact"][i]}</a></li></ul></nav><div class="bot">{langs(i,slug if slug!="404" else "")}<a href="mailto:contato@dasontech.dev">contato@dasontech.dev</a></div></div>
 <main id="main">'''
     fin = f'''<section class="sec gk fin{"" if home else " sm"}" data-th="d" aria-labelledby="fin-h"><div class="wrap"><h2 id="fin-h" class="ln">{f"""<span class="script">{FIN["s"][i]}</span>{FIN["h"][i]}""" if home else FIN["p"][i]}</h2><div class="acts rv" style="margin-top:0">{cta(i,"final",s=slug if slug in SVCP else "")}</div></div></section>''' if final else ""
@@ -71,13 +72,13 @@ def page(i, slug, title, desc, body, ld=None,  dark=False, index=True, final=Tru
 <div class="soc"><h2>{U["follow"][i]}</h2><ul><li><a href="mailto:contato@dasontech.dev">{ML}contato@dasontech.dev</a></li><li><a href="https://www.instagram.com/dasontech/" target="_blank" rel="noopener" aria-label="Instagram: @dasontech">{IG}@dasontech</a></li><li><a href="{TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok: @dasontech">{TK}@dasontech</a></li></ul></div></div>
 <div class="ft-b"><span>DASON LTDA</span><span>CNPJ 61.076.954/0001-72</span>{langs(i,slug if slug!="404" else "")}</div></div></footer>
 <button type="button" class="top" aria-label="{U["top"][i]}"><span aria-hidden="true">↑</span></button>'''
-    if bar: ft += f'<aside class="bar" aria-label="{U["contact"][i]}"><a class="btn inv" data-cta="mobile-bar" href="{u(i,"contact")}">{U["ctas"][i]}</a></aside>'
+    if bar: ft += f'<aside class="bar" aria-label="{U["ctas"][i]}"><a data-cta="fixed" aria-label="{U["cta"][i]}" href="{u(i,"contact")}{"?s="+slug if slug in SVCP else ""}"><i aria-hidden="true"></i><span>{U["cta"][i]}</span><b aria-hidden="true">→</b></a></aside>'
     if ig: ft += f'<aside class="ig" hidden aria-label="{U["ph"][i]}"><a href="https://www.instagram.com/dasontech/" target="_blank" rel="noopener">{IG}<div><b>{U["igt"][i]}</b><span>{U["igs"][i]}</span></div></a><button type="button" aria-label="{U["close"][i]}">×</button></aside>'
     ft += f'''<div class="ckb" id="ck" role="dialog" aria-label="{U["ckp"][i]}" hidden><div class="l1"><div class="ctx"><h2>{X.CK["h"][i]}</h2><p>{X.CK["p"][i]} <a href="{u(i,"cookies")}">{X.CK["pol"][i]}</a></p></div><div class="bts"><button type="button" data-ck="none">{X.CK["none"][i]}</button><button type="button" data-ck="all">{X.CK["all"][i]}</button><button type="button" class="w2" data-ck="more">{X.CK["more"][i]}</button></div></div>
 <div class="l2" hidden><h2 tabindex="-1">{U["ckp"][i]}</h2><p style="margin-bottom:16px"><a href="{u(i,"cookies")}">{X.CK["pol"][i]}</a></p><label><input type="checkbox" checked disabled><span><b>{X.CK["n"][i]}</b>{X.CK["nt"][i]}</span></label><label><input type="checkbox" id="ck-a"><span><b>{X.CK["a"][i]}</b>{X.CK["at"][i]}</span></label><div class="bts"><button type="button" data-ck="none">{X.CK["none"][i]}</button><button type="button" data-ck="save">{X.CK["save"][i]}</button></div></div></div>'''
     if txt: ft += f'<script type="application/json" id="txt">{json.dumps(txt,ensure_ascii=False)}</script>'
     ft += f'<script src="/assets/config.js?v={VER}" defer></script><script src="/assets/assistant.js?v={VER}" defer></script><script src="/assets/site.js?v={VER}" defer></script></body></html>'
-    write(LP[i]+(slug if slug else "index")+".html" if slug!="index" else LP[i]+"index.html", head+body+fin+ft)
+    write(LP[i]+(slug if slug else "index")+".html" if slug!="index" else LP[i]+"index.html", head+rhythm(body+fin)+ft)
 def _prices():
     """PRICE (listas, dados para o Google) sai de offers.py. Mudou um preço? Mude só lá."""
     P = {}
@@ -95,8 +96,18 @@ def _combo():
     X.PACKP[:] = [(br(a),eu(b)) for a,b in PR.COMBO]
 _combo()
 PAGES = []
+DV = '<div class="dv wrap" aria-hidden="true"><i></i></div>'
+def rhythm(b):
+    """Duas seções seguidas com o mesmo fundo viram uma sequência: um só respiro e uma linha fina entre elas."""
+    bg = None; o = []; k = 0
+    for m in re.finditer(r'<section class="([^"]*)"([^>]*)>', b):
+        c = m[1].split(); g = next((x for x in ("g50","g100","g900","gk","klv","kf","csh","hr","nxt") if x in c), "w")
+        o.append(b[k:m.start()]); k = m.end()
+        o.append(f'<section class="{m[1]}{" jn" if g==bg and "ph" not in c else ""}"{m[2]}>' + (DV if g==bg and "ph" not in c else "")); bg = g
+    return "".join(o)+b[k:]
 def write(path, t):
     if PREVIEW:
+        t = t.replace('url(/assets/','url('+'../'*path.count('/')+'assets/')
         up = "../"*path.count("/")
         t = re.sub(r'(href|src|poster|data-src|data-js|data-bin|data-ok|data-d|data-t|data-m)="/([^"/][^"]*)?"', lambda m: f'{m[1]}="{up}{m[2] or "index.html"}"', t)
         t = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="'+m[1].replace('/assets/',up+'assets/')+'"', t)
@@ -130,12 +141,12 @@ def mock(i, d, m, alt, href=None, eager=False, sizes="48vw", cur=None, label="")
     ex = ' target="_blank" rel="noopener"' if href and href.startswith("http") else ""
     S = lambda n,k,L: ", ".join(f"/assets/cases/{n}-{k}-{SHOT_V}-{w}.webp {w}w" for w in L)
     return f'''<{tg} class="shot"{at}{ex}><div class="dsk"><picture><source media="(max-width:820px)" srcset="{S(d,"t",(640,960,1280,1720))}" sizes="82vw"><img src="/assets/cases/{d}-d-{SHOT_V}-1280.webp" srcset="{S(d,"d",(640,800,960,1280,1600,2240))}" sizes="{sizes}" width="1280" height="800" alt="{e(alt)}" loading="{"eager" if eager else "lazy"}" decoding="async"></picture></div><div class="mob"><img src="/assets/cases/{m}-m-{SHOT_V}-320.webp" srcset="{S(m,"m",(180,240,320,480))}" sizes="(max-width:820px) 21vw, 10.7vw" width="320" height="692" alt="" loading="lazy" decoding="async"></div></{tg}>'''
-def kinds(i, c, cls="lt"): return "".join(f'<span class="tag {cls}{" dm" if k!="real" else ""}">{CS.KIND[k][i]}</span>' for k in c["kinds"])
-HOME_N = 3  # quantos projetos a Home mostra; a página Projetos mostra todos
+def kinds(i, c, cls="lt"): return "".join(f'<span class="tag {cls}{" dm" if k not in ("real","site") else ""}">{CS.KIND[k][i]}</span>' for k in c["kinds"])
+HOME_N = 4  # quantos projetos a Home mostra; a página Projetos mostra todos
 def pcard(i, c, n=0, h="h3", full=False):
-    """Cartão compacto do portfólio. Usado na Home, em Sites e na página Projetos."""
+    """Cartão do portfólio: mesma proporção em todos. Usado na Home, em Sites e na página Projetos."""
     more = f'<p class="pj-o">{c["one"][i]}</p>' if full else ""
-    return f'''<li class="pj rv" style="{KTH(c)};--d:{n%3*.08:.2f}s"><div class="pj-i">{mock(i,c["cover"][0],c["cover"][0],"",None,full and n<3,"(max-width:1080px) 40vw, 26vw")}</div><div class="pj-t">{f"""<div class="cc-k">{kinds(i,c)}</div>""" if full else ""}<{h}>{c["n"]}</{h}><p class="pj-s">{c["seg"][i]}</p>{more}<a class="lnk" href="{u(i,"projects/"+c["slug"])}" aria-label="{CU["full"][i]}: {c["n"]}">{CU["full"][i]} {ARR}</a></div></li>'''
+    return f'''<li class="pj rv" style="{KTH(c)};--d:{n%2*.12:.2f}s"><div class="pj-i">{mock(i,c["cover"][0],c["cover"][0],"",None,full and n<2,"(max-width:760px) 78vw, 38vw")}</div><div class="pj-t"><div class="cc-k">{kinds(i,c)}</div><{h}>{c["n"]}</{h}><p class="pj-s">{c["seg"][i]}</p>{more}<a class="lnk" href="{u(i,"projects/"+c["slug"])}" aria-label="{CU["full"][i]}: {c["n"]}">{CU["full"][i]} {ARR}</a></div></li>'''
 def pgrid(i, L, h="h3", full=False): return f'<ul class="pjs">{"".join(pcard(i,c,n,h,full) for n,c in enumerate(L))}</ul>'
 def bigshot(i, c, eager=False, lazyjs=False, home=False):
     """Tela grande do site de um cliente sobre a cor dele. Usada na abertura e no topo do case."""
@@ -147,9 +158,9 @@ def hero(i):
     H = X.HOME; Q = X.HERO; by = {c["slug"]:c for c in CS.CASES}; sl = bt = ""
     for n,(s,lb) in enumerate(Q["s"]):
         c = by[s]; hid = "" if n==0 else ' tabindex="-1" aria-hidden="true"'
-        sl += f'<a class="hr-s{" on" if n==0 else ""}{" dk" if c["th"]["dark"] else ""}" style="{KTH(c)}" href="{u(i,"projects/"+s)}" data-cta="hero-case"{hid} aria-label="{Q["see"][i]}: {c["n"]}">{bigshot(i,c,n==0,n>0,True)}</a>'
-        bt += f'<button type="button" aria-pressed="{str(n==0).lower()}"><b>{c["n"].replace(" Studio Pilates","")}</b><span>{lb[i]}</span></button>'
-    return f'<section class="hr" data-th="l"><div class="hr-t"><h1>{H["h1"][i]}</h1><p class="lead">{H["lead"][i]}</p><div class="acts">{cta(i,"hero")}<a class="lnk" href="#solucoes">{Q["sol"][i]} <i aria-hidden="true">↓</i></a></div></div><div class="hr-v" role="group" aria-label="{Q["g"][i]}"><div class="hr-f">{sl}</div><div class="hr-c">{bt}<button type="button" class="hr-p" aria-label="{Q["pause"][i]}" data-a="{Q["pause"][i]}" data-b="{Q["play"][i]}"><i aria-hidden="true"></i></button></div></div></section>'
+        sl += f'<a class="hr-s{" on" if n==0 else ""}{" dk" if c["th"]["dark"] else ""}" style="{KTH(c)}" href="{u(i,"projects/"+s)}" data-cta="hero-case"{hid} aria-label="{Q["see"][i]}: {c["n"]}">{bigshot(i,c,n==0,n>0,True)}<span class="bs-t">{CS.KIND["site"][i]}</span></a>'
+        bt += f'<button type="button" aria-label="{c["n"]}, {lb[i]}" aria-pressed="{str(n==0).lower()}"><b>{c["n"].replace(" Studio Pilates","").replace("Creche ","")}</b><span>{lb[i]}</span></button>'
+    return f'<section class="hr" data-th="l" data-n="{len(Q["s"])}"><div class="hr-t"><h1>{H["h1"][i]}</h1><p class="lead">{H["lead"][i]}</p><div class="acts">{cta(i,"hero")}<a class="lnk" href="#solucoes">{Q["sol"][i]} <i aria-hidden="true">↓</i></a></div></div><div class="hr-v" role="group" aria-label="{Q["g"][i]}"><div class="hr-f">{sl}</div><div class="hr-c">{bt}</div><div class="hr-n"><button type="button" class="hr-a" data-go="-1" aria-label="{Q["prev"][i]}"><i aria-hidden="true">←</i></button><button type="button" class="hr-a" data-go="1" aria-label="{Q["next"][i]}"><i aria-hidden="true">→</i></button><button type="button" class="hr-p" aria-label="{Q["pause"][i]}" data-a="{Q["pause"][i]}" data-b="{Q["play"][i]}"><i aria-hidden="true"></i></button></div></div></section>'
 def fronts(i):
     Q = X.NEED; r = ""
     for k,p,l in Q["i"]:
@@ -163,32 +174,12 @@ def process(i):
     li = "".join(f'<li class="rv" style="--d:{n*.07:.2f}s"><h3>{a[i]}</h3><p>{b[i]}</p></li>' for n,(a,b) in enumerate(Q["s"]))
     dt = "".join(f"<li><b>{a[i]}</b><span>{b[i]}</span></li>" for a,b in STEPS)
     return f'<section class="sec g900" id="metodo" data-th="d" aria-labelledby="mtd-h"><div class="wrap"><div class="head"><h2 id="mtd-h" class="ln">{H["mh"][i]}</h2><p class="lead rv">{H["ml"][i]}</p></div><ol class="pc">{li}</ol><details class="pcd"><summary>{Q["d"][i]}</summary><ol>{dt}</ol></details><a class="lnk" href="{u(i,"about")}#seguranca">{X.A["shl"][i]} {ARR}</a></div></section>'
-def igsec(i):
-    Q = X.P
-    return f'''<section class="sec g900" data-th="d" aria-labelledby="ig-h"><div class="wrap ba"><div><span class="tag">{CS.KIND["real"][i]}</span><h2 id="ig-h" class="ln">{Q["bh"][i]}</h2><p class="lead rv" style="margin-top:24px">{Q["bp"][i]}</p><div class="chips cmpb" role="group" aria-label="{Q["sl"][i]}"><button type="button" class="chip" data-x="100" aria-pressed="false">{Q["b1"][i]}</button><button type="button" class="chip" data-x="0" aria-pressed="true">{Q["b2"][i]}</button></div><p class="cap">{Q["bc"][i]}</p></div><div class="rv"><div class="cmp" style="--x:0%"><img src="/assets/cases/instagram-antes.webp" width="961" height="1622" alt="{Q["a1"][i]}" loading="lazy"><img class="af" src="/assets/cases/instagram-depois-961-v2.webp" srcset="/assets/cases/instagram-depois-961-v2.webp 961w, /assets/cases/instagram-depois-1442-v2.webp 1442w" sizes="(max-width:820px) 86vw, 400px" width="961" height="1622" alt="{Q["a2"][i]}" loading="lazy"><input type="range" min="0" max="100" value="0" aria-label="{Q["sl"][i]}"><span class="hd2" aria-hidden="true">↔</span></div></div></div></section>'''
 def ext(href): return ' target="_blank" rel="noopener"' if href.startswith("http") else ""
 def pages_(i, c):
     """Páginas internas do site, com legenda. Só aparece nos cases que têm "pages"."""
     if not c.get("pages"): return ""
     li = "".join(f'<li class="cb rv" style="--d:{n%2*.1:.1f}s">{mock(i,k,k,c["n"]+": "+h[i],None,False,"39.5vw")}<h3>{h[i]}</h3><p>{p[i]}</p></li>' for n,(k,h,p) in enumerate(c["pages"]))
     return f'''<section class="sec g100" id="paginas" data-th="l" aria-labelledby="pg-h"><div class="wrap"><div class="head"><h2 id="pg-h" class="ln">{CU["pg_h"][i]}</h2><p class="lead rv">{CU["pg_l"][i]}</p></div><ul class="cbl">{li}</ul></div></section>'''
-def case_page(i, c, hm):
-    slug = "projects/"+c["slug"]; tr = [hm,(U["proj"][i],"projects"),(c["n"],None)]
-    back = f'<a class="lnk bk" href="{u(i,"projects")}"><i aria-hidden="true">←</i> {CU["all"][i]}</a>'
-    tb = "".join(f'<button type="button" role="tab" id="dt-{x["k"]}" aria-controls="dp-{x["k"]}" aria-selected="{str(n==0).lower()}" tabindex="{0 if n==0 else -1}">{x["h"][i]}</button>' for n,x in enumerate(c["demos"]))
-    pn = "".join(f'''<div class="dp" role="tabpanel" id="dp-{x["k"]}" aria-labelledby="dt-{x["k"]}"{"" if n==0 else " hidden"}>{mock(i,x["img"][0],x["img"][1],x["h"][i]+" · "+CS.KIND["demo"][i],x["url"],False,"44.5vw",U["explore"][i],CU["open"][i]+": "+x["h"][i])}<div class="dp-t"><span class="tag lt dm">{CS.KIND["demo"][i]}</span><h3>{x["h"][i]}</h3><dl><div><dt>{CU["prob"][i]}</dt><dd>{x["pr"][i]}</dd></div><div><dt>{CU["how"][i]}</dt><dd>{x["hw"][i]}</dd></div></dl><a class="lnk" href="{x["url"]}" target="_blank" rel="noopener">{CU["open"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div></div>''' for n,x in enumerate(c["demos"]))
-    dem = f'''<section class="sec g100" id="demos" data-th="l" aria-labelledby="dem-h"><div class="wrap"><div class="head"><h2 id="dem-h" class="ln">{CU["dem_h"][i]}</h2><p class="lead rv">{CU["dem_l"][i]}</p></div><div class="tabs" role="tablist" aria-label="{CU["dem_tl"][i]}"><span class="ind" aria-hidden="true"></span>{tb}</div>{pn}</div></section>''' if c["demos"] else ""
-    vid = f'''<section class="sec" data-th="l" aria-labelledby="vid-h"><div class="wrap"><h2 id="vid-h" class="ln">{CU["vid_h"][i]}</h2><div class="vids">{"".join(f'<figure class="vd rv"><video src="{v["src"]}" poster="{v["poster"]}" controls preload="none" playsinline></video><figcaption>{v["t"][i]}</figcaption></figure>' for v in c["videos"])}</div></div></section>''' if c["videos"] else ""
-    end = cnext(i,c)
-    vis = f'<a class="btn" href="{c["real"][0]["url"]}"{ext(c["real"][0]["url"])}>{CU["visit"][i]}<span class="vh"> {CU["nt"][i]}</span></a>' if LIVE else ""
-    show = f'<section class="csh" data-th="{"d" if c["th"]["dark"] else "l"}" style="{KTH(c)}"><div class="hr-s on">{bigshot(i,c,True)}</div></section>'
-    story = f'<section class="sec" data-th="l"><div class="wrap two">' + "".join(f'<div class="rv" style="--d:{n*.1:.1f}s"><h2 class="sth">{a[i]}</h2><p class="def">{b[i]}</p></div>' for n,(a,b) in enumerate(c["story"])) + "</div></section>"
-    bat = f'<section class="sec" data-th="l" aria-labelledby="ba-h"><div class="wrap"><h2 id="ba-h" class="ln">{c["ba_h"][i]}</h2><ul class="bat">' + "".join(f'<li class="rv"><p><small>{c["ba_k"][0][i]}</small>{a[i]}</p><p><small>{c["ba_k"][1][i]}</small>{b[i]}</p></li>' for a,b in c["ba"]) + "</ul></div></section>"
-    deli = f'<section class="sec" data-th="l" aria-labelledby="dl-h"><div class="wrap two"><div><h2 id="dl-h" class="ln">{c["del_h"][i]}</h2><div class="acts">{vis}<a class="lnk" href="/demo/felicita-pilates/raio-x/" target="_blank" rel="noopener">{CU["xray"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div></div><ul class="ticks">{"".join(f"<li>{x}</li>" for x in c["deli"][i])}</ul></div></section>'
-    body = ph(i,tr,c["n"],c["lead"][i],"",f'<div class="cc-k" style="margin-top:22px"><span class="tag lt">{CS.KIND["real"][i]}</span></div><div class="acts">{vis}</div>') + show + story + (moves(i,c) if c.get("moves") else "") + pages_(i,c) + bat + (igsec(i) if c.get("ig") else "") + deli + dem + vid + end
-    ld = [bcld(i,tr,slug),{"@type":"CreativeWork","name":c["n"],"headline":strip(c["title"][i]),"description":c["desc"][i],"creator":{"@id":SITE+"/#org"},"image":SITE+f"/assets/cases/{c['cover'][0]}-d-{SHOT_V}-1280.webp","url":SITE+u(i,slug),"inLanguage":HL[i]}]
-    page(i,slug,c["title"][i],c["desc"][i],body,ld)
-
 VID_V = "v1"  # suba ao trocar um vídeo: o navegador guarda o arquivo por 30 dias
 KTH = lambda c: f'--kb:{c["th"]["bg"]};--ki:{c["th"]["ink"]};--ka:{c["th"]["ac"]}{c["th"].get("fit","")}'  # fit: enquadramento da tela grande (--bl, --bw, --bm), para não cortar um rosto
 def vids(i, v, alt, mob=True):
@@ -211,18 +202,38 @@ def live(i, c):
 def cnext(i, c):
     L = CS.CASES; n = L[(L.index(c)+1)%len(L)]; href = u(i,"projects/"+n["slug"])
     return f'<section class="sec cnav" data-th="l" style="padding-block:clamp(40px,5vw,70px)"><div class="wrap knx"><a class="lnk bk" href="{u(i,"projects")}"><i aria-hidden="true">←</i> {CU["all"][i]}</a><a class="knx-n" href="{href}"><small>{CU["nextc"][i]}</small><b>{n["n"]} {ARR}</b></a></div></section>'
+def typo(i, c):
+    Y = c["typo"]; F = [k for k,*_ in Y["f"]]+([Y["it"]] if Y["it"] else [])
+    st = "<style>" + "".join(f'@font-face{{font-family:"{k}";src:url(/assets/cases/tipos/{k}.woff2) format("woff2");font-weight:200 900;font-display:swap}}' for k in F) + "</style>"
+    fs = "".join(f'<li><span class="ka" aria-hidden="true" style="font-family:{k};font-weight:{w}">Aa</span><div><small>{CU["tt" if n==0 else "ts"][i]}</small><b>{nm}</b><p aria-hidden="true" style="font-family:{k};font-weight:{w}">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p></div></li>' for n,(k,nm,w,_) in enumerate(Y["f"]))
+    return f'<div class="ktyp">{st}<div class="kt-s rv" style="--it:{Y["it"] or F[0]}"><h3>{CU["typ"][i]}</h3><p style="font-family:{F[0]};font-weight:{Y["f"][0][2]}">{Y["s"][i]}</p></div><div class="kt-f"><p class="rv">{Y["p"][i]}</p><ul>{fs}</ul></div></div>'
+def nextstep(i, c):
+    """Próxima solução: sempre rotulada como possibilidade, nunca como parte do que foi entregue."""
+    N = c["prox"]; w = {"nutri":lambda: VT.flow(i,VT.F_NUTRI),"consultorio":lambda: VT.CONSULT_(i),"escola":lambda: VT.board(i,VT.ESCOLA)}[N["k"]]()
+    return f'''<section class="sec nxt" data-th="d" aria-labelledby="nx-h"><div class="wrap"><div class="head"><div><span class="tag dm">{CU["nx_t"][i]}</span><h2 id="nx-h" class="ln">{CU["nx_h"][i]}</h2></div></div><div class="nx-g"><div><h3>{N["h"][i]}</h3><p>{N["p"][i]}</p><p class="nx-w">{N["w"][i]}</p><a class="lnk" data-svc="{N["s"]}" href="{u(i,N["s"])}">{CU["nx_b"][i]} {ARR}</a></div><div class="rv">{w}<p class="cap">{CU["nx_n" if c["site"] else "nx_c"][i]}</p></div></div></div></section>'''
+def demos_(i, c):
+    tb = "".join(f'<button type="button" role="tab" id="dt-{x["k"]}" aria-controls="dp-{x["k"]}" aria-selected="{str(n==0).lower()}" tabindex="{0 if n==0 else -1}">{x["h"][i]}</button>' for n,x in enumerate(c["demos"]))
+    pn = "".join(f'''<div class="dp" role="tabpanel" id="dp-{x["k"]}" aria-labelledby="dt-{x["k"]}"{"" if n==0 else " hidden"}>{mock(i,x["img"][0],x["img"][1],x["h"][i]+" · "+CS.KIND["demo"][i],x["url"],False,"44.5vw",U["explore"][i],CU["open"][i]+": "+x["h"][i])}<div class="dp-t"><span class="tag lt dm">{CS.KIND["demo"][i]}</span><h3>{x["h"][i]}</h3><dl><div><dt>{CU["prob"][i]}</dt><dd>{x["pr"][i]}</dd></div><div><dt>{CU["how"][i]}</dt><dd>{x["hw"][i]}</dd></div></dl><a class="lnk" href="{x["url"]}" target="_blank" rel="noopener">{CU["open"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div></div>''' for n,x in enumerate(c["demos"]))
+    return f'''<section class="sec nxt" id="demos" data-th="d" aria-labelledby="dem-h"><div class="wrap"><div class="head"><div><span class="tag dm">{CU["nx_t"][i]}</span><h2 id="dem-h" class="ln">{CU["dem_h"][i]}</h2></div><p class="lead rv">{CU["dem_l"][i]}</p></div><div class="tabs" role="tablist" aria-label="{CU["dem_tl"][i]}"><span class="ind" aria-hidden="true"></span>{tb}</div>{pn}</div></section>'''
 def case_page2(i, c, hm):
-    slug = "projects/"+c["slug"]; tr = [hm,(U["proj"][i],"projects"),(c["n"],None)]; dk = c["th"]["dark"]; D = c["dna"]
-    go = f'<a class="btn" href="{c["site"]}"{ext(c["site"])}>{CU["visit"][i]}<span class="vh"> {CU["nt"][i]}</span></a>' if c["site"] else f'<span class="ksoon">{CU["soon"][i]}</span>'
-    film = f'''<section class="kf{" kdk" if dk else ""}" data-th="{"d" if dk else "l"}" style="{KTH(c)}"><div class="wrap">{vids(i,c["film"],c["film_a"][i])}<p class="cap">{CU["film_c"][i]}</p></div></section>'''
-    ctx = f'''<section class="sec" data-th="l" style="padding-block:clamp(50px,6vw,96px) 0"><div class="wrap"><h2 class="vh">{CU["ctx"][i]}</h2><dl class="tri kfx">{"".join(f"<div class=rv><dt>{a[i]}</dt><dd>{b[i]}</dd></div>" for a,b in c["facts"])}</dl></div></section>'''
+    slug = "projects/"+c["slug"]; tr = [hm,(U["proj"][i],"projects"),(c["n"],None)]; dk = c["th"]["dark"]; D = c["dna"]; st_ = KTH(c)
+    site = c.get("site",""); go = f'<div class="acts"><a class="lnk" href="{site}"{ext(site)}>{CU["visit"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a></div>' if site and LIVE else ""
+    film = f'''<section class="kf{" kdk" if dk else ""}" data-th="{"d" if dk else "l"}" style="{st_}"><div class="wrap">{vids(i,c["film"],c["film_a"][i])}<p class="cap">{CU["film_c"][i]}</p></div></section>''' if c.get("film") else f'<section class="csh" data-th="l" style="{st_}"><div class="hr-s on">{bigshot(i,c,True)}</div></section>'
+    fx = c.get("facts") or c["story"]
+    ctx = f'''<section class="sec ktx" data-th="l"><div class="wrap"><h2 class="vh">{CU["ctx"][i]}</h2><dl class="tri kfx{" c2" if len(fx)==2 else ""}">{"".join(f"<div class=rv style=--d:{n*.1:.1f}s><dt>{a[i]}</dt><dd>{b[i]}</dd></div>" for n,(a,b) in enumerate(fx))}</dl></div></section>'''
     sw = "".join(f'<li style="--s:{x}"><i aria-hidden="true"></i><b>{n[i]}</b><span>{x.upper()}</span></li>' for x,n in D["pal"])
-    dna = f'''<section class="sec" data-th="l" aria-labelledby="dna-h"><div class="wrap kdna"><div><h2 id="dna-h" class="ln">{CU["dna_h"][i]}</h2>{"".join(f'<p class="lead rv">{p[i]}</p>' for p in D["p"])}</div><div class="rv">{mock(i,D["img"][0],D["img"][1],D["a"][i],None,False,"46vw")}</div><ul class="kpal" aria-label="{CU["pal"][i]}">{sw}</ul></div></section>'''
-    mp = "".join(f'<li><b>{a[i]}</b><ul>{"".join(f"<li>{x[i]}</li>" for x in l)}</ul></li>' for a,l in c["map"])
+    dna = f'''<section class="sec g50 kdn" data-th="l" aria-labelledby="dna-h" style="{st_}"><div class="wrap kdna"><div><h2 id="dna-h" class="ln">{CU["dna_h"][i]}</h2>{"".join(f'<p class="lead rv">{p[i]}</p>' for p in D["p"])}</div><div class="rv">{mock(i,D["img"][0],D["img"][1],D["a"][i],None,False,"46vw")}</div><h3 class="vh">{CU["pal"][i]}</h3><ul class="kpal rv" aria-label="{CU["pal"][i]}">{sw}</ul></div><div class="wrap">{typo(i,c)}</div></section>'''
+    mp = "".join(f'<li class="rv" style="--d:{n*.08:.2f}s"><b>{a[i]}</b><ul>{"".join(f"<li>{x[i]}</li>" for x in l)}</ul></li>' for n,(a,l) in enumerate(c["map"]))
     st = f'''<section class="sec g100" data-th="l" aria-labelledby="map-h"><div class="wrap"><div class="head"><h2 id="map-h" class="ln">{CU["map_h"][i]}</h2><p class="lead rv">{c["map_l"][i]}</p></div><ul class="kmap">{mp}</ul><h3 class="ktc">{CU["tech_h"][i]}</h3><ul class="ktec">{"".join(f'<li class="rv"><h4>{a[i]}</h4><p>{b[i]}</p></li>' for a,b in c["tech"])}</ul></div></section>'''
-    pr = f'''<section class="sec" data-th="l" aria-labelledby="pr-h"><div class="wrap"><h2 id="pr-h" class="ln">{CU["proc_h"][i]}</h2>{tri(c["proc"],i)}</div></section>'''
-    yo = f'''<section class="sec g900" data-th="d" aria-labelledby="yo-h"><div class="wrap kyo"><h2 id="yo-h" class="ln">{CU["you_h"][i]}</h2><ul>{"".join(f'<li><a data-svc="{s}" href="{u(i,s)}"><b>{t[i]}</b><span>{info(s)["n"][i]}</span>{ARR}</a></li>' for s,t in c["you"])}</ul></div></section>'''
-    body = ph(i,tr,c["n"],c["lead"][i],"g100 kph",f'<div class="cc-k" style="margin-top:22px">{kinds(i,c)}</div><div class="acts">{go}</div>' if c["site"] else f'<div class="cc-k" style="margin-top:22px">{kinds(i,c)}</div>') + film + ctx + dna + moves(i,c) + (live(i,c) if c.get("live") else "") + (pages_(i,c).replace("sec g100","sec") if c.get("pages") else "") + st + pr + yo + cnext(i,c)
+    dec = f'''<section class="sec" data-th="l" aria-labelledby="dec-h" style="{st_}"><div class="wrap"><div class="head"><h2 id="dec-h" class="ln">{CU["dec_h"][i]}</h2><p class="lead rv">{CU["dec_l"][i]}</p></div><ol class="kdec">{"".join(f'<li class="rv" style="--d:{n%2*.1:.1f}s"><h3>{a[i]}</h3><p>{b[i]}</p></li>' for n,(a,b) in enumerate(c["dec"]))}</ol></div></section>''' if c.get("dec") else ""
+    pr = f'''<section class="sec" data-th="l" aria-labelledby="pr-h"><div class="wrap"><h2 id="pr-h" class="ln">{CU["proc_h"][i]}</h2>{tri(c["proc"],i)}</div></section>''' if c.get("proc") else ""
+    bat = f'<section class="sec" data-th="l" aria-labelledby="ba-h"><div class="wrap"><h2 id="ba-h" class="ln">{c["ba_h"][i]}</h2><ul class="bat">' + "".join(f'<li class="rv"><p><small>{c["ba_k"][0][i]}</small>{a[i]}</p><p><small>{c["ba_k"][1][i]}</small>{b[i]}</p></li>' for a,b in c["ba"]) + "</ul></div></section>" if c.get("ba") else ""
+    xr = f'<a class="lnk" href="/demo/felicita-pilates/raio-x/" target="_blank" rel="noopener">{CU["xray"][i]} <i aria-hidden="true">↗</i><span class="vh"> {CU["nt"][i]}</span></a>' if c.get("demos") else ""
+    adr = f'<a href="{site}"{ext(site)}>{site.split("//")[1]}<span class="vh"> {CU["nt"][i]}</span></a>' if site else CU["adv"][i]
+    fe = f'''<section class="sec g50" data-th="l" aria-labelledby="dl-h"><div class="wrap"><div class="kfe"><div><h2 id="dl-h" class="ln">{CU["fe_h" if site else "fc_h"][i]}</h2><p class="kad"><small>{CU["adr"][i]}</small>{adr}</p>{xr}</div><ul class="ticks k2">{"".join(f"<li>{x}</li>" for x in (c.get("feito") or c["deli"])[i])}</ul></div></div></section>'''
+    yo = f'''<section class="sec" data-th="l" aria-labelledby="yo-h"><div class="wrap kyo"><h2 id="yo-h" class="ln">{CU["you_h"][i]}</h2><ul>{"".join(f'<li><a data-svc="{s}" href="{u(i,s)}"><b>{t[i]}</b><span>{info(s)["n"][i]}</span>{ARR}</a></li>' for s,t in c["you"])}</ul></div></section>''' if c.get("you") else ""
+    pgs = pages_(i,c).replace("sec g100","sec") if c.get("pages") else ""
+    body = ph(i,tr,c["n"],c["lead"][i],"g100 kph",f'<div class="cc-k">{kinds(i,c)}</div>{go}') + film + ctx + dna + moves(i,c) + (live(i,c) if c.get("live") else "") + pgs + st + dec + bat + pr + fe + (demos_(i,c) if c.get("demos") else nextstep(i,c)) + yo + cnext(i,c)
     ld = [bcld(i,tr,slug),{"@type":"CreativeWork","name":c["n"],"headline":strip(c["title"][i]),"description":c["desc"][i],"creator":{"@id":SITE+"/#org"},"image":SITE+f"/assets/cases/{c['cover'][0]}-d-{SHOT_V}-1280.webp","url":SITE+u(i,slug),"inLanguage":HL[i]}]
     page(i,slug,c["title"][i],c["desc"][i],body,ld)
 
@@ -331,6 +342,10 @@ def strategy(i):
 def custom(i, s=""):
     Z = PR.CUST
     return f'<aside class="cust rv" aria-labelledby="cu-h"><div><h3 id="cu-h">{Z["h"][i]}</h3><p>{Z["l"][i]}</p></div><div><ul>{"".join(f"<li>{x}</li>" for x in Z["i"][i])}</ul><a class="btn" data-cta="custom" href="{u(i,"contact")}{"?s="+s if s else "?s=unsure"}">{Z["b"][i]}</a></div></aside>'
+def beyond(i, s):
+    """Em toda página de serviço: a porta para o que não cabe nas opções."""
+    Z = PR.CUST; B = PR.BEY[s]
+    return f'<section class="sec gk byd" id="personalizado" data-th="d" aria-labelledby="by-h"><div class="wrap byd-g"><div><h2 id="by-h" class="ln">{Z["h"][i]}</h2><p class="lead rv">{B[0][i]}</p><div class="acts rv"><a class="btn" data-cta="custom" href="{u(i,"contact")}?s={s}">{Z["b"][i]}</a></div></div><ul class="byl">{"".join(f'<li class="rv" style="--d:{n*.07:.2f}s"><span>{x}</span></li>' for n,x in enumerate(B[1][i]))}</ul></div></section>'
 def payment(i, bg=""):
     Z = PR.PAY; x = Z["pix"]; c = Z["card"]
     return f'<section class="sec {bg}" id="pagamento" data-th="l" aria-labelledby="py-h"><div class="wrap"><div class="head"><h2 id="py-h" class="ln">{Z["h"][i]}</h2><p class="lead rv">{Z["l"][i]}</p></div><div class="payb rv"><div><small>{Z["tag"][i]}</small><p class="pn">{x[0][i]}</p><p>{x[1][i]}</p></div><div><small>{Z["tag"][i]}</small><p class="pn">{c[0][i]}</p><p>{c[1][i]}</p></div></div><div class="payn"><p>{Z["n"][i]}</p><p>{Z["pt"][i]} <a href="{u(i,"payments")}">{Z["a"][i]}</a></p></div></div></section>'
@@ -370,7 +385,7 @@ def offer(i, s):
     if o.get("five"): five = f'<details class="fvd" open><summary><h3>{qt}</h3></summary><div class="fv{" f2" if len(o["plans"])==2 else ""}" role="table" aria-label="{qt}"><div class="fr fh" role="row"><span role="columnheader" class="vh">{T("Pergunta","Question","Pregunta")[i]}</span>{"".join(f"<span role=columnheader>{nm(p)}</span>" for p in o["plans"])}</div>' + "".join(f'<div class="fr" role="row"><b role="rowheader">{q[i]}</b>' + "".join(f'<span role="cell"{" class=mid" if n==1 else ""}><small aria-hidden="true">{nm(o["plans"][n])}</small>{x[i]}</span>' for n,x in enumerate(v)) + "</div>" for q,v in o["five"]) + "</div></details>"
     dep = f'<h3 class="fmh">{o["dep"]["h"][i]}</h3><ul class="tri c3">' + "".join(f'<li><h4>{a[i]}</h4><p>{b[i]}</p></li>' for a,b in o["dep"]["i"]) + "</ul>" if o.get("dep") else ""
     ttl = T("Duas formas de <em>contratar</em>","Two ways to <em>hire</em>","Dos formas de <em>contratar</em>") if len(o["plans"])==2 else Q["three"]
-    op = f'<section class="sec ofr" id="opcoes" data-th="l" aria-labelledby="op-h"><div class="wrap"><div class="head"><h2 id="op-h" class="ln">{ttl[i]}</h2><p class="lead rv">{o["l"][i]}</p></div>{"" if np else mkt(i)}<ol class="pls{" two2" if len(o["plans"])==2 else ""}">{cards}</ol>{f"""<p class="small pln">{o["note"][i]}</p>""" if s not in ("website-design","landing-pages") else ""}{five}{dep}{teaser(i) if s in ("website-design","crm-sales-management","ai-agents-automation") else custom(i,s)}</div></section>'
+    op = f'<section class="sec ofr" id="opcoes" data-th="l" aria-labelledby="op-h"><div class="wrap"><div class="head"><h2 id="op-h" class="ln">{ttl[i]}</h2><p class="lead rv">{o["l"][i]}</p></div>{"" if np else mkt(i)}<ol class="pls{" two2" if len(o["plans"])==2 else ""}">{cards}</ol>{f"""<p class="small pln">{o["note"][i]}</p>""" if s not in ("website-design","landing-pages") else ""}{five}{dep}{teaser(i) if s in ("website-design","crm-sales-management","ai-agents-automation") else ""}</div></section>'
     bar = "" if np else f'<div class="c-bar" aria-hidden="true"><span></span><a href="#monte-resumo" tabindex="-1">{W["see"][i]}</a></div>'
     b_ = f'<section class="sec g100 calc" id="monte" data-th="l" aria-labelledby="bd-h"><div class="wrap"><div class="head"><h2 id="bd-h" class="ln">{W["b_h"][i]}</h2><p class="lead rv">{W["b_ls" if np else "b_l"][i]}</p></div><noscript><p>{W["js"][i]}</p></noscript>{cform(i,s)}</div>{bar}</section>'
     return op + b_
@@ -414,16 +429,17 @@ for i in range(3):
     for s in SVCP:
         v = info(s); o = pg_offer(s); three = s in PR.INFO; rel = v.get("rel") or [k for k in PAGES3 if k!=s]+["seo-geo-local-visibility"]
         tr = [hm,(U["sol"][i],"solutions"),(v["n"][i],None)]; fq = sfaq(s); L = lambda r: info(r)["n"][i]
-        intro = f'<section class="sec sin" data-th="l" style="padding-bottom:0"><div class="wrap">{switch3(i,s) if three else ""}<h2 class="vh">{S["what"][i]}</h2><p class="tec">{v["tec"][i]}</p><p class="def rv">{v["d"][i]}</p><div class="two" style="margin-top:clamp(44px,5vw,80px)"><div class="rv"><h3 style="margin-bottom:16px">{S["when"][i]}</h3><ul class="ticks no">{"".join(f"<li>{x}</li>" for x in v["fit"][i][:3])}</ul></div><div class="rv" style="--d:.1s"><h3 style="margin-bottom:16px">{OX.UI["after"][i]}</h3><ul class="ticks">{"".join(f"<li>{x}</li>" for x in o["res"][i])}</ul></div></div></div></section>'
-        proof = works(i) if s=="website-design" else "" if s=="landing-pages" else f'<section class="sec sdemo" data-th="l" aria-labelledby="sd-h" style="padding-block:clamp(60px,8vw,120px)"><div class="wrap"><h2 id="sd-h" class="ln" style="margin-bottom:36px">{S["see"][i]}</h2>{demo(v.get("demo") or "site",i,False)}</div></section>'
-        body = ph(i,tr,v["h1"][i],"","gk",f'<div class="acts"><a class="btn" href="#opcoes">{PR.TX["see"][i]}</a><a class="lnk" data-cta="service-hero" href="{u(i,"contact")}?s={s}">{U["cta"][i]} {ARR}</a></div>') + intro + offer(i,s) + proof + f'<section class="sec g50" data-th="l"><div class="wrap faqg"><div><h2 class="ln">{H["fh"][i]}</h2><h3 style="margin:44px 0 6px;font-size:1.5rem">{S["rel"][i]}</h3>{"".join(f"""<div><a class="lnk" data-svc="{r}" href="{u(i,r)}">{L(r)} {ARR}</a></div>""" for r in rel)}</div>{faq(fq,i)}</div></section>'
+        intro = f'<section class="sec sin" data-th="l"><div class="wrap">{switch3(i,s) if three else ""}<h2 class="vh">{S["what"][i]}</h2><p class="tec">{v["tec"][i]}</p><p class="def rv">{v["d"][i]}</p><div class="two" style="margin-top:clamp(44px,5vw,80px)"><div class="rv"><h3 style="margin-bottom:16px">{S["when"][i]}</h3><ul class="ticks no">{"".join(f"<li>{x}</li>" for x in v["fit"][i][:3])}</ul></div><div class="rv" style="--d:.1s"><h3 style="margin-bottom:16px">{OX.UI["after"][i]}</h3><ul class="ticks">{"".join(f"<li>{x}</li>" for x in o["res"][i])}</ul></div></div></div></section>'
+        sd = lambda: f'<section class="sec sdemo g100" data-th="l" aria-labelledby="sd-h"><div class="wrap"><h2 id="sd-h" class="ln">{S["see"][i]}</h2>{demo(v.get("demo") or "site",i,False)}</div></section>'
+        see,more = {"website-design":(works(i).replace('class="sec"','class="sec g100"',1),""),"landing-pages":(VT.lps(i),""),"crm-sales-management":(VT.crms(i),VT.cop(i)),"ai-agents-automation":(VT.agents(i),VT.flows(i)),"custom-software":(VT.dashes(i),"")}.get(s) or (sd(),"")
+        body = ph(i,tr,v["h1"][i],"","gk",f'<div class="acts"><a class="btn" href="#opcoes">{PR.TX["see"][i]}</a><a class="lnk" data-cta="service-hero" href="{u(i,"contact")}?s={s}">{U["cta"][i]} {ARR}</a></div>') + intro + see + offer(i,s) + more + beyond(i,s) + f'<section class="sec g50" data-th="l"><div class="wrap faqg"><div><h2 class="ln">{H["fh"][i]}</h2><h3 style="margin:44px 0 6px;font-size:1.5rem">{S["rel"][i]}</h3>{"".join(f"""<div><a class="lnk" data-svc="{r}" href="{u(i,r)}">{L(r)} {ARR}</a></div>""" for r in rel)}</div>{faq(fq,i)}</div></section>'
         pk_ = o.get("price") or (["ess","site","pre"] if s=="website-design" else v.get("price"))
         page(i,s,v["title"][i],v["desc"][i],body,[bcld(i,tr,s),{"@type":"Service","name":v["n"][i],"alternateName":v["tec"][i],"description":v["d"][i],"serviceType":v["n"][i],"url":SITE+u(i,s),"provider":{"@id":SITE+"/#org"},"areaServed":ORG["areaServed"],**({"offers":offers(pk_)} if pk_ else {})},faqld(fq,i)],dark=True,txt={**dtxt(i),"calc":calc(i,s,True)})
     # ---- projetos (página principal de cases) e uma página por case
     Q = X.P; tr = [hm,(U["proj"][i],None)]
-    body = ph(i,tr,CU["h1"][i],CU["lead"][i],"g100",f'<p class="small" style="margin-top:14px;max-width:62ch">{CU["note"][i]}</p>') + f'''<section class="sec" data-th="l" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">{pgrid(i,CS.CASES,"h2",True)}</div></section>'''
+    body = ph(i,tr,CU["h1"][i],CU["lead"][i],"gk",f'<p class="small" style="margin-top:14px;max-width:62ch">{CU["note"][i]}</p>') + f'''<section class="sec g100" data-th="l"><div class="wrap">{pgrid(i,CS.CASES,"h2",True)}</div></section>'''
     page(i,"projects",Q["title"][i],Q["desc"][i],body,[bcld(i,tr,"projects"),{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n+1,"url":SITE+u(i,"projects/"+c["slug"]),"name":c["n"]} for n,c in enumerate(CS.CASES)]}])
-    for c in CS.CASES: (case_page2 if c.get("film") else case_page)(i,c,hm)
+    for c in CS.CASES: case_page2(i,c,hm)
     # ---- sobre
     Z = X.A; tr = [hm,(U["about"][i],None)]
     body = ph(i,tr,Z["h1"][i],"","") + f'''<section class="sec" data-th="l" style="padding-top:0"><div class="wrap"><p class="def rv">{Z["d"][i]}</p><p class="lead rv" style="margin-top:28px">{Z["d2"][i]}</p></div></section>
@@ -520,7 +536,7 @@ https://:projeto.:conta.workers.dev/*
 A = os.path.join(OUT,"assets"); os.makedirs(A,exist_ok=True)
 esb = shutil.which("esbuild") or os.path.join(HERE,"..","..","esb","node_modules",".bin","esbuild")
 for f in ("site.css","site.js","assistant.css","assistant.js"):
-    t = open(os.path.join(HERE,f),encoding="utf-8").read()
+    t = "\n".join(open(os.path.join(HERE,x),encoding="utf-8").read() for x in ((f,"sistema.css","vitrine.css") if f=="site.css" else (f,)))
     if os.path.exists(esb): t = subprocess.run([esb,"--minify","--loader="+f.split(".")[-1]],input=t,capture_output=True,text=True,check=True).stdout
     if PREVIEW: t = t.replace("url(/fonts/","url(../fonts/").replace('url("/fonts/','url("../fonts/')
     open(os.path.join(A,f),"w",encoding="utf-8").write(t)

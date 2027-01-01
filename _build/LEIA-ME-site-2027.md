@@ -154,3 +154,14 @@
 - Cases com `pages` mostram a seção "As páginas". `live` é opcional. `fit` em `th` ajusta o enquadramento da capa.
 - Etiqueta `dev` = "Domínio em desenvolvimento" (Dr. Álvaro e Creche). Domínio no ar: preencher `site` e deixar `kinds=["real"]`.
 - Case da Beatriz: não alterar.
+
+
+## Reformulação de 01/01/2027 (pronta na branch local portfolio-2027, NÃO publicada)
+
+- `sistema.css`: camada de ritmo, tipografia, divisores, botões, movimento, menu de soluções e chamada fixa. Entra depois de `site.css`; `vitrine.css` entra por último. O build junta os três em `assets/site.css`.
+- `vitrine.py`: demonstrações por segmento. CRM (clínica, escola, imobiliária, distribuidora), cinco agentes de IA, copiloto, três automações, três painéis e a landing page comentada. Tudo sob a etiqueta "Demonstração".
+- `cases_mais.py`: tipografia, decisões, o que foi construído e a próxima solução possível de cada case. "prox" é sempre rotulado como possibilidade.
+- `rhythm()` em build.py: duas seções seguidas da mesma cor dividem um só respiro e ganham a linha fina.
+- Etiquetas dos projetos: "Site" e "Projeto real". A situação do domínio aparece uma vez, em "O que foi construído"; some quando `site` é preenchido em cases.py.
+- `beyond()`: bloco "Precisa de algo além disso?" em todas as páginas de serviço (textos em `BEY`, presence.py).
+- O bônus de Instagram saiu do case Felicitá.
