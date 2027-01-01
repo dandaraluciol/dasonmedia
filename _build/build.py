@@ -527,6 +527,9 @@ if not PREVIEW:
 /assets/cases/*
   Cache-Control: public, max-age=2592000
 
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
 /thanks
   X-Robots-Tag: noindex
 
