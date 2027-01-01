@@ -172,3 +172,8 @@
 - Conceitos demonstrativos, um por empresa (`prox` em cases_mais.py): app da aluna (Felicitá), Assistente do plano (`demo/beatriz-galdino`), Mapa da dor (`demo/alvaro-cabral`), Jardim de matrículas (`demo/rosa-de-saron`). Aparecem no case e, como exemplo, nas páginas de serviço (`concepts()`).
 - Felicitá mostra só o app da aluna (`/demo/felicita-pilates/aluna/`), a pedido da Dandara. Os endereços dos outros protótipos levam ao case.
 - Gravação de tela do Felicitá: `fel-abertura`, feita do site atual por make_case_2027.py.
+
+## 01/01/2027, à tarde: política de IA, SEO e GEO
+- Política de IA: "informações de exemplo" (aprovado pela Dandara). Descrição do case Felicitá sem citar CRM.
+- IndexNow: a chave pública é o arquivo `ecd0...txt` na raiz, gerado pelo build. Serve para avisar o Bing das páginas que mudaram.
+- `assistente-base.txt`: creche e conceitos demonstrativos. Copiar também para a constante `KB` do Worker.
