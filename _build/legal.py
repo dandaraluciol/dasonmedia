@@ -75,6 +75,10 @@ _ANO = (" No plano anual, as mensalidades dos 12 meses são pagas de uma só vez
 UPD4 = ["Última atualização: 31 de dezembro de 2026","Last updated: 31 December 2026","Última actualización: 31 de diciembre de 2026"]
 _PT = (("transferência bancária (SEPA) para a conta em euros da DASON e, quando constar da proposta, cartão de crédito ou débito por link de pagamento.","bank transfer (SEPA) to DASON's euro account and, when the proposal lists it, credit or debit card through a payment link.","transferencia bancaria (SEPA) a la cuenta en euros de DASON y, cuando conste en la propuesta, tarjeta de crédito o débito mediante enlace de pago."),
  ("transferência bancária para a conta em euros da DASON, via Wise, Revolut ou outra solução de transferência internacional compatível. Outros meios só são oferecidos quando constam da proposta.","bank transfer to DASON's euro account, via Wise, Revolut or another compatible international transfer service. Other methods are offered only if the proposal lists them.","transferencia bancaria a la cuenta en euros de DASON, mediante Wise, Revolut u otra solución de transferencia internacional compatible. Otros métodos solo se ofrecen si constan en la propuesta."))
+# 01/01/2027: WhatsApp como canal de contato (aprovado pela Dandara)
+WPP = [("Quando você nos escreve pelo Instagram ou por e-mail, vemos o que você envia,","Quando você nos escreve pelo WhatsApp, pelo Instagram ou por e-mail, vemos o que você envia (no WhatsApp, também o seu número e o nome do seu perfil),","Os links para o Instagram e outros sites","Os links para o WhatsApp, o Instagram e outros sites"),
+ ("When you write to us on Instagram or by email, we see what you send,","When you write to us on WhatsApp, Instagram or by email, we see what you send (on WhatsApp, also your number and your profile name),","Links to Instagram and other sites","Links to WhatsApp, Instagram and other sites"),
+ ("Cuando nos escribes por Instagram o por email, vemos lo que envías,","Cuando nos escribes por WhatsApp, por Instagram o por email, vemos lo que envías (en WhatsApp, también tu número y el nombre de tu perfil),","Los enlaces a Instagram y a otros sitios","Los enlaces a WhatsApp, a Instagram y a otros sitios")]
 DEZ30 = {"payments":[(_ANO,("","","")),_PT],
  "contracting":[(_ANO,("","","")),(("(1 rodada no Site Essencial e na","(1 round on the Essential Site and the","(1 ronda en el Sitio Esencial y en la"),("(1 rodada no Site Essencial, na Landing page Essencial, na Loja Essencial e na","(1 round on the Essential Site, the Essential landing page, the Essential Store and the","(1 ronda en el Sitio Esencial, en la Landing page Esencial, en la Tienda Esencial y en la"))],
  "changes":[(("O Site Essencial e a configuração","The Essential Site and the","El Sitio Esencial y la configuración"),("O Site Essencial, a Landing page Essencial, a Loja Essencial e a configuração","The Essential Site, the Essential landing page, the Essential Store and the","El Sitio Esencial, la Landing page Esencial, la Tienda Esencial y la configuración"))]}
@@ -83,6 +87,9 @@ def doc(i, slug, repo):
     if slug in DEZ30:
         for x,y in DEZ30[slug]: a = sub(a, x[i], y[i])
         a = re.sub(r'(<p class="upd">).*?(</p>)', r'\g<1>'+(UPD3 if slug=="changes" else UPD4)[i]+r'\2', a, count=1)
+    if slug == "privacy":
+        w = WPP[i]; a = sub(sub(a, w[0], w[1]), w[2], w[3])
+        a = re.sub(r'(<p class="upd">).*?(</p>)', r'\g<1>'+UPD5[i]+r'\2', a, count=1)
     return h1, desc, a
 def _doc0(i, slug, repo):
     h1, desc, a = _doc(i, slug, repo)

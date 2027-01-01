@@ -183,5 +183,6 @@
 - Número em `WAPP` e botão em `wapp()` (`build.py`); textos e mensagem em `WAT` (`content.py`); estilo em `contato.css`; `waFit` em `site.js` mede o botão da IA para os dois ficarem lado a lado.
 - Par invertido do botão da IA: prata com selo preto. Computador: mesma linha da IA e da chamada fixa (que se afastou 50 px). Até 820 px: só o ícone, acima da IA.
 - Sai de cena com menu aberto, conversa da IA, aviso de cookies (até 1400 px), convite do Instagram (até 820 px) e na calculadora da Home (a partir de 901 px, como a IA).
-- Nas páginas de solução a mensagem leva o nome da solução; nas demais termina em "Serviço".
+- Nas páginas de solução a mensagem leva o nome da solução; nas demais termina em "Tenho interesse em:" para a pessoa completar.
+- Política de Privacidade (`WPP` em `legal.py`) e `assistente-base.txt` citam o WhatsApp. Ao publicar, atualizar também a constante `KB` do Worker.
 - Cliques no Analytics: `cta_click` com `cta = whatsapp`, só com consentimento.
