@@ -195,6 +195,7 @@ table.heat td.off{background:transparent}
 .btn.acc{background:#1F3B2E}.src .bar,.funnel .bar{background:linear-gradient(90deg,#2F5A46,#1F3B2E)}.src .bar{opacity:.85}.nav .cnt{background:#D2B587;color:#1F3B2E}
 .tag{background:none;border:1px solid #CDB78F;color:#6B5229}.chip{background:#E2E8E0;color:#1F3B2E}.chip.r{background:#EFE0CC}.cols span{background:linear-gradient(#2F5A46,#1F3B2E)}.cols span b{color:#fff}.wbar img{width:42px}
 .drawer,.task,.scen button,.seg,select,input,textarea{background:#FBF8F3}.dot.r{background:#8A5A2B}.reply{border-color:#CDB78F}.drawer:not(.open){box-shadow:none}
+.volta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#1F3B2E;color:#fff!important;font-weight:600;font-size:.92rem;text-decoration:none}
 </style>
 </head>
 <body>
@@ -203,10 +204,10 @@ table.heat td.off{background:transparent}
  <div class="brand"><img src="m/logo-claro.svg" alt=""><div><b>Felicitá</b><small>Ecossistema digital</small></div></div>
  <nav class="nav" id="nav"></nav>
  <div class="more"><small>Outras demonstrações</small><a href="aluna/">App da aluna</a><a href="raio-x/">Raio-X de visibilidade</a></div>
- <div class="foot"><a href="https://dasontech.dev/projects/felicita">← Ver o case completo</a><br><br>Protótipo de demonstração desenvolvido pela <a href="https://dasontech.dev" target="_blank" rel="noopener">DASON</a> · Soluções digitais.<br>Site real: <a href="https://felicitapilates.com.br" target="_blank" rel="noopener">felicitapilates.com.br</a></div>
+ <div class="foot"><a data-volta href="/projects/felicita">← Ver o case completo</a><br><br>Protótipo de demonstração desenvolvido pela <a href="https://dasontech.dev" target="_blank" rel="noopener">DASON</a> · Soluções digitais.<br>Site real: <a href="https://felicitapilates.com.br" target="_blank" rel="noopener">felicitapilates.com.br</a></div>
 </aside>
 <main id="main">
- <div class="demo" role="note"><span><b>Demonstração com informações de exemplo.</b> Nada aqui está ligado à operação real do estúdio.</span><button type="button" id="reset">Recomeçar demonstração</button><span class="mlinks"><a href="aluna/">App da aluna</a> · <a href="raio-x/">Raio-X</a></span></div>
+ <div class="demo" role="note"><a class="volta" data-volta href="/projects/felicita">← Voltar ao projeto</a><span><b>Demonstração com informações de exemplo.</b> Nada aqui está ligado à operação real do estúdio.</span><button type="button" id="reset">Recomeçar demonstração</button><span class="mlinks"><a href="aluna/">App da aluna</a> · <a href="raio-x/">Raio-X</a></span></div>
  <div class="head"><div><h1 id="vt"></h1><p id="vd"></p></div><span class="tag demo-t">Protótipo</span></div>
 
  <section class="view" id="v-painel" aria-labelledby="vt"></section>
@@ -553,5 +554,6 @@ go(VIEWS.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'painel')
 (async()=>{const noAi=()=>{const s=$('#aiState');if(s&&!sample)s.textContent='Nesta versão pública, a demonstração usa respostas roteirizadas a partir das informações reais do estúdio.'};if(!(window.claude&&claude.use)){noAi();setTimeout(noAi,50)}try{if(window.claude&&claude.use){sample=await claude.use('sample');const s=$('#aiState');if(s)s.textContent=sample?'Respostas geradas por IA a partir das informações reais do estúdio.':'IA indisponível nesta visualização: a demonstração usa respostas roteirizadas.';if(cur==='copiloto')renderCopWrap()}}catch(e){sample=null}})();
 })();
 </script>
+<script>/* volta ao case no idioma de onde a pessoa veio */(()=>{const r=document.referrer;if(r.startsWith(location.origin)&&/projects\/felicita/.test(r))document.querySelectorAll("[data-volta]").forEach(a=>a.href=r)})()</script>
 </body>
 </html>

@@ -92,19 +92,20 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hero small{color:#D2B587;letter-spacing:.12em}.hero h3{font-size:2rem;line-height:1.05}.btn{background:#1F3B2E}.hero .btn{background:#F4EFE7;color:#1F3B2E}.hero .btn.l{background:transparent;color:#F4EFE7}
 .dt{background:#ECE5D8}.dt b{font:500 1.6rem/1.1 var(--serif);font-variant-numeric:lining-nums}.chip{background:#E2E8E0;color:#1F3B2E}.tabs{background:#FBF8F3}.tabs button[aria-current=page]{background:#E2E8E0;color:#1F3B2E}.prog i{background:linear-gradient(90deg,#2F5A46,#1F3B2E)}.prog{background:#E4DBCB}
 .sheet,.opt,.sw{background:#FBF8F3}.tag{background:none;border:1px solid #CDB78F}
+.volta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#1F3B2E;color:#fff!important;font-weight:600;font-size:.92rem;text-decoration:none}.demo .volta{display:none}@media(max-width:1000px){.demo{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.demo .volta{display:inline-flex;flex:none}}
 </style>
 </head>
 <body>
 <div class="stage">
  <div class="side">
-  <span class="tag">Protótipo</span>
+  <a class="volta" data-volta href="/projects/felicita">← Voltar ao projeto</a><br><br><span class="tag">Protótipo</span>
   <h1 style="margin-top:12px">O app da <em>aluna</em> do Felicitá.</h1>
   <p>Uma demonstração da DASON de como um estúdio pode tirar do WhatsApp as tarefas do dia a dia: avisar falta, escolher a reposição, acompanhar a reavaliação e pagar o mês.</p>
   <ul><li><b>Faltas e reposições em 3 toques</b>A aluna escolhe um horário com vaga, sem troca de mensagens.</li><li><b>Reavaliação a cada 30 dias</b>A data aparece no app, com lembrete.</li><li><b>Mensalidade</b>Pix simulado e histórico de pagamentos.</li><li><b>Quem é nova</b>Agenda a avaliação gratuita direto pelo app.</li></ul>
  </div>
  <div class="phone"><div class="scr" id="scr">
   <div class="sb" aria-hidden="true"><span>9:41</span><span>Felicitá</span></div>
-  <div class="demo">Demonstração DASON · nenhum pagamento real</div>
+  <div class="demo"><a class="volta" data-volta href="/projects/felicita">← Voltar</a><span>Demonstração DASON · nenhum pagamento real</span></div>
   <div class="body" id="body"></div>
   <nav class="tabs" id="tabs" aria-label="Seções do app"></nav>
   <div class="shade" id="shade"></div>
@@ -189,5 +190,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 render();
 })();
 </script>
+<script>/* volta ao case no idioma de onde a pessoa veio */(()=>{const r=document.referrer;if(r.startsWith(location.origin)&&/projects\/felicita/.test(r))document.querySelectorAll("[data-volta]").forEach(a=>a.href=r)})()</script>
 </body>
 </html>

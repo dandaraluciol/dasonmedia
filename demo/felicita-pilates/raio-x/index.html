@@ -71,10 +71,12 @@ footer{padding:56px 0 64px;color:var(--mute);font-size:.88rem}
 footer a{color:var(--green)}
 @media(max-width:860px){.geo,.two,.chk{grid-template-columns:1fr}table.ba thead{display:none}table.ba tr{display:block;border-top:1px solid var(--line)}table.ba td,table.ba th{display:block;border:0;padding:6px 16px}table.ba tbody th{padding-top:14px;color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}table.ba td.bf::before{content:"Antes: ";font-weight:600}table.ba td.af{padding-bottom:14px}}
 header h1{font-size:clamp(2.5rem,5.4vw,4.2rem);line-height:1}header h1 em,header .k{color:#D2B587}.sh h2{font-size:clamp(2rem,3.6vw,2.9rem)}.card,.ans,table.ba{background:#FBF8F3;border:1px solid #E7DECF;box-shadow:none}.chk h3{font-size:1.4rem}.btn{background:#1F3B2E}.b.imp{background:#E2E8E0;color:#1F3B2E}
+.volta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#1F3B2E;color:#fff!important;font-weight:600;font-size:.92rem;text-decoration:none}header .volta{background:#F4EFE7;color:#1F3B2E!important;margin-bottom:26px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
+ <a class="volta" data-volta href="/projects/felicita">← Voltar ao projeto</a>
  <p class="k">Raio-X de visibilidade · Felicitá Studio Pilates</p>
  <h1>Como o Google e as <em>IAs</em> enxergam o estúdio.</h1>
  <p>Um retrato do trabalho de SEO local, GEO (otimização para respostas de IA) e Perfil da Empresa no Google feito pela DASON no site do Felicitá. Cada bloco diz se é uma mudança real, uma simulação ou uma recomendação.</p>
@@ -154,5 +156,6 @@ $('#ask').onclick=async()=>{const b=$('#ask');b.disabled=true;const q=QS[qi];$('
 (async()=>{try{if(window.claude&&claude.use)sample=await claude.use('sample')}catch(e){}$('#aiSt').textContent=sample?'Respostas geradas agora por IA.':'IA indisponível nesta visualização: mostra respostas de exemplo.'})();
 })();
 </script>
+<script>/* volta ao case no idioma de onde a pessoa veio */(()=>{const r=document.referrer;if(r.startsWith(location.origin)&&/projects\/felicita/.test(r))document.querySelectorAll("[data-volta]").forEach(a=>a.href=r)})()</script>
 </body>
 </html>
